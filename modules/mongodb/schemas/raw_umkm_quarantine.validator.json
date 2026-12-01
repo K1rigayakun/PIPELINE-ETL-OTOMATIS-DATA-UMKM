@@ -1,0 +1,31 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "RawUMKMQuarantine",
+    "description": "Quarantine store for malformed or failed records that do not enter raw_umkm_documents.",
+    "required": [
+      "_id",
+      "batch_id",
+      "source_name",
+      "quarantined_at",
+      "error_type",
+      "error_message",
+      "data_origin",
+      "raw_record"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": { "bsonType": "string", "minLength": 1 },
+      "batch_id": { "bsonType": "string", "minLength": 1 },
+      "source_name": { "bsonType": "string" },
+      "source_id": { "bsonType": ["string", "null"] },
+      "quarantined_at": { "bsonType": "date" },
+      "error_type": { "bsonType": "string", "minLength": 1 },
+      "error_message": { "bsonType": "string", "minLength": 1 },
+      "data_origin": { "bsonType": "string", "enum": ["synthetic"] },
+      "raw_record": {
+        "description": "Original problematic input preserved for debugging."
+      }
+    }
+  }
+}

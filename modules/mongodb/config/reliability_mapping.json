@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "description": "Mapping kategori source_reliability ke bobot referensi untuk tahap merge downstream.",
+    "is_assumption": true,
+    "note": "Nilai reliability_weight adalah ASUMSI awal untuk prototipe (bukan hasil pengukuran empiris) dan hanya disimpan di file konfigurasi ini agar tidak di-hardcode di dokumen raw."
+  },
+  "mappings": {
+    "pl_kumkm_verified": {
+      "reliability_weight": 0.95,
+      "source_system": "sidt_kumkm",
+      "label_id": "PL-KUMKM Terverifikasi",
+      "description": "Data hasil pendataan lengkap KUMKM yang telah melalui verifikasi lapangan/instansi."
+    },
+    "kki_curated_catalog": {
+      "reliability_weight": 0.80,
+      "source_system": "kki_bi_2026",
+      "label_id": "Katalog Terkurasi KKI BI",
+      "description": "Data katalog peserta pameran KKI (bias seleksi ke UMKM terkurasi, atribut kontak opsional)."
+    },
+    "sidt_data_masuk": {
+      "reliability_weight": 0.70,
+      "source_system": "sidt_kumkm",
+      "label_id": "SIDT Data Masuk (Belum Terverifikasi Penuh)",
+      "description": "Data masuk dari portal SIDT-KUMKM sebelum berstatus PL-KUMKM terverifikasi."
+    },
+    "unverified_manual": {
+      "reliability_weight": 0.40,
+      "source_system": "unknown",
+      "label_id": "Tidak Terverifikasi",
+      "description": "Fallback apabila kategori reliabilitas belum terklasifikasi."
+    }
+  }
+}

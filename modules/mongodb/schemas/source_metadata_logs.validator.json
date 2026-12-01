@@ -1,0 +1,44 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "SourceMetadataLog",
+    "description": "Batch-level audit and observability log compatible with both backend SourceMetadataLog and raw lake loader.",
+    "required": [
+      "batch_id",
+      "source_name",
+      "source_url",
+      "status"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "batch_id": { "bsonType": "string", "minLength": 1 },
+      "source_name": { "bsonType": "string", "minLength": 1 },
+      "source_url": { "bsonType": "string", "minLength": 1 },
+      "fetched_count": { "bsonType": ["int", "long"], "minimum": 0 },
+      "status": {
+        "bsonType": "string",
+        "enum": [
+          "SUCCESS",
+          "PARTIAL",
+          "FAILED",
+          "running",
+          "success",
+          "partial_success",
+          "failed"
+        ]
+      },
+      "duration_ms": { "bsonType": ["double", "int", "long"] },
+      "logged_at": { "bsonType": "date" },
+      "started_at": { "bsonType": "date" },
+      "finished_at": { "bsonType": ["date", "null"] },
+      "records_read": { "bsonType": ["int", "long"], "minimum": 0 },
+      "records_inserted": { "bsonType": ["int", "long"], "minimum": 0 },
+      "records_skipped_duplicate": { "bsonType": ["int", "long"], "minimum": 0 },
+      "records_quarantined": { "bsonType": ["int", "long"], "minimum": 0 },
+      "records_failed": { "bsonType": ["int", "long"], "minimum": 0 },
+      "errors": { "bsonType": "array" },
+      "script_version": { "bsonType": "string" },
+      "data_origin": { "bsonType": "string", "enum": ["synthetic"] }
+    }
+  }
+}

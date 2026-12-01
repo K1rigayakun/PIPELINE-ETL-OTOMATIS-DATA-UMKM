@@ -1,0 +1,98 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "RawUMKMDocumentEnvelope",
+    "description": "Validates the provenance envelope of raw_umkm_documents (compatible with backend MongoAdapter & full provenance loader) while keeping raw_payload schema-on-read.",
+    "required": [
+      "_id",
+      "source_id",
+      "source_name",
+      "source_url",
+      "batch_id",
+      "extracted_at",
+      "raw_payload"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "description": "Document identifier; raw lake loader writes deterministic 64-char SHA-256 hex digest matching Postgres VARCHAR(64)."
+      },
+      "entity_key": {
+        "bsonType": "string",
+        "minLength": 3,
+        "maxLength": 128,
+        "description": "Stable logical entity identifier across versions: <source_name>:<source_id>."
+      },
+      "source_id": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "Original identifier from the source system."
+      },
+      "source_name": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "Logical source identifier (e.g., kki_bi_2026 or sidt_kumkm)."
+      },
+      "source_url": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "Source endpoint, catalog URL, or portal reference."
+      },
+      "source_format": {
+        "bsonType": "string",
+        "description": "Capture format variant (e.g., web_table_sim, xlsx_export_sim, catalog_pdf_sim)."
+      },
+      "extracted_at": {
+        "bsonType": "date",
+        "description": "UTC timestamp when data was extracted/generated from source."
+      },
+      "ingested_at": {
+        "bsonType": "date",
+        "description": "UTC timestamp when document was written to MongoDB raw lake."
+      },
+      "batch_id": {
+        "bsonType": "string",
+        "minLength": 1,
+        "description": "Foreign reference to source_metadata_logs.batch_id."
+      },
+      "payload_hash": {
+        "bsonType": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "SHA-256 hex digest of canonical JSON representation of raw_payload."
+      },
+      "schema_version": {
+        "bsonType": "string",
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+        "description": "Semantic version of the envelope schema."
+      },
+      "data_origin": {
+        "bsonType": "string",
+        "enum": ["synthetic"],
+        "description": "Mandatory marker confirming synthetic/simulated data (UU PDP No. 27/2022 compliance)."
+      },
+      "source_reliability": {
+        "bsonType": "string",
+        "enum": [
+          "pl_kumkm_verified",
+          "sidt_data_masuk",
+          "kki_curated_catalog",
+          "unverified_manual"
+        ],
+        "description": "Reliability category key resolved via config/reliability_mapping.json."
+      },
+      "ingest_status": {
+        "bsonType": "string",
+        "enum": ["valid", "partial"],
+        "description": "Envelope ingestion status; malformed records go to raw_umkm_quarantine."
+      },
+      "raw_payload": {
+        "bsonType": "object",
+        "additionalProperties": true,
+        "description": "Unmodified raw payload preserving source schema differences (schema-on-read)."
+      }
+    }
+  }
+}
