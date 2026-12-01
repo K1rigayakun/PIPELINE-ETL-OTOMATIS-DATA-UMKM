@@ -1,0 +1,10 @@
+backups/*.archive.gz
+backups/*.meta.json
+backups/*.json
+data/synthetic/*.json
+data/synthetic/*.jsonl
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.py[cod]
