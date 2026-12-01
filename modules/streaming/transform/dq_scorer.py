@@ -2,7 +2,19 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
+
+
+def _valid_coords(latitude: float | None, longitude: float | None) -> bool:
+    return (
+        latitude is not None
+        and longitude is not None
+        and math.isfinite(latitude)
+        and math.isfinite(longitude)
+        and -90.0 <= latitude <= 90.0
+        and -180.0 <= longitude <= 180.0
+    )
 
 
 def compute_raw_completeness(payload: dict[str, Any]) -> float:
@@ -36,8 +48,8 @@ def compute_clean_dq_score(
         bool(nama_pemilik.strip()),
         bool(alamat_lengkap.strip()),
         bool(nomor_kontak and phone_valid),
-        bool(email and "@" in email),
-        latitude is not None and longitude is not None,
+        bool(email and "@" in email and "." in email.split("@", 1)[-1]),
+        _valid_coords(latitude, longitude),
     ]
     completeness_pct = round((sum(1 for ok in checks if ok) / len(checks)) * 100.0, 1)
 

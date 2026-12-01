@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 E164_ID_PATTERN = re.compile(r"^\+62[1-9][0-9]{6,14}$")
+EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 LEGAL_PREFIX_PATTERN = re.compile(r"^(cv|pt|ud|tb|pd|fa|koperasi|galeri|toko|warung|usaha)\.?\s+", flags=re.IGNORECASE)
 
 SECTOR_HARMONIZATION: dict[str, str] = {
@@ -139,3 +140,16 @@ def strip_legal_prefix(business_name: str) -> str:
             break
         cleaned = updated
     return re.sub(r"\s+", " ", cleaned)
+
+
+def normalize_email(raw_email: str | None) -> str | None:
+    """Validate and normalize email addresses cleanly."""
+    if not raw_email:
+        return None
+    cleaned = str(raw_email).strip()
+    if cleaned.lower().startswith("mailto:"):
+        cleaned = cleaned[7:].split("?", 1)[0].strip()
+    cleaned = cleaned.lower()
+    if EMAIL_PATTERN.match(cleaned):
+        return cleaned
+    return None

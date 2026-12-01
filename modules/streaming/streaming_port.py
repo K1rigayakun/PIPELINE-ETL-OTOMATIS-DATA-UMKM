@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import itertools
+import math
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -22,6 +23,7 @@ from app.schemas.umkm import (
     UmkmCleanRecord,
     UmkmEnrichmentLog,
 )
+from app.transforms.kki_enrichment import parse_kabupaten_kota_from_address
 
 from modules.streaming.connectors.kki_bi_scraper import KKI_BI_URL, KkiBiScraper
 from modules.streaming.connectors.nominatim_client import NominatimClient
@@ -32,6 +34,7 @@ from modules.streaming.transform.normalizer import (
     harmonize_sector,
     normalize_address,
     normalize_e164_indonesia,
+    normalize_email,
 )
 
 WIB = timezone(timedelta(hours=7))
@@ -179,22 +182,26 @@ class StreamingPipelineService:
             raw_completeness_list.append(compute_raw_completeness(p))
 
             nama_usaha = str(p.get("nama_usaha") or "").strip()
-            kota = str(p.get("kota") or p.get("kabupaten_kota") or "").strip()
-            provinsi = str(p.get("provinsi") or "Indonesia").strip()
             raw_alamat = str(p.get("alamat") or p.get("alamat_lengkap") or "").strip()
-            raw_phone = str(p.get("kontak") or p.get("nomor_kontak") or "").strip()
-            raw_email = str(p.get("email") or "").strip()
             if raw_alamat in ("-", "http://-", "null", "None"):
                 raw_alamat = ""
+            kota = str(p.get("kota") or p.get("kabupaten_kota") or "").strip()
+            if not kota and raw_alamat:
+                kota = parse_kabupaten_kota_from_address(raw_alamat) or ""
+            provinsi = str(p.get("provinsi") or "Indonesia").strip()
+            raw_phone = str(p.get("kontak") or p.get("nomor_kontak") or "").strip()
+            raw_email = normalize_email(str(p.get("email") or "").strip()) or ""
             if raw_phone in ("-", "null", "None"):
                 raw_phone = ""
-            if raw_email in ("-", "null", "None") or "@" not in raw_email:
-                raw_email = ""
             lat = p.get("lat") if p.get("lat") is not None else p.get("latitude")
             lng = p.get("lng") if p.get("lng") is not None else p.get("longitude")
             try:
                 lat = float(lat) if lat not in (None, "") else None
                 lng = float(lng) if lng not in (None, "") else None
+                if lat is not None and not (math.isfinite(lat) and -90.0 <= lat <= 90.0):
+                    lat = None
+                if lng is not None and not (math.isfinite(lng) and -180.0 <= lng <= 180.0):
+                    lng = None
             except (TypeError, ValueError):
                 lat, lng = None, None
 

@@ -80,12 +80,18 @@ class PostgresAdapter:
                         min_size=1,
                         max_size=6,
                         timeout=12.0,
+                        open=True,
                         kwargs={
                             "prepare_threshold": None if cloud else 5,
                             "connect_timeout": 10 if cloud else 3,
                         },
                     )
         return self._pool
+
+    def close(self) -> None:
+        if self._pool is not None:
+            self._pool.close()
+            self._pool = None
 
     @contextmanager
     def _connect(self, *, row_factory: Any = None, connect_timeout: int | None = None):

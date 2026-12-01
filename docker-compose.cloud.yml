@@ -9,6 +9,7 @@ services:
   kafka:
     image: apache/kafka:3.7.0
     container_name: umkm-kafka-cloud
+    restart: unless-stopped
     ports:
       - "9092:9092"
       - "29092:29092"
@@ -25,6 +26,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list || exit 1"]
       interval: 15s
@@ -36,6 +38,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     container_name: umkm-backend-cloud
+    restart: unless-stopped
     env_file:
       - .env
     ports:
@@ -55,6 +58,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: umkm-frontend-cloud
+    restart: unless-stopped
     ports:
       - "3000:3000"
     environment:

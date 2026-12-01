@@ -7,7 +7,12 @@ from app.main import create_app
 
 
 def _make_client() -> TestClient:
-    settings = Settings(storage_mode="sandbox", etl_scheduler_enabled=False)
+    settings = Settings(
+        _env_file=None,
+        storage_mode="sandbox",
+        etl_scheduler_enabled=False,
+        kafka_enabled=False,
+    )
     app = create_app(settings)
     return TestClient(app)
 

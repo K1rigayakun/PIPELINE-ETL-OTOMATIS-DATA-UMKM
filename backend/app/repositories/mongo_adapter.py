@@ -58,6 +58,11 @@ class MongoAdapter:
                     )
         return self._client
 
+    def close(self) -> None:
+        if self._client is not None:
+            self._client.close()
+            self._client = None
+
     def ensure_initialized(self) -> dict[str, Any]:
         """Create/sync MongoDB collections, $jsonSchema validators, and indexes (Atlas & Docker safe)."""
         from modules.mongodb.config import get_mongo_settings
