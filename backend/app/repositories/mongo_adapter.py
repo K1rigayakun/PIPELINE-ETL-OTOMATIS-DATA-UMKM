@@ -9,7 +9,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from pymongo import MongoClient, UpdateOne
+from pymongo import DESCENDING, MongoClient, UpdateOne
 
 from app.schemas.dashboard import RawSourceItem
 from app.schemas.umkm import RawUmkmDocument, SourceMetadataLog
@@ -79,7 +79,10 @@ class MongoAdapter:
     def get_raw_by_source_id(self, source_id: str) -> RawUmkmDocument | None:
         with self._get_client() as client:
             db = client[self.db_name]
-            doc = db["raw_umkm_documents"].find_one({"source_id": source_id})
+            doc = db["raw_umkm_documents"].find_one(
+                {"source_id": source_id},
+                sort=[("extracted_at", DESCENDING)],
+            )
             if not doc:
                 return None
             return RawUmkmDocument(**doc)
