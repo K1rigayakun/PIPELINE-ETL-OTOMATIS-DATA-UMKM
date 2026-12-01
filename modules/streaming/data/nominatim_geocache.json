@@ -1,0 +1,1953 @@
+{
+  "dki jakarta": {
+    "lat": -6.175405,
+    "lon": 106.827168,
+    "display_name": "Daerah Khusus Ibukota Jakarta, Indonesia",
+    "osm_id": 6362934,
+    "query": "DKI Jakarta, Indonesia"
+  },
+  "jakarta barat": {
+    "lat": -6.161569,
+    "lon": 106.743891,
+    "display_name": "Jakarta Barat, Daerah Khusus Ibukota Jakarta, Indonesia",
+    "osm_id": 7626001,
+    "query": "Jakarta Barat, DKI Jakarta, Indonesia"
+  },
+  "jakarta pusat": {
+    "lat": -6.18234,
+    "lon": 106.842872,
+    "display_name": "Jakarta Pusat, Daerah Khusus Ibukota Jakarta, Indonesia",
+    "osm_id": 7625977,
+    "query": "Jakarta Pusat, DKI Jakarta, Indonesia"
+  },
+  "jakarta selatan": {
+    "lat": -6.262016,
+    "lon": 106.756936,
+    "display_name": "Telkom Indonesia, Jalan Puspita Raya, RW 03, Pesanggrahan, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, Banten, 12330, Indonesia",
+    "osm_id": 522338926,
+    "query": "Jakarta Selatan, Banten, Indonesia"
+  },
+  "jakarta timur": {
+    "lat": -6.262891,
+    "lon": 106.882229,
+    "display_name": "Jakarta Timur, Daerah Khusus Ibukota Jakarta, Indonesia",
+    "osm_id": 5802441,
+    "query": "Jakarta Timur, DKI Jakarta, Indonesia"
+  },
+  "jakarta utara": {
+    "lat": -6.135197,
+    "lon": 106.893488,
+    "display_name": "Jakarta Utara, Daerah Khusus Ibukota Jakarta, Indonesia",
+    "osm_id": 7626002,
+    "query": "Jakarta Utara, DKI Jakarta, Indonesia"
+  },
+  "kab. aceh besar": {
+    "lat": 5.354249,
+    "lon": 95.496151,
+    "display_name": "Aceh Besar, Aceh, Indonesia",
+    "osm_id": 8930394,
+    "query": "Kabupaten Aceh Besar, Indonesia"
+  },
+  "kab. aceh tengah": {
+    "lat": 4.564267,
+    "lon": 96.961893,
+    "display_name": "Aceh Tengah, Aceh, Indonesia",
+    "osm_id": 8931154,
+    "query": "Aceh Tengah, Aceh, Indonesia"
+  },
+  "kab. aceh timur": {
+    "lat": 4.701663,
+    "lon": 97.645039,
+    "display_name": "Aceh Timur, Aceh, Indonesia",
+    "osm_id": 8931988,
+    "query": "Kabupaten Aceh Timur, Indonesia"
+  },
+  "kab. aceh utara": {
+    "lat": 4.991194,
+    "lon": 97.158737,
+    "display_name": "Aceh Utara, Aceh, Indonesia",
+    "osm_id": 4559902,
+    "query": "Kabupaten Aceh Utara, Indonesia"
+  },
+  "kab. agam": {
+    "lat": -0.254721,
+    "lon": 100.170031,
+    "display_name": "Agam, Sumatera Barat, Indonesia",
+    "osm_id": 2648098,
+    "query": "Kabupaten Agam, Sumatera Barat, Indonesia"
+  },
+  "kab. badung": {
+    "lat": -8.544587,
+    "lon": 115.198523,
+    "display_name": "Badung, Bali, Indonesia",
+    "osm_id": 14613953,
+    "query": "Kabupaten Badung, Bali, Indonesia"
+  },
+  "kab. bandung": {
+    "lat": -7.061342,
+    "lon": 107.634288,
+    "display_name": "Kabupaten Bandung, Jawa Barat, Indonesia",
+    "osm_id": 14935959,
+    "query": "Kabupaten Bandung, Jawa Barat, Indonesia"
+  },
+  "kab. bangka": {
+    "lat": -1.92509,
+    "lon": 105.936521,
+    "display_name": "Bangka, Kepulauan Bangka Belitung, Indonesia",
+    "osm_id": 11018586,
+    "query": "Kabupaten Bangka, Bangka Belitung, Indonesia"
+  },
+  "kab. bangka selatan": {
+    "lat": -2.776898,
+    "lon": 106.293958,
+    "display_name": "Bangka Selatan, Kepulauan Bangka Belitung, Indonesia",
+    "osm_id": 11018583,
+    "query": "Kabupaten Bangka Selatan, Bangka Belitung, Indonesia"
+  },
+  "kab. bangka tengah": {
+    "lat": -2.430515,
+    "lon": 106.100155,
+    "display_name": "Bangka Tengah, Kepulauan Bangka Belitung, Indonesia",
+    "osm_id": 11018584,
+    "query": "Kabupaten Bangka Tengah, Bangka Belitung, Indonesia"
+  },
+  "kab. bangkalan": {
+    "lat": -7.04636,
+    "lon": 112.896179,
+    "display_name": "Bangkalan, Jawa Timur, Indonesia",
+    "osm_id": 9674056,
+    "query": "Kabupaten Bangkalan, Jawa Timur, Indonesia"
+  },
+  "kab. banjar": {
+    "lat": -3.277563,
+    "lon": 115.028439,
+    "display_name": "Banjar, Kalimantan Selatan, Indonesia",
+    "osm_id": 12989890,
+    "query": "Kabupaten Banjar, Kalimantan Selatan, Indonesia"
+  },
+  "kab. banjarnegara": {
+    "lat": -7.355873,
+    "lon": 109.660073,
+    "display_name": "Banjarnegara, Jawa Tengah, Indonesia",
+    "osm_id": 9686816,
+    "query": "Kabupaten Banjarnegara, Jawa Tengah, Indonesia"
+  },
+  "kab. bantul": {
+    "lat": -7.898254,
+    "lon": 110.385553,
+    "display_name": "Bantul, Daerah Istimewa Yogyakarta, Indonesia",
+    "osm_id": 5615253,
+    "query": "Kabupaten Bantul, DI Yogyakarta, Indonesia"
+  },
+  "kab. banyumas": {
+    "lat": -7.455072,
+    "lon": 109.116747,
+    "display_name": "Banyumas, Jawa Tengah, Indonesia",
+    "osm_id": 9686820,
+    "query": "Kabupaten Banyumas, Jawa Tengah, Indonesia"
+  },
+  "kab. banyuwangi": {
+    "lat": -8.332571,
+    "lon": 114.141579,
+    "display_name": "Banyuwangi, Jawa Timur, Indonesia",
+    "osm_id": 9674156,
+    "query": "Kabupaten Banyuwangi, Jawa Timur, Indonesia"
+  },
+  "kab. batang": {
+    "lat": -6.912604,
+    "lon": 109.742858,
+    "display_name": "Inspektorat Daerah Kabupaten Batang, Jalan Urip Sumoharjo, Sambong, Batang, Jawa Tengah, 51215, Indonesia",
+    "osm_id": 1565581270,
+    "query": "Kabupaten Batang, Jawa Tengah, Indonesia"
+  },
+  "kab. batanghari": {
+    "lat": -1.712624,
+    "lon": 103.261393,
+    "display_name": "BRI Cabang Muara Bulian, Jalan Jenderal Sudirman, Muara Bulian, Batang Hari, Jambi, Indonesia",
+    "osm_id": 12535774,
+    "query": "Kabupaten Batanghari, Jambi, Indonesia"
+  },
+  "kab. batu bara": {
+    "lat": 3.224064,
+    "lon": 99.50358,
+    "display_name": "Batu Bara, Sumatera Utara, Indonesia",
+    "osm_id": 8483355,
+    "query": "Kabupaten Batu Bara, Sumatera Utara, Indonesia"
+  },
+  "kab. batubara": {
+    "lat": 3.171894,
+    "lon": 99.421058,
+    "display_name": "Kantor Bupati Kabupaten Batubara, Jalan Juanda, Lima Puluh Kota, Lima Puluh, Batu Bara, Sumatera Utara, Indonesia",
+    "osm_id": 851618496,
+    "query": "Kabupaten Batubara, Sumatera Utara, Indonesia"
+  },
+  "kab. batubara sumut": {
+    "lat": 3.171894,
+    "lon": 99.421058,
+    "display_name": "Kantor Bupati Kabupaten Batubara, Jalan Juanda, Lima Puluh Kota, Lima Puluh, Batu Bara, Sumatera Utara, Indonesia",
+    "osm_id": 851618496,
+    "query": "Kabupaten Batubara Sumut, Sumatera Utara, Indonesia"
+  },
+  "kab. belitung": {
+    "lat": -2.884281,
+    "lon": 107.66316,
+    "display_name": "Belitung, Kepulauan Bangka Belitung, Indonesia",
+    "osm_id": 11018582,
+    "query": "Kabupaten Belitung, Bangka Belitung, Indonesia"
+  },
+  "kab. belitung timur": {
+    "lat": -2.916457,
+    "lon": 108.003722,
+    "display_name": "Belitung Timur, Kepulauan Bangka Belitung, Indonesia",
+    "osm_id": 11018581,
+    "query": "Kabupaten Belitung Timur, Bangka Belitung, Indonesia"
+  },
+  "kab. bengkulu utara": {
+    "lat": -3.189133,
+    "lon": 101.857642,
+    "display_name": "Bengkulu Utara, Bengkulu, Indonesia",
+    "osm_id": 16196030,
+    "query": "Kabupaten Bengkulu Utara, Indonesia"
+  },
+  "kab. berau": {
+    "lat": 1.776754,
+    "lon": 117.269176,
+    "display_name": "Berau, Kalimantan Timur, Indonesia",
+    "osm_id": 14921090,
+    "query": "Kabupaten Berau, Kalimantan Timur, Indonesia"
+  },
+  "kab. bintan": {
+    "lat": 1.019658,
+    "lon": 104.569819,
+    "display_name": "Bintan, Kepulauan Riau, Indonesia",
+    "osm_id": 10660356,
+    "query": "Kabupaten Bintan, Kepulauan Riau, Indonesia"
+  },
+  "kab. blitar": {
+    "lat": -8.131198,
+    "lon": 112.311557,
+    "display_name": "Blitar, Jawa Timur, Indonesia",
+    "osm_id": 9676377,
+    "query": "Kabupaten Blitar, Jawa Timur, Indonesia"
+  },
+  "kab. blora": {
+    "lat": -7.110613,
+    "lon": 111.420432,
+    "display_name": "Blora, Jawa Tengah, 58211 - 58219, Indonesia",
+    "osm_id": 9687050,
+    "query": "Kabupaten Blora, Jawa Tengah, Indonesia"
+  },
+  "kab. bogor": {
+    "lat": -6.545388,
+    "lon": 107.001782,
+    "display_name": "Kab Bogor, Jawa Barat, Indonesia",
+    "osm_id": 14762112,
+    "query": "Kabupaten Bogor, Jawa Barat, Indonesia"
+  },
+  "kab. bondowoso": {
+    "lat": -7.945128,
+    "lon": 113.882059,
+    "display_name": "Bondowoso, Jawa Timur, Indonesia",
+    "osm_id": 9674159,
+    "query": "Kabupaten Bondowoso, Jawa Timur, Indonesia"
+  },
+  "kab. boyolali": {
+    "lat": -7.387212,
+    "lon": 110.703869,
+    "display_name": "Boyolali, Jawa Tengah, Indonesia",
+    "osm_id": 9687052,
+    "query": "Kabupaten Boyolali, Jawa Tengah, Indonesia"
+  },
+  "kab. brebes": {
+    "lat": -7.052071,
+    "lon": 108.888136,
+    "display_name": "Brebes, Jawa Tengah, Indonesia",
+    "osm_id": 9686821,
+    "query": "Kabupaten Brebes, Jawa Tengah, Indonesia"
+  },
+  "kab. bulukumba": {
+    "lat": -5.559243,
+    "lon": 120.192931,
+    "display_name": "Bulukumba, Sulawesi Selatan, Indonesia",
+    "osm_id": 13219216,
+    "query": "Kabupaten Bulukumba, Sulawesi Selatan, Indonesia"
+  },
+  "kab. bulungan": {
+    "lat": 2.762034,
+    "lon": 117.074347,
+    "display_name": "Bulungan, Kalimantan Utara, Indonesia",
+    "osm_id": 9884462,
+    "query": "Kabupaten Bulungan, Kalimantan Utara, Indonesia"
+  },
+  "kab. buton tengah": {
+    "lat": -5.291808,
+    "lon": 122.388278,
+    "display_name": "Buton Tengah, Sulawesi Tenggara, Indonesia",
+    "osm_id": 14910172,
+    "query": "Kabupaten Buton Tengah, Sulawesi Tenggara, Indonesia"
+  },
+  "kab. ciamis": {
+    "lat": -7.313159,
+    "lon": 108.404894,
+    "display_name": "Ciamis, Jawa Barat, Indonesia",
+    "osm_id": 14925426,
+    "query": "Kabupaten Ciamis, Jawa Barat, Indonesia"
+  },
+  "__prov__jawa barat": {
+    "lat": -6.88919,
+    "lon": 107.640472,
+    "display_name": "Jawa Barat, Indonesia",
+    "osm_id": 2388361,
+    "query": "Jawa Barat, Indonesia"
+  },
+  "kab. ciamis dusun citaman rt": {
+    "lat": -6.88919,
+    "lon": 107.640472,
+    "display_name": "Jawa Barat, Indonesia",
+    "osm_id": 2388361,
+    "query": "Jawa Barat, Indonesia",
+    "fallback_from_province": "Jawa Barat"
+  },
+  "kab. cilacap": {
+    "lat": -7.461671,
+    "lon": 108.804615,
+    "display_name": "Cilacap, Jawa Tengah, Indonesia",
+    "osm_id": 9686822,
+    "query": "Kabupaten Cilacap, Jawa Tengah, Indonesia"
+  },
+  "kab. cirebon": {
+    "lat": -6.761189,
+    "lon": 108.456423,
+    "display_name": "Kabupaten Cirebon, Jawa Barat, Indonesia",
+    "osm_id": 16999941,
+    "query": "Kabupaten Cirebon, Jawa Barat, Indonesia"
+  },
+  "kab. deli serdang": {
+    "lat": 3.474454,
+    "lon": 98.715897,
+    "display_name": "Kabupaten Deli Serdang, Sumatera Utara, Indonesia",
+    "osm_id": 8483353,
+    "query": "Kabupaten Deli Serdang, Sumatera Utara, Indonesia"
+  },
+  "kab. enrekang": {
+    "lat": -3.488012,
+    "lon": 119.865846,
+    "display_name": "Enrekang, Sulawesi Selatan, Indonesia",
+    "osm_id": 14752066,
+    "query": "Kabupaten Enrekang, Sulawesi Selatan, Indonesia"
+  },
+  "kab. gianyar": {
+    "lat": -8.482144,
+    "lon": 115.28559,
+    "display_name": "Gianyar, Bali, Indonesia",
+    "osm_id": 14613952,
+    "query": "Kabupaten Gianyar, Bali, Indonesia"
+  },
+  "kab. gianyar bali": {
+    "lat": -8.541767,
+    "lon": 115.328501,
+    "display_name": "BRI, Jalan I. Gusti Ngurah Rai, Gianyar, Bali, 80511, Indonesia",
+    "osm_id": 496241485,
+    "query": "Kabupaten Gianyar Bali, Indonesia"
+  },
+  "kab. gorontalo": {
+    "lat": 0.70118,
+    "lon": 122.723309,
+    "display_name": "Gorontalo, Indonesia",
+    "osm_id": 14909129,
+    "query": "Kabupaten Gorontalo, Indonesia"
+  },
+  "kab. gresik": {
+    "lat": -5.793347,
+    "lon": 112.659822,
+    "display_name": "Gresik, Jawa Timur, Indonesia",
+    "osm_id": 9677344,
+    "query": "Kabupaten Gresik, Jawa Timur, Indonesia"
+  },
+  "kab. gunungkidul": {
+    "lat": -7.993038,
+    "lon": 110.557931,
+    "display_name": "Gunungkidul, Daerah Istimewa Yogyakarta, Indonesia",
+    "osm_id": 5615251,
+    "query": "Kabupaten Gunungkidul, DI Yogyakarta, Indonesia"
+  },
+  "kab. hulu sungai utara": {
+    "lat": -2.424245,
+    "lon": 115.159706,
+    "display_name": "Hulu Sungai Utara, Kalimantan Selatan, Indonesia",
+    "osm_id": 12989887,
+    "query": "Kabupaten Hulu Sungai Utara, Kalimantan Selatan, Indonesia"
+  },
+  "kab. indramayu": {
+    "lat": -6.441818,
+    "lon": 108.17647,
+    "display_name": "Indramayu, Jawa Barat, Indonesia",
+    "osm_id": 10751558,
+    "query": "Kabupaten Indramayu, Jawa Barat, Indonesia"
+  },
+  "kab. jayapura": {
+    "lat": -3.037116,
+    "lon": 139.947036,
+    "display_name": "Jayapura, Papua, Indonesia",
+    "osm_id": 7754449,
+    "query": "Kabupaten Jayapura, Papua, Indonesia"
+  },
+  "kab. jember": {
+    "lat": -8.263324,
+    "lon": 113.627854,
+    "display_name": "Jember, Jawa Timur, Indonesia",
+    "osm_id": 9674158,
+    "query": "Kabupaten Jember, Jawa Timur, Indonesia"
+  },
+  "kab. jembrana": {
+    "lat": -8.313971,
+    "lon": 114.668465,
+    "display_name": "Jembrana, Bali, Indonesia",
+    "osm_id": 14322006,
+    "query": "Kabupaten Jembrana, Bali, Indonesia"
+  },
+  "kab. jepara": {
+    "lat": -6.599498,
+    "lon": 110.783221,
+    "display_name": "Jepara, Jawa Tengah, Indonesia",
+    "osm_id": 9687056,
+    "query": "Kabupaten Jepara, Jawa Tengah, Indonesia"
+  },
+  "kab. kampar": {
+    "lat": 0.319973,
+    "lon": 101.061712,
+    "display_name": "Kampar, Riau, Indonesia",
+    "osm_id": 7830592,
+    "query": "Kabupaten Kampar, Riau, Indonesia"
+  },
+  "kab. kapuas hulu": {
+    "lat": 0.827426,
+    "lon": 112.796541,
+    "display_name": "Kapuas Hulu, Kalimantan Barat, Indonesia",
+    "osm_id": 10621500,
+    "query": "Kabupaten Kapuas Hulu, Kalimantan Barat, Indonesia"
+  },
+  "kab. karanganyar": {
+    "lat": -7.619696,
+    "lon": 111.0698,
+    "display_name": "Karanganyar, Jawa Tengah, Indonesia",
+    "osm_id": 9687053,
+    "query": "Kabupaten Karanganyar, Jawa Tengah, Indonesia"
+  },
+  "kab. karangasem": {
+    "lat": -8.358753,
+    "lon": 115.547299,
+    "display_name": "Karangasem, Bali, Indonesia",
+    "osm_id": 14264457,
+    "query": "Kabupaten Karangasem, Bali, Indonesia"
+  },
+  "kab. karimun": {
+    "lat": 0.765387,
+    "lon": 103.428744,
+    "display_name": "Karimun, Kepulauan Riau, Indonesia",
+    "osm_id": 10660354,
+    "query": "Kabupaten Karimun, Kepulauan Riau, Indonesia"
+  },
+  "kab. karo": {
+    "lat": 3.080389,
+    "lon": 98.332752,
+    "display_name": "Kabupaten Karo, Sumatera Utara, Indonesia",
+    "osm_id": 8483350,
+    "query": "Kabupaten Karo, Sumatera Utara, Indonesia"
+  },
+  "kab. kaur": {
+    "lat": -4.590528,
+    "lon": 103.365261,
+    "display_name": "Kaur, Bengkulu, Indonesia",
+    "osm_id": 16196024,
+    "query": "Kabupaten Kaur, Bengkulu, Indonesia"
+  },
+  "kab. kebumen": {
+    "lat": -7.643974,
+    "lon": 109.607792,
+    "display_name": "Kebumen, Jawa Tengah, Indonesia",
+    "osm_id": 9686815,
+    "query": "Kabupaten Kebumen, Jawa Tengah, Indonesia"
+  },
+  "kab. kepahiang": {
+    "lat": -3.647936,
+    "lon": 102.666139,
+    "display_name": "Kepahiang, Bengkulu, 39372, Indonesia",
+    "osm_id": 16196027,
+    "query": "Kabupaten Kepahiang, Bengkulu, Indonesia"
+  },
+  "kab. kepulauan mentawai": {
+    "lat": -1.358782,
+    "lon": 98.895005,
+    "display_name": "Kepulauan Mentawai, Sumatera Barat, Indonesia",
+    "osm_id": 14925535,
+    "query": "Kabupaten Kepulauan Mentawai, Sumatera Barat, Indonesia"
+  },
+  "kab. kerinci": {
+    "lat": -2.063338,
+    "lon": 101.600105,
+    "display_name": "Kerinci, Jambi, Indonesia",
+    "osm_id": 13757876,
+    "query": "Kabupaten Kerinci, Jambi, Indonesia"
+  },
+  "kab. kolaka": {
+    "lat": -4.121351,
+    "lon": 121.692944,
+    "display_name": "Kolaka, Sulawesi Tenggara, 93563, Indonesia",
+    "osm_id": 16197255,
+    "query": "Kabupaten Kolaka, Sulawesi Tenggara, Indonesia"
+  },
+  "kab. kolaka timur": {
+    "lat": -3.820732,
+    "lon": 121.754199,
+    "display_name": "Kolaka Timur, Sulawesi Tenggara, 93582, Indonesia",
+    "osm_id": 16197257,
+    "query": "Kabupaten Kolaka Timur, Sulawesi Tenggara, Indonesia"
+  },
+  "kab. konawe selatan": {
+    "lat": -4.259919,
+    "lon": 122.449852,
+    "display_name": "Konawe Selatan, Sulawesi Tenggara, Indonesia",
+    "osm_id": 16197254,
+    "query": "Kabupaten Konawe Selatan, Sulawesi Tenggara, Indonesia"
+  },
+  "kab. konsel": {
+    "lat": -4.12393,
+    "lon": 122.497712,
+    "display_name": "MAN 1 Konsel, Jalan Poros Andolo-Kendari, Lambusa, Konawe Selatan, Sulawesi Tenggara, Indonesia",
+    "osm_id": 493229585,
+    "query": "Konsel, Sulawesi Tenggara, Indonesia"
+  },
+  "kab. kotawaringin timur": {
+    "lat": -2.251473,
+    "lon": 112.785465,
+    "display_name": "Kotawaringin Timur, Kalimantan Tengah, Indonesia",
+    "osm_id": 16179712,
+    "query": "Kabupaten Kotawaringin Timur, Kalimantan Tengah, Indonesia"
+  },
+  "kab. kubu raya": {
+    "lat": -0.369484,
+    "lon": 109.512356,
+    "display_name": "Kubu Raya, Kalimantan Barat, Indonesia",
+    "osm_id": 10617334,
+    "query": "Kabupaten Kubu Raya, Kalimantan Barat, Indonesia"
+  },
+  "__prov__kalimantan barat": {
+    "lat": -0.132239,
+    "lon": 111.09689,
+    "display_name": "Kalimantan Barat, Indonesia",
+    "osm_id": 2388616,
+    "query": "Kalimantan Barat, Indonesia"
+  },
+  "kab. kuburaya": {
+    "lat": -0.132239,
+    "lon": 111.09689,
+    "display_name": "Kalimantan Barat, Indonesia",
+    "osm_id": 2388616,
+    "query": "Kalimantan Barat, Indonesia",
+    "fallback_from_province": "Kalimantan Barat"
+  },
+  "kab. kudus": {
+    "lat": -6.797849,
+    "lon": 110.867911,
+    "display_name": "Kudus, Jawa Tengah, Indonesia",
+    "osm_id": 9687057,
+    "query": "Kabupaten Kudus, Jawa Tengah, Indonesia"
+  },
+  "kab. kulon progo": {
+    "lat": -7.812308,
+    "lon": 110.147983,
+    "display_name": "Kulonprogo, Daerah Istimewa Yogyakarta, Indonesia",
+    "osm_id": 5615252,
+    "query": "Kabupaten Kulon Progo, DI Yogyakarta, Indonesia"
+  },
+  "kab. kuningan": {
+    "lat": -6.986984,
+    "lon": 108.553816,
+    "display_name": "Kuningan, Jawa Barat, Indonesia",
+    "osm_id": 16999883,
+    "query": "Kabupaten Kuningan, Jawa Barat, Indonesia"
+  },
+  "kab. kutai timur": {
+    "lat": 0.945361,
+    "lon": 117.011088,
+    "display_name": "Kutai Timur, Kalimantan Timur, Indonesia",
+    "osm_id": 14921091,
+    "query": "Kabupaten Kutai Timur, Kalimantan Timur, Indonesia"
+  },
+  "kab. labuhanbatu": {
+    "lat": 2.425928,
+    "lon": 99.767843,
+    "display_name": "Kabupaten Labuhanbatu Utara, Sumatera Utara, Indonesia",
+    "osm_id": 8483357,
+    "query": "Kabupaten Labuhanbatu, Sumatera Utara, Indonesia"
+  },
+  "kab. labuhanbatu utara": {
+    "lat": 2.425928,
+    "lon": 99.767843,
+    "display_name": "Kabupaten Labuhanbatu Utara, Sumatera Utara, Indonesia",
+    "osm_id": 8483357,
+    "query": "Kabupaten Labuhanbatu Utara, Sumatera Utara, Indonesia"
+  },
+  "kab. lamongan": {
+    "lat": -7.122932,
+    "lon": 112.328193,
+    "display_name": "Lamongan, Jawa Timur, Indonesia",
+    "osm_id": 9676366,
+    "query": "Kabupaten Lamongan, Jawa Timur, Indonesia"
+  },
+  "kab. lampung barat": {
+    "lat": -5.111704,
+    "lon": 104.305787,
+    "display_name": "Lampung Barat, Lampung, Indonesia",
+    "osm_id": 11007420,
+    "query": "Kabupaten Lampung Barat, Indonesia"
+  },
+  "kab. lebak": {
+    "lat": -6.643247,
+    "lon": 106.186884,
+    "display_name": "Lebak, Banten, Indonesia",
+    "osm_id": 7641586,
+    "query": "Kabupaten Lebak, Banten, Indonesia"
+  },
+  "kab. lebong": {
+    "lat": -3.053412,
+    "lon": 102.208966,
+    "display_name": "Lebong, Bengkulu, 39267, Indonesia",
+    "osm_id": 16196029,
+    "query": "Kabupaten Lebong, Bengkulu, Indonesia"
+  },
+  "kab. lima puluh kota": {
+    "lat": 0.027855,
+    "lon": 100.591308,
+    "display_name": "Lima Puluh Kota, Sumatera Barat, Indonesia",
+    "osm_id": 2648047,
+    "query": "Kabupaten Lima Puluh Kota, Sumatera Barat, Indonesia"
+  },
+  "kab. lombok barat": {
+    "lat": -8.671889,
+    "lon": 116.122048,
+    "display_name": "Lombok Barat, Nusa Tenggara Barat, Indonesia",
+    "osm_id": 14315482,
+    "query": "Kabupaten Lombok Barat, Nusa Tenggara Barat, Indonesia"
+  },
+  "kab. lombok barat ntb": {
+    "lat": -8.540897,
+    "lon": 116.106938,
+    "display_name": "Bank BRI Gunungsari, Jalan Gang Merpati, Gunung Sari Indah, Dusun Balekuwu, Gunungsari, Lombok Barat, Nusa Tenggara Barat, 83351, Indonesia",
+    "osm_id": 6226444863,
+    "query": "Kabupaten Lombok Barat Ntb, Nusa Tenggara Barat, Indonesia"
+  },
+  "kab. lombok tengah": {
+    "lat": -8.703071,
+    "lon": 116.289937,
+    "display_name": "Lombok Tengah, Nusa Tenggara Barat, Indonesia",
+    "osm_id": 14315481,
+    "query": "Kabupaten Lombok Tengah, Nusa Tenggara Barat, Indonesia"
+  },
+  "kab. lombok timur": {
+    "lat": -8.633093,
+    "lon": 116.55877,
+    "display_name": "Lombok Timur, Nusa Tenggara Barat, Indonesia",
+    "osm_id": 14315480,
+    "query": "Kabupaten Lombok Timur, Nusa Tenggara Barat, Indonesia"
+  },
+  "kab. lumajang": {
+    "lat": -8.123782,
+    "lon": 113.143675,
+    "display_name": "Lumajang, Jawa Timur, Indonesia",
+    "osm_id": 9674157,
+    "query": "Kabupaten Lumajang, Jawa Timur, Indonesia"
+  },
+  "kab. mahakam ulu": {
+    "lat": 0.622602,
+    "lon": 115.313145,
+    "display_name": "Mahakam Ulu, Kalimantan Timur, 75767, Indonesia",
+    "osm_id": 14921098,
+    "query": "Kabupaten Mahakam Ulu, Kalimantan Timur, Indonesia"
+  },
+  "kab. maluku tengah": {
+    "lat": -3.121446,
+    "lon": 129.459992,
+    "display_name": "Maluku Tengah, Maluku, Indonesia",
+    "osm_id": 13262350,
+    "query": "Kabupaten Maluku Tengah, Indonesia"
+  },
+  "kab. maluku tenggara": {
+    "lat": -5.771488,
+    "lon": 132.73776,
+    "display_name": "Maluku Tenggara, Maluku, 97611, Indonesia",
+    "osm_id": 13262354,
+    "query": "Kabupaten Maluku Tenggara, Indonesia"
+  },
+  "kab. mamasa": {
+    "lat": -3.000366,
+    "lon": 119.320909,
+    "display_name": "Mamasa, Sulawesi Barat, 91362, Indonesia",
+    "osm_id": 14956261,
+    "query": "Kabupaten Mamasa, Sulawesi Barat, Indonesia"
+  },
+  "kab. mamuju": {
+    "lat": -2.539419,
+    "lon": 119.388946,
+    "display_name": "Mamuju, Sulawesi Barat, Indonesia",
+    "osm_id": 14956264,
+    "query": "Kabupaten Mamuju, Sulawesi Barat, Indonesia"
+  },
+  "kab. mamuju tengah": {
+    "lat": -2.021442,
+    "lon": 119.540545,
+    "display_name": "Mamuju Tengah, Sulawesi Barat, 91564, Indonesia",
+    "osm_id": 14956266,
+    "query": "Kabupaten Mamuju Tengah, Sulawesi Barat, Indonesia"
+  },
+  "kab. mandailing natal": {
+    "lat": 0.753652,
+    "lon": 99.216441,
+    "display_name": "Mandailing Natal, Sumatera Utara, Indonesia",
+    "osm_id": 8484429,
+    "query": "Kabupaten Mandailing Natal, Sumatera Utara, Indonesia"
+  },
+  "kab. manggarai barat": {
+    "lat": -8.574128,
+    "lon": 120.061125,
+    "display_name": "Manggarai Barat, Nusa Tenggara Timur, Indonesia",
+    "osm_id": 11228381,
+    "query": "Kabupaten Manggarai Barat, Nusa Tenggara Timur, Indonesia"
+  },
+  "kab. manokwari": {
+    "lat": -0.977676,
+    "lon": 133.753804,
+    "display_name": "Manokwari, Papua Barat, Indonesia",
+    "osm_id": 14905731,
+    "query": "Kabupaten Manokwari, Papua Barat, Indonesia"
+  },
+  "kab. maros": {
+    "lat": -4.965502,
+    "lon": 119.692843,
+    "display_name": "Maros, Sulawesi Selatan, Indonesia",
+    "osm_id": 12350745,
+    "query": "Kabupaten Maros, Sulawesi Selatan, Indonesia"
+  },
+  "kab. medan": {
+    "lat": 3.638949,
+    "lon": 98.700583,
+    "display_name": "Indonesia Theravada Buddhist Centre, 1, Jalan Cemara Asri Boulevard Raya, Kompleks Cemara Asri, Sampali, Kota Medan, Kabupaten Deli Serdang, Sumatera Utara, 20371, Indonesia",
+    "osm_id": 316330470,
+    "query": "Kabupaten Medan, Sumatera Utara, Indonesia"
+  },
+  "kab. minahasa": {
+    "lat": 1.215168,
+    "lon": 124.797888,
+    "display_name": "Minahasa, Sulawesi Utara, Indonesia",
+    "osm_id": 14907628,
+    "query": "Kabupaten Minahasa, Sulawesi Utara, Indonesia"
+  },
+  "kab. mojokerto": {
+    "lat": -7.541338,
+    "lon": 112.509497,
+    "display_name": "Mojokerto, Jawa Timur, Indonesia",
+    "osm_id": 9676367,
+    "query": "Kabupaten Mojokerto, Jawa Timur, Indonesia"
+  },
+  "kab. muna": {
+    "lat": -4.91915,
+    "lon": 122.691834,
+    "display_name": "Muna, Sulawesi Tenggara, Indonesia",
+    "osm_id": 14910165,
+    "query": "Kabupaten Muna, Sulawesi Tenggara, Indonesia"
+  },
+  "kab. nabire": {
+    "lat": -3.346797,
+    "lon": 135.950272,
+    "display_name": "Kabupaten Nabire, Papua Tengah, Indonesia",
+    "osm_id": 7754457,
+    "query": "Kabupaten Nabire, Papua, Indonesia"
+  },
+  "kab. ngada": {
+    "lat": -8.649948,
+    "lon": 120.986707,
+    "display_name": "Ngada, Nusa Tenggara Timur, Indonesia",
+    "osm_id": 11228384,
+    "query": "Kabupaten Ngada, Nusa Tenggara Timur, Indonesia"
+  },
+  "kab. nganjuk": {
+    "lat": -7.615016,
+    "lon": 111.946507,
+    "display_name": "Nganjuk, Jawa Timur, Indonesia",
+    "osm_id": 9676372,
+    "query": "Kabupaten Nganjuk, Jawa Timur, Indonesia"
+  },
+  "kab. ngawi": {
+    "lat": -7.401338,
+    "lon": 111.444508,
+    "display_name": "Inspektorat Pemerintah Kabupaten Ngawi, Jalan Teuku Umar, Cabean, Ketanggi, Ngawi, Jawa Timur, 63211, Indonesia",
+    "osm_id": 1096177866,
+    "query": "Kabupaten Ngawi, Jawa Timur, Indonesia"
+  },
+  "kab. ogan ilir": {
+    "lat": -3.407719,
+    "lon": 104.650842,
+    "display_name": "Ogan Ilir, Sumatera Selatan, Indonesia",
+    "osm_id": 10713041,
+    "query": "Kabupaten Ogan Ilir, Sumatera Selatan, Indonesia"
+  },
+  "__prov__sumatera selatan": {
+    "lat": -3.193136,
+    "lon": 104.018125,
+    "display_name": "Sumatera Selatan, Indonesia",
+    "osm_id": 2390842,
+    "query": "Sumatera Selatan, Indonesia"
+  },
+  "kab. ogan ilir kecamatan indrlaya": {
+    "lat": -3.193136,
+    "lon": 104.018125,
+    "display_name": "Sumatera Selatan, Indonesia",
+    "osm_id": 2390842,
+    "query": "Sumatera Selatan, Indonesia",
+    "fallback_from_province": "Sumatera Selatan"
+  },
+  "kab. pamekasan": {
+    "lat": -7.070813,
+    "lon": 113.500394,
+    "display_name": "Pamekasan, Jawa Timur, Indonesia",
+    "osm_id": 9674058,
+    "query": "Kabupaten Pamekasan, Jawa Timur, Indonesia"
+  },
+  "kab. pangandaran": {
+    "lat": -7.640797,
+    "lon": 108.556729,
+    "display_name": "Pangandaran, Jawa Barat, Indonesia",
+    "osm_id": 14925427,
+    "query": "Kabupaten Pangandaran, Jawa Barat, Indonesia"
+  },
+  "kab. parigi moutong": {
+    "lat": -0.238361,
+    "lon": 119.959931,
+    "display_name": "Parigi Moutong, Sulawesi Tengah, Indonesia",
+    "osm_id": 8758629,
+    "query": "Kabupaten Parigi Moutong, Sulawesi Tengah, Indonesia"
+  },
+  "kab. pati": {
+    "lat": -6.753414,
+    "lon": 111.039998,
+    "display_name": "Pati, Jawa Tengah, Indonesia",
+    "osm_id": 9687058,
+    "query": "Kabupaten Pati, Jawa Tengah, Indonesia"
+  },
+  "kab. pegunungan arfak": {
+    "lat": -1.261192,
+    "lon": 133.649206,
+    "display_name": "Pegunungan Arfak, Papua Barat, Indonesia",
+    "osm_id": 14905733,
+    "query": "Kabupaten Pegunungan Arfak, Papua Barat, Indonesia"
+  },
+  "kab. pekalongan": {
+    "lat": -7.041847,
+    "lon": 109.619888,
+    "display_name": "Pekalongan, Jawa Tengah, Indonesia",
+    "osm_id": 9686827,
+    "query": "Kabupaten Pekalongan, Jawa Tengah, Indonesia"
+  },
+  "kab. penajam paser utara": {
+    "lat": -1.197386,
+    "lon": 116.567303,
+    "display_name": "Penajam Paser Utara, Kalimantan Timur, Indonesia",
+    "osm_id": 14921095,
+    "query": "Kabupaten Penajam Paser Utara, Kalimantan Timur, Indonesia"
+  },
+  "kab. pesawaran": {
+    "lat": -5.455957,
+    "lon": 105.084691,
+    "display_name": "Pesawaran, Lampung, Indonesia",
+    "osm_id": 11007413,
+    "query": "Kabupaten Pesawaran, Lampung, Indonesia"
+  },
+  "kab. pidie": {
+    "lat": 5.1143,
+    "lon": 95.941283,
+    "display_name": "Pidie, Aceh, Indonesia",
+    "osm_id": 8931187,
+    "query": "Kabupaten Pidie, Aceh, Indonesia"
+  },
+  "kab. pidie jaya": {
+    "lat": 5.104771,
+    "lon": 96.211668,
+    "display_name": "Pidie Jaya, Aceh, Indonesia",
+    "osm_id": 8931186,
+    "query": "Kabupaten Pidie Jaya, Aceh, Indonesia"
+  },
+  "kab. polewali mandar": {
+    "lat": -3.30319,
+    "lon": 119.145052,
+    "display_name": "Polewali Mandar, Sulawesi Barat, Indonesia",
+    "osm_id": 14956262,
+    "query": "Kabupaten Polewali Mandar, Sulawesi Barat, Indonesia"
+  },
+  "kab. probolinggo": {
+    "lat": -7.86316,
+    "lon": 113.305105,
+    "display_name": "Probolinggo, Jawa Timur, Indonesia",
+    "osm_id": 9674162,
+    "query": "Kabupaten Probolinggo, Jawa Timur, Indonesia"
+  },
+  "kab. purbalingga": {
+    "lat": -7.32733,
+    "lon": 109.399899,
+    "display_name": "Purbalingga, Jawa Tengah, Indonesia",
+    "osm_id": 9686819,
+    "query": "Kabupaten Purbalingga, Jawa Tengah, Indonesia"
+  },
+  "kab. purworejo": {
+    "lat": -7.707516,
+    "lon": 109.966491,
+    "display_name": "Purworejo, Jawa Tengah, Indonesia",
+    "osm_id": 9686809,
+    "query": "Kabupaten Purworejo, Jawa Tengah, Indonesia"
+  },
+  "kab. rejang lebong": {
+    "lat": -3.438904,
+    "lon": 102.698485,
+    "display_name": "Rejang Lebong, Bengkulu, Indonesia",
+    "osm_id": 16196028,
+    "query": "Kabupaten Rejang Lebong, Bengkulu, Indonesia"
+  },
+  "kab. rembang": {
+    "lat": -6.769863,
+    "lon": 111.455671,
+    "display_name": "Rembang, Jawa Tengah, Indonesia",
+    "osm_id": 9687055,
+    "query": "Kabupaten Rembang, Jawa Tengah, Indonesia"
+  },
+  "kab. rembang kec": {
+    "lat": -6.785614,
+    "lon": 111.482538,
+    "display_name": "Charoen Pokphand Indonesia, Samaran, Rembang, Jawa Tengah, 59261, Indonesia",
+    "osm_id": 646315174,
+    "query": "Kabupaten Rembang Kec, Jawa Tengah, Indonesia"
+  },
+  "kab. samosir": {
+    "lat": 2.593629,
+    "lon": 98.801082,
+    "display_name": "Samosir, Sumatera Utara, Indonesia",
+    "osm_id": 8483347,
+    "query": "Kabupaten Samosir, Sumatera Utara, Indonesia"
+  },
+  "kab. serdang bedagai": {
+    "lat": 3.348553,
+    "lon": 99.000082,
+    "display_name": "Kabupaten Serdang Bedagai, Sumatera Utara, Indonesia",
+    "osm_id": 8483354,
+    "query": "Kabupaten Serdang Bedagai, Sumatera Utara, Indonesia"
+  },
+  "kab. siak": {
+    "lat": 0.827534,
+    "lon": 101.846194,
+    "display_name": "Siak, Riau, Indonesia",
+    "osm_id": 7833359,
+    "query": "Kabupaten Siak, Riau, Indonesia"
+  },
+  "kab. sidoarjo": {
+    "lat": -7.453977,
+    "lon": 112.659387,
+    "display_name": "Sidoarjo, Jawa Timur, Indonesia",
+    "osm_id": 9677345,
+    "query": "Kabupaten Sidoarjo, Jawa Timur, Indonesia"
+  },
+  "kab. sigi": {
+    "lat": -1.321159,
+    "lon": 119.998727,
+    "display_name": "Sigi, Sulawesi Tengah, Indonesia",
+    "osm_id": 8758189,
+    "query": "Kabupaten Sigi, Sulawesi Tengah, Indonesia"
+  },
+  "kab. sijunjung": {
+    "lat": -0.651313,
+    "lon": 101.070761,
+    "display_name": "Sijunjung, Sumatera Barat, 27511, Indonesia",
+    "osm_id": 14954673,
+    "query": "Kabupaten Sijunjung, Sumatera Barat, Indonesia"
+  },
+  "kab. sikka": {
+    "lat": -8.594645,
+    "lon": 122.089552,
+    "display_name": "Sikka, Nusa Tenggara Timur, Indonesia",
+    "osm_id": 11228380,
+    "query": "Kabupaten Sikka, Nusa Tenggara Timur, Indonesia"
+  },
+  "kab. simalungun": {
+    "lat": 2.950708,
+    "lon": 98.784316,
+    "display_name": "Simalungun, Sumatera Utara, Indonesia",
+    "osm_id": 8483351,
+    "query": "Kabupaten Simalungun, Sumatera Utara, Indonesia"
+  },
+  "kab. sinjai": {
+    "lat": -5.200666,
+    "lon": 120.144187,
+    "display_name": "Sinjai, Sulawesi Selatan, Indonesia",
+    "osm_id": 13219266,
+    "query": "Kabupaten Sinjai, Sulawesi Selatan, Indonesia"
+  },
+  "kab. situbondo": {
+    "lat": -7.798609,
+    "lon": 114.264743,
+    "display_name": "Situbondo, Jawa Timur, Indonesia",
+    "osm_id": 9674160,
+    "query": "Kabupaten Situbondo, Jawa Timur, Indonesia"
+  },
+  "kab. sleman": {
+    "lat": -7.689418,
+    "lon": 110.38129,
+    "display_name": "Sleman, Daerah Istimewa Yogyakarta, Indonesia",
+    "osm_id": 5615254,
+    "query": "Kabupaten Sleman, DI Yogyakarta, Indonesia"
+  },
+  "kab. sleman yogyakarta": {
+    "lat": -7.688065,
+    "lon": 110.41383,
+    "display_name": "Universitas Islam Indonesia, Boulevard UII, Ngemplak, Sleman, Daerah Istimewa Yogyakarta, 55786, Indonesia",
+    "osm_id": 1011120230,
+    "query": "Kabupaten Sleman Yogyakarta, DI Yogyakarta, Indonesia"
+  },
+  "kab. solok": {
+    "lat": -0.93103,
+    "lon": 100.804328,
+    "display_name": "Solok, Sumatera Barat, 27365, Indonesia",
+    "osm_id": 14954682,
+    "query": "Kabupaten Solok, Sumatera Barat, Indonesia"
+  },
+  "kab. solok selatan": {
+    "lat": -1.557329,
+    "lon": 101.239478,
+    "display_name": "Solok Selatan, Sumatera Barat, Indonesia",
+    "osm_id": 14954675,
+    "query": "Kabupaten Solok Selatan, Sumatera Barat, Indonesia"
+  },
+  "kab. soppeng": {
+    "lat": -4.31887,
+    "lon": 119.918506,
+    "display_name": "Soppeng, Sulawesi Selatan, Indonesia",
+    "osm_id": 14751866,
+    "query": "Kabupaten Soppeng, Sulawesi Selatan, Indonesia"
+  },
+  "kab. sorong": {
+    "lat": -1.154763,
+    "lon": 131.533614,
+    "display_name": "Sorong, Papua Barat Daya, 98414, Indonesia",
+    "osm_id": 14954913,
+    "query": "Kabupaten Sorong, Papua Barat, Indonesia"
+  },
+  "kab. sragen": {
+    "lat": -7.392456,
+    "lon": 110.953023,
+    "display_name": "Sragen, Jawa Tengah, Indonesia",
+    "osm_id": 6444214,
+    "query": "Kabupaten Sragen, Jawa Tengah, Indonesia"
+  },
+  "kab. sukabumi jabar": {
+    "lat": -6.920813,
+    "lon": 106.948842,
+    "display_name": "Pos Indonesia, Jalan Letnan Jenderal Kosasih, Sukabumi, Kab Sukabumi, Jawa Barat, 43116, Indonesia",
+    "osm_id": 7871337787,
+    "query": "Kabupaten Sukabumi Jabar, Jawa Barat, Indonesia"
+  },
+  "kab. sukoharjo": {
+    "lat": -7.681499,
+    "lon": 110.870029,
+    "display_name": "Sukoharjo, Jawa Tengah, Indonesia",
+    "osm_id": 9687061,
+    "query": "Kabupaten Sukoharjo, Jawa Tengah, Indonesia"
+  },
+  "kab. sumba barat daya": {
+    "lat": -9.537821,
+    "lon": 119.162302,
+    "display_name": "Sumba Barat Daya, Nusa Tenggara Timur, 87254, Indonesia",
+    "osm_id": 11225333,
+    "query": "Kabupaten Sumba Barat Daya, Nusa Tenggara Timur, Indonesia"
+  },
+  "kab. sumedang": {
+    "lat": -6.859718,
+    "lon": 107.920707,
+    "display_name": "Sumedang, Jawa Barat, Indonesia",
+    "osm_id": 14935958,
+    "query": "Kabupaten Sumedang, Jawa Barat, Indonesia"
+  },
+  "kab. tabalong": {
+    "lat": -1.836321,
+    "lon": 115.515534,
+    "display_name": "Tabalong, Kalimantan Selatan, Indonesia",
+    "osm_id": 12989891,
+    "query": "Kabupaten Tabalong, Kalimantan Selatan, Indonesia"
+  },
+  "__prov__sulawesi tengah": {
+    "lat": -1.693779,
+    "lon": 120.808856,
+    "display_name": "Sulawesi Tengah, Indonesia",
+    "osm_id": 2388664,
+    "query": "Sulawesi Tengah, Indonesia"
+  },
+  "kab. tabanan": {
+    "lat": -1.693779,
+    "lon": 120.808856,
+    "display_name": "Sulawesi Tengah, Indonesia",
+    "osm_id": 2388664,
+    "query": "Sulawesi Tengah, Indonesia",
+    "fallback_from_province": "Sulawesi Tengah"
+  },
+  "kab. tanah datar": {
+    "lat": -0.468996,
+    "lon": 100.63616,
+    "display_name": "Tanah Datar, Sumatera Barat, Indonesia",
+    "osm_id": 14954672,
+    "query": "Kabupaten Tanah Datar, Sumatera Barat, Indonesia"
+  },
+  "kab. tanah laut": {
+    "lat": -3.844038,
+    "lon": 114.988859,
+    "display_name": "Tanah Laut, Kalimantan Selatan, Indonesia",
+    "osm_id": 12989884,
+    "query": "Kabupaten Tanah Laut, Kalimantan Selatan, Indonesia"
+  },
+  "kab. tangerang": {
+    "lat": -6.164401,
+    "lon": 106.467931,
+    "display_name": "Kabupaten Tangerang, Banten, Indonesia",
+    "osm_id": 7641584,
+    "query": "Kabupaten Tangerang, Banten, Indonesia"
+  },
+  "kab. tapanuli utara": {
+    "lat": 1.998329,
+    "lon": 99.060534,
+    "display_name": "Kabupaten Tapanuli Utara, Sumatera Utara, Indonesia",
+    "osm_id": 8483344,
+    "query": "Kabupaten Tapanuli Utara, Sumatera Utara, Indonesia"
+  },
+  "kab. tasikmalaya": {
+    "lat": -7.427171,
+    "lon": 108.068423,
+    "display_name": "Tasikmalaya, Jawa Barat, Indonesia",
+    "osm_id": 14925428,
+    "query": "Kabupaten Tasikmalaya, Jawa Barat, Indonesia"
+  },
+  "kab. tasikmalaya kode pos": {
+    "lat": -6.88919,
+    "lon": 107.640472,
+    "display_name": "Jawa Barat, Indonesia",
+    "osm_id": 2388361,
+    "query": "Jawa Barat, Indonesia",
+    "fallback_from_province": "Jawa Barat"
+  },
+  "kab. tegal": {
+    "lat": -7.056443,
+    "lon": 109.131577,
+    "display_name": "Tegal, Jawa Tengah, Indonesia",
+    "osm_id": 9686817,
+    "query": "Kabupaten Tegal, Jawa Tengah, Indonesia"
+  },
+  "kab. timor tengah selatan": {
+    "lat": -9.823051,
+    "lon": 124.435595,
+    "display_name": "Timor Tengah Selatan, Nusa Tenggara Timur, Indonesia",
+    "osm_id": 11226932,
+    "query": "Kabupaten Timor Tengah Selatan, Nusa Tenggara Timur, Indonesia"
+  },
+  "kab. toraja utara": {
+    "lat": -2.861242,
+    "lon": 119.842012,
+    "display_name": "Toraja Utara, Sulawesi Selatan, Indonesia",
+    "osm_id": 14757120,
+    "query": "Kabupaten Toraja Utara, Sulawesi Selatan, Indonesia"
+  },
+  "kab. tulungagung": {
+    "lat": -8.072904,
+    "lon": 111.899641,
+    "display_name": "Tulungagung, Jawa Timur, Indonesia",
+    "osm_id": 9676369,
+    "query": "Kabupaten Tulungagung, Jawa Timur, Indonesia"
+  },
+  "kab. wajo": {
+    "lat": -3.965577,
+    "lon": 120.127938,
+    "display_name": "Wajo, Sulawesi Selatan, Indonesia",
+    "osm_id": 14751874,
+    "query": "Kabupaten Wajo, Sulawesi Selatan, Indonesia"
+  },
+  "kab. wonosobo": {
+    "lat": -7.3998,
+    "lon": 109.920964,
+    "display_name": "Wonosobo, Jawa Tengah, Indonesia",
+    "osm_id": 9686824,
+    "query": "Kabupaten Wonosobo, Jawa Tengah, Indonesia"
+  },
+  "kota ambon": {
+    "lat": -3.695943,
+    "lon": 128.178785,
+    "display_name": "Ambon, Maluku, Indonesia",
+    "osm_id": 13262351,
+    "query": "Kota Ambon, Maluku, Indonesia"
+  },
+  "kota balikpapan": {
+    "lat": -1.239871,
+    "lon": 116.859338,
+    "display_name": "Balikpapan, Kalimantan Timur, Indonesia",
+    "osm_id": 14921096,
+    "query": "Kota Balikpapan, Kalimantan Timur, Indonesia"
+  },
+  "kota banda": {
+    "lat": 5.179233,
+    "lon": 97.148467,
+    "display_name": "Kantor Pos Indonesia, Jalan Merdeka, Banda Sakti, Lhokseumawe, Aceh, 24351, Indonesia",
+    "osm_id": 297484467,
+    "query": "Kota Banda, Aceh, Indonesia"
+  },
+  "kota banda aceh": {
+    "lat": 5.552846,
+    "lon": 95.319291,
+    "display_name": "Banda Aceh, Aceh, Indonesia",
+    "osm_id": 5978331,
+    "query": "Kota Banda Aceh, Indonesia"
+  },
+  "kota bandar lampung": {
+    "lat": -5.429386,
+    "lon": 105.262617,
+    "display_name": "Bandar Lampung, Lampung, Indonesia",
+    "osm_id": 11007414,
+    "query": "Kota Bandar Lampung, Indonesia"
+  },
+  "kota bandung": {
+    "lat": -6.921846,
+    "lon": 107.607083,
+    "display_name": "Kota Bandung, Jawa Barat, Indonesia",
+    "osm_id": 13290062,
+    "query": "Kota Bandung, Jawa Barat, Indonesia"
+  },
+  "kota banjar": {
+    "lat": -8.117329,
+    "lon": 115.091364,
+    "display_name": "Taman Kota Singaraja, Banjar Jawa, Buleleng, Bali, 81113, Indonesia",
+    "osm_id": 648321757,
+    "query": "Kota Banjar, Bali, Indonesia"
+  },
+  "kota banjarbaru": {
+    "lat": -3.44305,
+    "lon": 114.830848,
+    "display_name": "Banjarbaru, Kalimantan Selatan, Indonesia",
+    "osm_id": 12989893,
+    "query": "Kota Banjarbaru, Kalimantan Selatan, Indonesia"
+  },
+  "kota banjarmasin": {
+    "lat": -3.31875,
+    "lon": 114.592583,
+    "display_name": "Banjarmasin, Kalimantan Selatan, Indonesia",
+    "osm_id": 12354003,
+    "query": "Kota Banjarmasin, Kalimantan Selatan, Indonesia"
+  },
+  "kota barat": {
+    "lat": 0.539674,
+    "lon": 123.027746,
+    "display_name": "Kota Barat, Gorontalo, 96136, Indonesia",
+    "osm_id": 13937673368,
+    "query": "Kota Barat, Gorontalo, Indonesia"
+  },
+  "kota baru": {
+    "lat": -1.291529,
+    "lon": 103.733582,
+    "display_name": "Kota Baru, Geragai, Tanjung Jabung Timur, Jambi, 36764, Indonesia",
+    "osm_id": 1308283180,
+    "query": "Kota Baru, Jambi, Indonesia"
+  },
+  "kota baru parahyangan": {
+    "lat": -6.867118,
+    "lon": 107.467945,
+    "display_name": "Kota Baru Parahyangan, Padalarang, Bandung Barat, Jawa Barat, 40714, Indonesia",
+    "osm_id": 13152463,
+    "query": "Kota Baru Parahyangan, Jawa Barat, Indonesia"
+  },
+  "kota batam": {
+    "lat": -8.668303,
+    "lon": 115.212615,
+    "display_name": "Pulau Batam II, Dauh Puri Kelod, Denpasar Barat, Denpasar, Bali, 80114, Indonesia",
+    "osm_id": 1360847195,
+    "query": "Batam, Bali, Indonesia"
+  },
+  "kota batu": {
+    "lat": -7.871167,
+    "lon": 112.526948,
+    "display_name": "Kota Batu, Lowokwaru, Jawa Timur, Indonesia",
+    "osm_id": 9674153,
+    "query": "Kota Batu, Jawa Timur, Indonesia"
+  },
+  "kota bekasi": {
+    "lat": -6.234986,
+    "lon": 106.994544,
+    "display_name": "Bekasi, Jawa Barat, Indonesia",
+    "osm_id": 14509733,
+    "query": "Kota Bekasi, Jawa Barat, Indonesia"
+  },
+  "kota bengkulu": {
+    "lat": -3.792286,
+    "lon": 102.26238,
+    "display_name": "Bengkulu, Teluk Segara, Bengkulu, Indonesia",
+    "osm_id": 16196019,
+    "query": "Kota Bengkulu, Indonesia"
+  },
+  "kota bima": {
+    "lat": -8.453409,
+    "lon": 118.727689,
+    "display_name": "Bima, Bolo, Nusa Tenggara Barat, Indonesia",
+    "osm_id": 13263887,
+    "query": "Kota Bima, Nusa Tenggara Barat, Indonesia"
+  },
+  "kota binjai": {
+    "lat": 3.606396,
+    "lon": 98.489987,
+    "display_name": "Kota Binjai, Sumatera Utara, Indonesia",
+    "osm_id": 8484617,
+    "query": "Kota Binjai, Sumatera Utara, Indonesia"
+  },
+  "kota bitung": {
+    "lat": 1.44344,
+    "lon": 125.194084,
+    "display_name": "Bitung, Maesa, Sulawesi Utara, Indonesia",
+    "osm_id": 14907635,
+    "query": "Kota Bitung, Sulawesi Utara, Indonesia"
+  },
+  "kota blitar": {
+    "lat": -8.098244,
+    "lon": 112.165077,
+    "display_name": "Blitar, Jawa Timur, Indonesia",
+    "osm_id": 9676376,
+    "query": "Kota Blitar, Jawa Timur, Indonesia"
+  },
+  "kota blok": {
+    "lat": -5.456278,
+    "lon": 122.605861,
+    "display_name": "Non Blok, Kanakea Dalam, Baubau, Sulawesi Tenggara, Indonesia",
+    "osm_id": 313230436,
+    "query": "Blok, Sulawesi Tenggara, Indonesia"
+  },
+  "kota blok b": {
+    "lat": -6.165766,
+    "lon": 106.72499,
+    "display_name": "BRI, Interkota Blok B, RW 07, Duri Kosambi, Cengkareng, Jakarta Barat, Daerah Khusus Ibukota Jakarta, 11750, Indonesia",
+    "osm_id": 515426712,
+    "query": "Kota Blok B, DKI Jakarta, Indonesia"
+  },
+  "kota bogor": {
+    "lat": -6.596356,
+    "lon": 106.797319,
+    "display_name": "Bogor, Jawa Barat, Indonesia",
+    "osm_id": 14745927,
+    "query": "Kota Bogor, Jawa Barat, Indonesia"
+  },
+  "kota bontang": {
+    "lat": 0.123655,
+    "lon": 117.471708,
+    "display_name": "Bontang, Kalimantan Timur, Indonesia",
+    "osm_id": 14921093,
+    "query": "Kota Bontang, Kalimantan Timur, Indonesia"
+  },
+  "kota cilegon": {
+    "lat": -6.017389,
+    "lon": 106.053769,
+    "display_name": "Cilegon, Banten, Indonesia",
+    "osm_id": 7641589,
+    "query": "Kota Cilegon, Banten, Indonesia"
+  },
+  "kota cimahi": {
+    "lat": -6.873153,
+    "lon": 107.54231,
+    "display_name": "Cimahi, Jawa Barat, Indonesia",
+    "osm_id": 14935961,
+    "query": "Kota Cimahi, Jawa Barat, Indonesia"
+  },
+  "kota cirebon": {
+    "lat": -6.713704,
+    "lon": 108.560848,
+    "display_name": "Kota Cirebon, Jawa Barat, Indonesia",
+    "osm_id": 16991199,
+    "query": "Kota Cirebon, Jawa Barat, Indonesia"
+  },
+  "kota cirebon kode pos": {
+    "lat": -6.88919,
+    "lon": 107.640472,
+    "display_name": "Jawa Barat, Indonesia",
+    "osm_id": 2388361,
+    "query": "Jawa Barat, Indonesia",
+    "fallback_from_province": "Jawa Barat"
+  },
+  "kota denpasar": {
+    "lat": -8.665335,
+    "lon": 115.217619,
+    "display_name": "Denpasar, Bali, Indonesia",
+    "osm_id": 7789828,
+    "query": "Kota Denpasar, Bali, Indonesia"
+  },
+  "kota depok": {
+    "lat": -6.355317,
+    "lon": 106.828644,
+    "display_name": "Universitas Indonesia Bike Park, RW 03, Srengseng Sawah, Jagakarsa, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, Jawa Barat, 12640, Indonesia",
+    "osm_id": 430471827,
+    "query": "Kota Depok, DKI Jakarta, Indonesia"
+  },
+  "kota gorontalo": {
+    "lat": 0.538443,
+    "lon": 123.059497,
+    "display_name": "Gorontalo, Indonesia",
+    "osm_id": 14909128,
+    "query": "Kota Gorontalo, Indonesia"
+  },
+  "__prov__gorontalo": {
+    "lat": 0.718617,
+    "lon": 122.455593,
+    "display_name": "Gorontalo, Indonesia",
+    "osm_id": 2388665,
+    "query": "Gorontalo, Indonesia"
+  },
+  "kota gorontalo kode pos": {
+    "lat": 0.718617,
+    "lon": 122.455593,
+    "display_name": "Gorontalo, Indonesia",
+    "osm_id": 2388665,
+    "query": "Gorontalo, Indonesia",
+    "fallback_from_province": "Gorontalo"
+  },
+  "kota jakarta barat": {
+    "lat": -6.161569,
+    "lon": 106.743891,
+    "display_name": "Jakarta Barat, Daerah Khusus Ibukota Jakarta, Indonesia",
+    "osm_id": 7626001,
+    "query": "Kota Jakarta Barat, DKI Jakarta, Indonesia"
+  },
+  "kota jakarta pusat": {
+    "lat": -6.18234,
+    "lon": 106.842872,
+    "display_name": "Jakarta Pusat, Daerah Khusus Ibukota Jakarta, Indonesia",
+    "osm_id": 7625977,
+    "query": "Kota Jakarta Pusat, DKI Jakarta, Indonesia"
+  },
+  "kota jambi": {
+    "lat": -1.629692,
+    "lon": 103.607781,
+    "display_name": "Jambi, Indonesia",
+    "osm_id": 14940955,
+    "query": "Kota Jambi, Indonesia"
+  },
+  "kota jayapura": {
+    "lat": -2.538754,
+    "lon": 140.703739,
+    "display_name": "Jayapura, Papua, Indonesia",
+    "osm_id": 7754451,
+    "query": "Kota Jayapura, Papua, Indonesia"
+  },
+  "kota juang kabupaten bireuen": {
+    "lat": 5.205476,
+    "lon": 96.66606,
+    "display_name": "Markas Palang Merah Indonesia Kabupaten Bireuen, Jalan Raya Medan Banda Aceh, Cotgadong, Jeumpa, Bireuen, Aceh, 24251, Indonesia",
+    "osm_id": 1118809627,
+    "query": "Kota Juang Kabupaten Bireuen, Aceh, Indonesia"
+  },
+  "kota kec": {
+    "lat": -1.23293,
+    "lon": 116.815819,
+    "display_name": "SDN 003, Jalan Sultan Hasanuddin, Baru Tengah, Balikpapan Barat, Balikpapan, Kalimantan Timur, 76132, Indonesia",
+    "osm_id": 392033134,
+    "query": "Kota Kec, Kalimantan Barat, Indonesia"
+  },
+  "kota kediri": {
+    "lat": -8.57565,
+    "lon": 115.125756,
+    "display_name": "Kediri, Tabanan, Bali, Indonesia",
+    "osm_id": 20447241,
+    "query": "Kediri, Bali, Indonesia"
+  },
+  "kota kendari": {
+    "lat": -3.991807,
+    "lon": 122.518007,
+    "display_name": "Kendari, Sulawesi Tenggara, Indonesia",
+    "osm_id": 1795267,
+    "query": "Kota Kendari, Sulawesi Tenggara, Indonesia"
+  },
+  "kota kendari sulawesi tenggara": {
+    "lat": -4.001894,
+    "lon": 122.500914,
+    "display_name": "BRI, Jalan Sapati, Kadia, Kendari, Sulawesi Tenggara, 93117, Indonesia",
+    "osm_id": 9880626016,
+    "query": "Kota Kendari Sulawesi Tenggara, Indonesia"
+  },
+  "kota kota batam": {
+    "lat": 1.161697,
+    "lon": 104.04127,
+    "display_name": "Miniature of Indonesia, Tanjung Buntung, Bengkong, Batam, Kepulauan Riau, 29458, Indonesia",
+    "osm_id": 6870959394,
+    "query": "Kota Kota Batam, Kepulauan Riau, Indonesia"
+  },
+  "kota kotamobagu": {
+    "lat": 0.735223,
+    "lon": 124.315406,
+    "display_name": "Kotamobagu, Sulawesi Utara, Indonesia",
+    "osm_id": 14907636,
+    "query": "Kota Kotamobagu, Sulawesi Utara, Indonesia"
+  },
+  "kota kupang": {
+    "lat": -10.163221,
+    "lon": 123.601776,
+    "display_name": "Kupang, Nusa Tenggara Timur, Indonesia",
+    "osm_id": 11226931,
+    "query": "Kota Kupang, Nusa Tenggara Timur, Indonesia"
+  },
+  "kota lama": {
+    "lat": -10.158094,
+    "lon": 123.587368,
+    "display_name": "Kec. Kota Lama, Tode Kisar, Kupang, Nusa Tenggara Timur, 85229, Indonesia",
+    "osm_id": 1613821256,
+    "query": "Kota Lama, Nusa Tenggara Timur, Indonesia"
+  },
+  "kota lhokseumawe": {
+    "lat": 5.178966,
+    "lon": 97.148054,
+    "display_name": "Lhokseumawe, Aceh, Indonesia",
+    "osm_id": 4126220,
+    "query": "Kota Lhokseumawe, Aceh, Indonesia"
+  },
+  "kota madiun": {
+    "lat": -7.629084,
+    "lon": 111.516882,
+    "display_name": "Kota Madiun, Jawa Timur, Indonesia",
+    "osm_id": 9676370,
+    "query": "Kota Madiun, Jawa Timur, Indonesia"
+  },
+  "kota magelang": {
+    "lat": -7.477075,
+    "lon": 110.218216,
+    "display_name": "Kota Magelang, Jawa Tengah, Indonesia",
+    "osm_id": 9686811,
+    "query": "Kota Magelang, Jawa Tengah, Indonesia"
+  },
+  "kota makassar": {
+    "lat": -5.134296,
+    "lon": 119.412428,
+    "display_name": "Makassar, Sulawesi Selatan, Indonesia",
+    "osm_id": 11243159,
+    "query": "Kota Makassar, Sulawesi Selatan, Indonesia"
+  },
+  "kota malang": {
+    "lat": -7.977131,
+    "lon": 112.634027,
+    "display_name": "Kota Malang, Klojen, Jawa Timur, Indonesia",
+    "osm_id": 9674151,
+    "query": "Kota Malang, Jawa Timur, Indonesia"
+  },
+  "kota manado": {
+    "lat": 1.490045,
+    "lon": 124.840767,
+    "display_name": "Manado, Wenang, Sulawesi Utara, Indonesia",
+    "osm_id": 14907638,
+    "query": "Kota Manado, Sulawesi Utara, Indonesia"
+  },
+  "__prov__bengkulu": {
+    "lat": -4.003518,
+    "lon": 101.839347,
+    "display_name": "Bengkulu, Indonesia",
+    "osm_id": 2390837,
+    "query": "Bengkulu, Indonesia"
+  },
+  "kota manna kab bengkulu selatan": {
+    "lat": -4.003518,
+    "lon": 101.839347,
+    "display_name": "Bengkulu, Indonesia",
+    "osm_id": 2390837,
+    "query": "Bengkulu, Indonesia",
+    "fallback_from_province": "Bengkulu"
+  },
+  "kota manokwari": {
+    "lat": -1.506572,
+    "lon": 134.169893,
+    "display_name": "BRI, Jalan Raya Ransiki, Ransiki Kota, Manokwari Selatan, Papua Barat, Indonesia",
+    "osm_id": 201076148,
+    "query": "Kota Manokwari, Papua Barat, Indonesia"
+  },
+  "kota mataram": {
+    "lat": -8.583773,
+    "lon": 116.10685,
+    "display_name": "Mataram, Kec. Selaparang, Nusa Tenggara Barat, Indonesia",
+    "osm_id": 14315479,
+    "query": "Kota Mataram, Nusa Tenggara Barat, Indonesia"
+  },
+  "kota medan": {
+    "lat": 3.589462,
+    "lon": 98.674162,
+    "display_name": "Kota Medan, Sumatera Utara, Indonesia",
+    "osm_id": 8484616,
+    "query": "Kota Medan, Sumatera Utara, Indonesia"
+  },
+  "kota metro": {
+    "lat": -5.114702,
+    "lon": 105.308165,
+    "display_name": "Metro, Lampung, Indonesia",
+    "osm_id": 11007423,
+    "query": "Kota Metro, Lampung, Indonesia"
+  },
+  "kota mojokerto": {
+    "lat": -7.463154,
+    "lon": 112.431985,
+    "display_name": "Kota Mojokerto, Jawa Timur, Indonesia",
+    "osm_id": 12553602,
+    "query": "Kota Mojokerto, Jawa Timur, Indonesia"
+  },
+  "kota padang": {
+    "lat": -0.924759,
+    "lon": 100.363256,
+    "display_name": "Padang, Sumatera Barat, Indonesia",
+    "osm_id": 14954680,
+    "query": "Kota Padang, Sumatera Barat, Indonesia"
+  },
+  "kota padangsidimpuan": {
+    "lat": 1.372696,
+    "lon": 99.272717,
+    "display_name": "Padangsidimpuan, Sumatera Utara, Indonesia",
+    "osm_id": 8484622,
+    "query": "Kota Padangsidimpuan, Sumatera Utara, Indonesia"
+  },
+  "kota palangka raya": {
+    "lat": -2.207292,
+    "lon": 113.916437,
+    "display_name": "Palangka Raya, Kalimantan Tengah, Indonesia",
+    "osm_id": 16179713,
+    "query": "Kota Palangka Raya, Kalimantan Tengah, Indonesia"
+  },
+  "kota palangkaraya": {
+    "lat": -2.207292,
+    "lon": 113.916437,
+    "display_name": "Palangka Raya, Kalimantan Tengah, Indonesia",
+    "osm_id": 16179713,
+    "query": "Kota Palangkaraya, Kalimantan Tengah, Indonesia"
+  },
+  "kota palembang": {
+    "lat": -2.988824,
+    "lon": 104.756851,
+    "display_name": "Palembang, Sumatera Selatan, Indonesia",
+    "osm_id": 10713145,
+    "query": "Kota Palembang, Sumatera Selatan, Indonesia"
+  },
+  "kota palu": {
+    "lat": -0.905155,
+    "lon": 119.872237,
+    "display_name": "Palu, Sulawesi Tengah, Indonesia",
+    "osm_id": 4277707,
+    "query": "Kota Palu, Sulawesi Tengah, Indonesia"
+  },
+  "kota pangkal pinang": {
+    "lat": -2.120673,
+    "lon": 106.11346,
+    "display_name": "Pangkalpinang, Kepulauan Bangka Belitung, Indonesia",
+    "osm_id": 11018585,
+    "query": "Kota Pangkal Pinang, Bangka Belitung, Indonesia"
+  },
+  "kota pangkalpinang": {
+    "lat": -2.120673,
+    "lon": 106.11346,
+    "display_name": "Pangkalpinang, Kepulauan Bangka Belitung, Indonesia",
+    "osm_id": 11018585,
+    "query": "Kota Pangkalpinang, Bangka Belitung, Indonesia"
+  },
+  "kota pariaman": {
+    "lat": -0.626389,
+    "lon": 100.117778,
+    "display_name": "Pariaman, Sumatera Barat, Indonesia",
+    "osm_id": 14954679,
+    "query": "Kota Pariaman, Sumatera Barat, Indonesia"
+  },
+  "kota payakumbuh": {
+    "lat": -0.224269,
+    "lon": 100.631942,
+    "display_name": "Payakumbuh, Sumatera Barat, 26218, Indonesia",
+    "osm_id": 14954676,
+    "query": "Kota Payakumbuh, Sumatera Barat, Indonesia"
+  },
+  "__prov__jawa tengah": {
+    "lat": -7.303241,
+    "lon": 110.004414,
+    "display_name": "Jawa Tengah, Indonesia",
+    "osm_id": 2388357,
+    "query": "Jawa Tengah, Indonesia"
+  },
+  "kota pekalomgan": {
+    "lat": -7.303241,
+    "lon": 110.004414,
+    "display_name": "Jawa Tengah, Indonesia",
+    "osm_id": 2388357,
+    "query": "Jawa Tengah, Indonesia",
+    "fallback_from_province": "Jawa Tengah"
+  },
+  "kota pekalongan": {
+    "lat": -6.890506,
+    "lon": 109.676149,
+    "display_name": "Pekalongan, Jawa Tengah, Indonesia",
+    "osm_id": 9686826,
+    "query": "Kota Pekalongan, Jawa Tengah, Indonesia"
+  },
+  "kota pekanbaru": {
+    "lat": 0.526246,
+    "lon": 101.451573,
+    "display_name": "Pekanbaru, Pekanbaru Kota, Riau, Indonesia",
+    "osm_id": 16563796,
+    "query": "Kota Pekanbaru, Riau, Indonesia"
+  },
+  "kota pekanbaru riau": {
+    "lat": 0.464104,
+    "lon": 101.372652,
+    "display_name": "PT. Pos Indonesia, Persero, Tuah Karya, Tuah Madani, Pekanbaru, Binawidya, Riau, Indonesia",
+    "osm_id": 458896258,
+    "query": "Kota Pekanbaru Riau, Indonesia"
+  },
+  "kota pematangsiantar": {
+    "lat": 2.958863,
+    "lon": 99.065365,
+    "display_name": "Kota Pematangsiantar, Sumatera Utara, Indonesia",
+    "osm_id": 8484618,
+    "query": "Kota Pematangsiantar, Sumatera Utara, Indonesia"
+  },
+  "kota pontianak": {
+    "lat": -0.02269,
+    "lon": 109.344749,
+    "display_name": "Pontianak, Kalimantan Barat, Indonesia",
+    "osm_id": 10617336,
+    "query": "Kota Pontianak, Kalimantan Barat, Indonesia"
+  },
+  "kota raja": {
+    "lat": -8.848036,
+    "lon": 121.644788,
+    "display_name": "Kota Raja, Ende, Nusa Tenggara Timur, 86315, Indonesia",
+    "osm_id": 1271856105,
+    "query": "Kota Raja, Nusa Tenggara Timur, Indonesia"
+  },
+  "__prov__papua": {
+    "lat": -2.474915,
+    "lon": 138.08485,
+    "display_name": "Papua, Indonesia",
+    "osm_id": 4521144,
+    "query": "Papua, Indonesia"
+  },
+  "kota raja luar": {
+    "lat": -2.474915,
+    "lon": 138.08485,
+    "display_name": "Papua, Indonesia",
+    "osm_id": 4521144,
+    "query": "Papua, Indonesia",
+    "fallback_from_province": "Papua"
+  },
+  "kota sabang": {
+    "lat": 5.892745,
+    "lon": 95.322575,
+    "display_name": "Sabang, Aceh, Indonesia",
+    "osm_id": 9020791,
+    "query": "Kota Sabang, Aceh, Indonesia"
+  },
+  "kota salatiga": {
+    "lat": -7.330264,
+    "lon": 110.499535,
+    "display_name": "Salatiga, Jawa Tengah, Indonesia",
+    "osm_id": 9686812,
+    "query": "Kota Salatiga, Jawa Tengah, Indonesia"
+  },
+  "kota samarinda": {
+    "lat": -0.50178,
+    "lon": 117.139309,
+    "display_name": "Samarinda, Kalimantan Timur, Indonesia",
+    "osm_id": 14921097,
+    "query": "Kota Samarinda, Kalimantan Timur, Indonesia"
+  },
+  "kota selatan": {
+    "lat": 0.541904,
+    "lon": 123.056616,
+    "display_name": "Kota Selatan, Gorontalo, 96114, Indonesia",
+    "osm_id": 13937673369,
+    "query": "Kota Selatan, Gorontalo, Indonesia"
+  },
+  "kota selatn kota": {
+    "lat": 0.718617,
+    "lon": 122.455593,
+    "display_name": "Gorontalo, Indonesia",
+    "osm_id": 2388665,
+    "query": "Gorontalo, Indonesia",
+    "fallback_from_province": "Gorontalo"
+  },
+  "kota semarang": {
+    "lat": -6.990399,
+    "lon": 110.42291,
+    "display_name": "Kota Semarang, Jawa Tengah, Indonesia",
+    "osm_id": 8409116,
+    "query": "Kota Semarang, Jawa Tengah, Indonesia"
+  },
+  "kota serang": {
+    "lat": -6.116966,
+    "lon": 106.151808,
+    "display_name": "Serang, Banten, Indonesia",
+    "osm_id": 7641588,
+    "query": "Kota Serang, Banten, Indonesia"
+  },
+  "kota sibolga": {
+    "lat": 1.734078,
+    "lon": 98.789727,
+    "display_name": "BNI, Jalan Lintas Barat Sumatera, Aek Manis, Kota Sibolga, Indonesia",
+    "osm_id": 10675941960,
+    "query": "Kota Sibolga, Sumatera Utara, Indonesia"
+  },
+  "kota sorong": {
+    "lat": -0.86341,
+    "lon": 131.25448,
+    "display_name": "Sorong, Papua Barat Daya, Indonesia",
+    "osm_id": 14905729,
+    "query": "Kota Sorong, Papua Barat, Indonesia"
+  },
+  "kota sumbar": {
+    "lat": -0.958424,
+    "lon": 100.396278,
+    "display_name": "Universitas Putra Indonesia, Jl. Ujung Tanah , Lubuk Begalung Nan XX , Kec. Lubuk Begalung , Kota Padang , Sumatera Barat 25223, Lubukbegalung Nan 20, Padang, Sumatera Barat, 25155, Indonesia",
+    "osm_id": 12803208,
+    "query": "Kota Sumbar, Sumatera Barat, Indonesia"
+  },
+  "kota surabaya": {
+    "lat": -7.246284,
+    "lon": 112.737767,
+    "display_name": "Surabaya, Jawa Timur, Indonesia",
+    "osm_id": 8225862,
+    "query": "Kota Surabaya, Jawa Timur, Indonesia"
+  },
+  "kota surakarta": {
+    "lat": -7.569249,
+    "lon": 110.828448,
+    "display_name": "Surakarta, Kecamatan Pasar Kliwon, Jawa Tengah, Indonesia",
+    "osm_id": 9687063,
+    "query": "Kota Surakarta, Jawa Tengah, Indonesia"
+  },
+  "kota tangerang": {
+    "lat": -6.176192,
+    "lon": 106.638216,
+    "display_name": "Tangerang, Banten, Indonesia",
+    "osm_id": 7641583,
+    "query": "Kota Tangerang, Banten, Indonesia"
+  },
+  "kota tangerang selatan": {
+    "lat": -6.322702,
+    "lon": 106.708574,
+    "display_name": "Tangerang Selatan, Banten, Indonesia",
+    "osm_id": 7641582,
+    "query": "Kota Tangerang Selatan, Banten, Indonesia"
+  },
+  "kota tanjung pinang": {
+    "lat": 0.923691,
+    "lon": 104.446094,
+    "display_name": "Tanjungpinang, Kepulauan Riau, Indonesia",
+    "osm_id": 10660352,
+    "query": "Kota Tanjung Pinang, Kepulauan Riau, Indonesia"
+  },
+  "kota tanjungpinang": {
+    "lat": 0.923691,
+    "lon": 104.446094,
+    "display_name": "Tanjungpinang, Kepulauan Riau, Indonesia",
+    "osm_id": 10660352,
+    "query": "Kota Tanjungpinang, Kepulauan Riau, Indonesia"
+  },
+  "kota tarakan": {
+    "lat": 3.300017,
+    "lon": 117.633016,
+    "display_name": "Tarakan, Kalimantan Utara, Indonesia",
+    "osm_id": 9884460,
+    "query": "Kota Tarakan, Kalimantan Utara, Indonesia"
+  },
+  "kota tarakan kalimantan utara": {
+    "lat": 3.308995,
+    "lon": 117.610036,
+    "display_name": "Pertamina Hulu Indonesia Regional 3 Zona 10 Tarakan Field, Pamusian, Tarakan, Kalimantan Utara, Indonesia",
+    "osm_id": 1545011975,
+    "query": "Kota Tarakan Kalimantan Utara, Indonesia"
+  },
+  "kota tasikmalaya": {
+    "lat": -7.326248,
+    "lon": 108.220115,
+    "display_name": "Tasikmalaya, Jawa Barat, Indonesia",
+    "osm_id": 14925431,
+    "query": "Kota Tasikmalaya, Jawa Barat, Indonesia"
+  },
+  "kota tegal": {
+    "lat": -7.825736,
+    "lon": 110.392203,
+    "display_name": "Gedung Markas dan Unit Tranfusi Darah Palang Merah Indonesia Kota Yogyakarta, 25, Jalan Tegal Gendu, Prenggan, Kotagede, Kota Yogyakarta, Berbah, Daerah Istimewa Yogyakarta, 55172, Indonesia",
+    "osm_id": 610186712,
+    "query": "Kota Tegal, DI Yogyakarta, Indonesia"
+  },
+  "kota tengah kota": {
+    "lat": 0.577305,
+    "lon": 123.046414,
+    "display_name": "Limboto - Kota Gorontalo, Telaga, Tomulabutao, Gorontalo, Sipatana, Gorontalo, 96139, Indonesia",
+    "osm_id": 332415548,
+    "query": "Kota Tengah Kota, Gorontalo, Indonesia"
+  },
+  "kota ternate": {
+    "lat": 0.785204,
+    "lon": 127.383234,
+    "display_name": "Ternate, Maluku Utara, Indonesia",
+    "osm_id": 13263676,
+    "query": "Kota Ternate, Maluku Utara, Indonesia"
+  },
+  "kota ternate tengah": {
+    "lat": 0.784886,
+    "lon": 127.383542,
+    "display_name": "PMI Kota Ternate, Jalan Stadion, Kota Baru, Ternate, Maluku Utara, 97714, Indonesia",
+    "osm_id": 12390350355,
+    "query": "Kota Ternate Tengah, Maluku Utara, Indonesia"
+  },
+  "kota tidore kepulauan": {
+    "lat": 0.67868,
+    "lon": 127.448316,
+    "display_name": "Tidore Kepulauan, Maluku Utara, Indonesia",
+    "osm_id": 13263677,
+    "query": "Kota Tidore Kepulauan, Maluku Utara, Indonesia"
+  },
+  "kota tim": {
+    "lat": 0.718617,
+    "lon": 122.455593,
+    "display_name": "Gorontalo, Indonesia",
+    "osm_id": 2388665,
+    "query": "Gorontalo, Indonesia",
+    "fallback_from_province": "Gorontalo"
+  },
+  "kota timur": {
+    "lat": 0.541603,
+    "lon": 123.068862,
+    "display_name": "Kota Timur, Gorontalo, 96114, Indonesia",
+    "osm_id": 13937673370,
+    "query": "Kota Timur, Gorontalo, Indonesia"
+  },
+  "kota tomohon": {
+    "lat": 1.325591,
+    "lon": 124.838605,
+    "display_name": "Tomohon, Sulawesi Utara, Indonesia",
+    "osm_id": 14907637,
+    "query": "Kota Tomohon, Sulawesi Utara, Indonesia"
+  },
+  "kota uneng": {
+    "lat": -8.61244,
+    "lon": 122.211225,
+    "display_name": "Kota Uneng, Sikka, Nusa Tenggara Timur, 86111, Indonesia",
+    "osm_id": 1271855530,
+    "query": "Kota Uneng, Nusa Tenggara Timur, Indonesia"
+  },
+  "kota utara kota": {
+    "lat": 0.546773,
+    "lon": 123.07917,
+    "display_name": "Rumah Dinas Bank Indonesia, Jalan Profesor Dokter Aloei Saboe, Dembe II, Gorontalo, Kota Timur, Gorontalo, 96135, Indonesia",
+    "osm_id": 1252798875,
+    "query": "Kota Utara Kota, Gorontalo, Indonesia"
+  },
+  "kota yogyakarta": {
+    "lat": -7.801349,
+    "lon": 110.364735,
+    "display_name": "Kota Yogyakarta, Depok, Daerah Istimewa Yogyakarta, Indonesia",
+    "osm_id": 5615250,
+    "query": "Kota Yogyakarta, DI Yogyakarta, Indonesia"
+  }
+}

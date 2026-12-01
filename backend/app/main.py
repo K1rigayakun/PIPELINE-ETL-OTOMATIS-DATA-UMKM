@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         overview = await container.store.get_overview()
         if overview.total_clean_umkm == 0:
             await container.orchestrator.execute_micro_batch(
-                batch_size=settings.etl_batch_size, source_mode="mixed"
+                batch_size=settings.initial_seed_batch_size, source_mode="mixed"
             )
     container.scheduler.start()
 

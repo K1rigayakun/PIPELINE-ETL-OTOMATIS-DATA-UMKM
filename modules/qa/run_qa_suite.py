@@ -58,7 +58,7 @@ def build_consolidated_markdown(
     lines = [
         "# Laporan Konsolidasi QA, Rekonsiliasi & Verifikasi Restore Capstone MSBD",
         "",
-        "- **Penanggung Jawab**: Habil Rizky Tazir (241712030) — QA, Rekonsiliasi & Dokumentasi",
+        "- **Penanggung Jawab**: Habil Rizky Tazir (241712030) - QA, Rekonsiliasi & Dokumentasi",
         f"- **Waktu Eksekusi**: `{generated_at}`",
         f"- **Mode Pengujian**: `{mode}`",
         f"- **Skala Data Diuji**: `{s['mongo_raw_documents']}` dokumen mentah lintas `{s['provinces_covered']}` provinsi",

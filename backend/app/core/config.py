@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     etl_scheduler_enabled: bool = True
     etl_interval_seconds: int = 15
     etl_batch_size: int = 6
+    initial_seed_batch_size: int = 1280
 
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 

@@ -157,17 +157,35 @@ export function OrchestratorView({
 
             <div>
               <label className="block text-xs font-semibold text-[#1B365D] mb-1">
-                Ukuran Batch (Record)
+                Ukuran Batch (1 - 1.500 Record)
               </label>
               <input
                 type="number"
                 min={1}
-                max={30}
+                max={1500}
                 value={batchSize}
-                onChange={(e) => setBatchSize(Number(e.target.value) || 6)}
+                onChange={(e) => setBatchSize(Math.min(1500, Math.max(1, Number(e.target.value) || 6)))}
                 className="w-full px-3 py-2 text-sm rounded-lg border border-[#D8ECF4] bg-white text-[#1B365D] font-mono"
               />
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-[#475569] font-medium">Preset Skala:</span>
+            {[6, 50, 200, 600, 1250].map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => setBatchSize(preset)}
+                className={`px-2.5 py-1 rounded-md border font-mono font-semibold cursor-pointer ${
+                  batchSize === preset
+                    ? "bg-[#005A9C] text-white border-[#005A9C]"
+                    : "bg-[#F6FAFD] text-[#1B365D] border-[#D8ECF4] hover:border-[#005A9C]"
+                }`}
+              >
+                {preset === 600 ? "600 (Uji Skala)" : preset === 1250 ? "1.250 (Penuh)" : preset}
+              </button>
+            ))}
           </div>
 
           <button

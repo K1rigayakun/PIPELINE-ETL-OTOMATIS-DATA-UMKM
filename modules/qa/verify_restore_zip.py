@@ -101,7 +101,7 @@ def _parse_mongoexport_file(json_path: Path) -> List[Dict[str, Any]]:
         return []
     if raw.startswith("["):
         return json.loads(raw)
-    return [json.loads(line) for line in raw.splitlines() if line.strip()]
+    return [json.loads(line) for line in raw.replace("\r\n", "\n").split("\n") if line.strip()]
 
 
 def _pg_sql_to_sqlite_sql(pg_sql: str) -> str:

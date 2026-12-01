@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 E164_ID_PATTERN = re.compile(r"^\+62[1-9][0-9]{6,14}$")
-LEGAL_PREFIX_PATTERN = re.compile(r"^(cv|pt|ud|pd|galeri|toko)\.?\s+", flags=re.IGNORECASE)
+LEGAL_PREFIX_PATTERN = re.compile(r"^(cv|pt|ud|tb|pd|fa|koperasi|galeri|toko|warung|usaha)\.?\s+", flags=re.IGNORECASE)
 
 SECTOR_HARMONIZATION: dict[str, str] = {
     "f&b": "Kuliner & F&B",
@@ -14,14 +14,21 @@ SECTOR_HARMONIZATION: dict[str, str] = {
     "olahan pangan": "Kuliner & F&B",
     "makanan": "Kuliner & F&B",
     "minuman": "Kuliner & F&B",
+    "camilan nusantara": "Kuliner & F&B",
+    "pesona kopi & teh nusantara": "Kuliner & F&B",
     "wastra": "Fashion & Wastra",
     "fashion": "Fashion & Wastra",
     "fashion & wastra": "Fashion & Wastra",
+    "wastra . ready to wear": "Fashion & Wastra",
+    "ready to wear": "Fashion & Wastra",
+    "aksesoris": "Fashion & Wastra",
     "batik": "Fashion & Wastra",
     "tenun": "Fashion & Wastra",
     "kerajinan": "Kriya & Kerajinan",
     "kriya": "Kriya & Kerajinan",
     "kriya & kerajinan": "Kriya & Kerajinan",
+    "home decor": "Kriya & Kerajinan",
+    "handycraft": "Kriya & Kerajinan",
     "perkebunan": "Agribisnis",
     "pertanian": "Agribisnis",
     "perikanan": "Agribisnis",
@@ -30,7 +37,42 @@ SECTOR_HARMONIZATION: dict[str, str] = {
     "perdagangan": "Jasa & Lainnya",
     "jasa": "Jasa & Lainnya",
     "jasa & lainnya": "Jasa & Lainnya",
+    "beauty & body care": "Jasa & Lainnya",
 }
+
+_SECTOR_KEYWORD_RULES: list[tuple[str, tuple[str, ...]]] = [
+    (
+        "Kuliner & F&B",
+        (
+            "camilan", "kopi", "teh", "kuliner", "f&b", "olahan pangan", "makanan",
+            "minuman", "pangan", "roti", "kue", "jamu", "bandeng", "abon", "cokelat",
+            "snack", "sambal", "bumbu", "keripik", "katering", "warung makan",
+        ),
+    ),
+    (
+        "Fashion & Wastra",
+        (
+            "wastra", "ready to wear", "aksesoris", "fashion", "batik", "tenun",
+            "pakaian", "baju", "busana", "tas", "sepatu", "hijab", "songket",
+            "ulos", "sulam", "bordir", "rajut", "konveksi", "kain", "sandal",
+        ),
+    ),
+    (
+        "Kriya & Kerajinan",
+        (
+            "home decor", "kriya", "kerajinan", "handycraft", "handicraft", "mebel",
+            "furnitur", "rotan", "bambu", "kayu", "logam", "keramik", "gerabah",
+            "anyaman", "souvenir", "cenderamata", "ukir", "decor",
+        ),
+    ),
+    (
+        "Agribisnis",
+        (
+            "agribisnis", "agrobisnis", "pertanian", "perkebunan", "perikanan",
+            "peternakan", "kelautan", "madu", "rempah", "tani", "ternak", "bibit",
+        ),
+    ),
+]
 
 _ADDR_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bJln\.?\s*", re.IGNORECASE), "Jl. "),
@@ -80,7 +122,12 @@ def normalize_address(raw_address: str | None) -> str:
 def harmonize_sector(raw_sector: str | None) -> str:
     """Map heterogeneous sector labels to the 5 standardized UMKM sectors."""
     key = (raw_sector or "").strip().lower()
-    return SECTOR_HARMONIZATION.get(key, "Jasa & Lainnya")
+    if key in SECTOR_HARMONIZATION:
+        return SECTOR_HARMONIZATION[key]
+    for canonical, keywords in _SECTOR_KEYWORD_RULES:
+        if any(kw in key for kw in keywords):
+            return canonical
+    return "Jasa & Lainnya"
 
 
 def strip_legal_prefix(business_name: str) -> str:

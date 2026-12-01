@@ -1,0 +1,63 @@
+{
+  "verified_at": "2026-12-01T23:20:47.223186+07:00",
+  "zip_path": "backups\\live_full_backup.zip",
+  "mode": "docker",
+  "passed": true,
+  "recovery_pct": 100.0,
+  "zip_integrity_ok": true,
+  "checksums_checked": false,
+  "checksums_ok": true,
+  "sql_dump_found": "postgres/umkm_warehouse.sql",
+  "mongo_exports_found": {
+    "raw_umkm_documents": "mongodb/raw_umkm_documents.json",
+    "source_metadata_logs": "mongodb/source_metadata_logs.json"
+  },
+  "schema_tables_restored": [
+    "dq_metrics_snapshot",
+    "etl_audit_log",
+    "rejected_records",
+    "umkm_clean",
+    "umkm_enrichment_log"
+  ],
+  "schema_missing_tables": [],
+  "postgres_comparison": {
+    "dq_metrics_snapshot": {
+      "expected": 4,
+      "restored": 4,
+      "matched": true
+    },
+    "etl_audit_log": {
+      "expected": 4,
+      "restored": 4,
+      "matched": true
+    },
+    "rejected_records": {
+      "expected": 142,
+      "restored": 142,
+      "matched": true
+    },
+    "umkm_clean": {
+      "expected": 1150,
+      "restored": 1150,
+      "matched": true
+    },
+    "umkm_enrichment_log": {
+      "expected": 2320,
+      "restored": 2320,
+      "matched": true
+    }
+  },
+  "mongodb_comparison": {
+    "raw_umkm_documents": {
+      "expected": 1298,
+      "restored": 1298,
+      "matched": true
+    },
+    "source_metadata_logs": {
+      "expected": 5,
+      "restored": 5,
+      "matched": true
+    }
+  },
+  "errors": []
+}

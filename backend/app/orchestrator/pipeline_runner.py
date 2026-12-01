@@ -171,7 +171,7 @@ class PipelineOrchestrator:
                         "audit": audit.model_dump(mode="json"),
                         "snapshot": snapshot.model_dump(mode="json"),
                         "overview": overview.model_dump(mode="json"),
-                        "new_logs": [item.model_dump(mode="json") for item in new_logs],
+                        "new_logs": [item.model_dump(mode="json") for item in new_logs[:100]],
                     }
                 )
 
@@ -179,7 +179,7 @@ class PipelineOrchestrator:
                     message=f"Micro-batch {batch_id} selesai diproses ({len(consumed_docs)} record)",
                     audit=audit,
                     snapshot=snapshot,
-                    new_logs=new_logs,
+                    new_logs=new_logs[:100],
                 )
             finally:
                 self.is_executing = False

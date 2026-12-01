@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import os
+import re
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -11,150 +14,155 @@ from bs4 import BeautifulSoup
 
 logger = logging.getLogger(__name__)
 
-KKI_BI_URL = "https://www.karyakreatifindonesia.co.id/produk-umkm-kki"
+KKI_BI_URL = "https://www.karyakreatifindonesia.co.id/umkm-unggulan"
+DEFAULT_KKI_JSON = Path(__file__).resolve().parent.parent / "data" / "kki_bi_catalog.json"
 
-# Curated catalog fallback aligned with KKI Bank Indonesia UMKM profiles
-_KKI_BI_CATALOG_POOL: list[dict[str, Any]] = [
-    {
-        "source_id": "BI-UMKM-101",
-        "nama_usaha": "Keripik Tempe Sanan Putra",
-        "pemilik": "Agus Prasetyo",
-        "sektor": "F&B",
-        "alamat": "",
-        "kota": "Malang",
-        "provinsi": "Jawa Timur",
-        "kontak": "0812-3344-5566",
-        "email": "tempemalangsanan@umkm.id",
-        "kurasi": "Kurasi Nasional KKI",
-        "lat": -7.9547,
-        "lng": 112.6462,
-    },
-    {
-        "source_id": "BI-UMKM-102",
-        "nama_usaha": "Tenun Lurik Prasojo Klaten",
-        "pemilik": "Sri Lestari",
-        "sektor": "Wastra",
-        "alamat": "Jl. Pedan Raya No. 11",
-        "kota": "Klaten",
-        "provinsi": "Jawa Tengah",
-        "kontak": "85640112233",
-        "email": "lurikprasojo@klaten.id",
-        "kurasi": "Kurasi Unggulan KKI",
-        "lat": None,
-        "lng": None,
-    },
-    {
-        "source_id": "BI-UMKM-103",
-        "nama_usaha": "Kopi Toraja Sapan Mandiri",
-        "pemilik": "Yohanis Rante",
-        "sektor": "Perkebunan",
-        "alamat": "Jl. Poros Rantepao No. 34",
-        "kota": "Toraja Utara",
-        "provinsi": "Sulawesi Selatan",
-        "kontak": "+62 813-4200-7788",
-        "email": "kopi@torajasapan.id",
-        "kurasi": "Kurasi Ekspor KKI",
-        "lat": -2.9712,
-        "lng": 119.9001,
-    },
-    {
-        "source_id": "BI-UMKM-104",
-        "nama_usaha": "Pempek Cek Ina Palembang",
-        "pemilik": "Ina Marlina",
-        "sektor": "Olahan Pangan",
-        "alamat": "Jl. Merdeka No. 17, Ilir Barat",
-        "kota": "Palembang",
-        "provinsi": "Sumatera Selatan",
-        "kontak": "081373112200",
-        "email": "order@pempekcekina.id",
-        "kurasi": "Kurasi Nasional KKI",
-        "lat": -2.9896,
-        "lng": 104.7481,
-    },
-    {
-        "source_id": "BI-UMKM-105",
-        "nama_usaha": "Batik Tulis Trusmi Ayu",
-        "pemilik": "Nining Suryani",
-        "sektor": "Wastra",
-        "alamat": "",
-        "kota": "Cirebon",
-        "provinsi": "Jawa Barat",
-        "kontak": "0815-6412-9001",
-        "email": "batik@trusmiayu.id",
-        "kurasi": "Kurasi Unggulan KKI",
-        "lat": None,
-        "lng": None,
-    },
-    {
-        "source_id": "BI-UMKM-106",
-        "nama_usaha": "Karawo Gorontalo Lestari",
-        "pemilik": "Siti Hadijah",
-        "sektor": "Fashion",
-        "alamat": "Jl. Nani Wartabone No. 22",
-        "kota": "Gorontalo",
-        "provinsi": "Gorontalo",
-        "kontak": "085240019988",
-        "email": "karawo@gorontalolestari.id",
-        "kurasi": "Kurasi Ekspor KKI",
-        "lat": 0.5435,
-        "lng": 123.0568,
-    },
-]
+_CITY_RE = re.compile(
+    r"\b(?:Kabupaten|Kab\.?|Kota)\s+([A-Za-z][A-Za-z\s]{2,28}?)(?=\s*(?:,|\.|;|-|\(|\d|Prov|Indonesia|$))",
+    re.IGNORECASE,
+)
+
+
+def _extract_city(alamat: str, provinsi: str) -> str:
+    if alamat:
+        m = _CITY_RE.search(alamat)
+        if m:
+            prefix = m.group(0).split()[0].lower()
+            name = m.group(1).strip(" .,-")
+            if len(name) >= 3:
+                return ("Kab. " if prefix.startswith("kab") else "Kota ") + name.title()
+    return f"Kota {provinsi}" if provinsi else "Jakarta"
 
 
 class KkiBiScraper:
-    """Extracts UMKM profiles from Katalog KKI Bank Indonesia via HTTP + BeautifulSoup4."""
+    """Extracts UMKM profiles from Katalog KKI Bank Indonesia via HTML + BeautifulSoup4 or real snapshot."""
 
-    def __init__(self, url: str = KKI_BI_URL, live_scrape: bool | None = None) -> None:
+    def __init__(
+        self,
+        url: str = KKI_BI_URL,
+        catalog_path: Path = DEFAULT_KKI_JSON,
+        live_scrape: bool | None = None,
+    ) -> None:
         self.url = url
+        self.catalog_path = catalog_path
         self.live_scrape = (
             live_scrape
             if live_scrape is not None
             else os.getenv("LIVE_SCRAPE_ENABLED", "false").lower() == "true"
         )
 
-    def fetch_live_html(self, timeout: float = 5.0) -> list[dict[str, Any]]:
-        """Attempt live HTML extraction from KKI BI catalog cards."""
-        headers = {
-            "User-Agent": "UMKM-DataPulse-ETL/1.0 (Capstone MSBD D3TI USU)"
+    def _parse_detail_page(
+        self, idx: int, card_url: str, card_name: str, prov: str, sektor: str, timeout: float = 10.0
+    ) -> dict[str, Any]:
+        headers = {"User-Agent": "UMKM-DataPulse-ETL/1.0 (Capstone MSBD D3TI USU)"}
+        slug = card_url.rstrip("/").rsplit("/", 1)[-1]
+        pemilik = ""
+        kontak = ""
+        email = ""
+        alamat = ""
+        nama = card_name
+        try:
+            r = requests.get(card_url, headers=headers, timeout=timeout)
+            r.raise_for_status()
+            sd = BeautifulSoup(r.text, "html.parser")
+            h1 = sd.select_one("h1")
+            if h1 and h1.get_text(strip=True):
+                nama = h1.get_text(" ", strip=True)
+            hp = ""
+            tlp = ""
+            wa = ""
+            for li in sd.select("ul.sosmed li"):
+                img = li.find("img")
+                a = li.find("a")
+                src = (img.get("src", "") if img else "").lower()
+                href = (a.get("href", "") if a else "").strip()
+                txt = li.get_text(" ", strip=True)
+                if "logo-user" in src:
+                    pemilik = txt
+                elif "logo-hp" in src:
+                    hp = href.replace("tel:", "").strip() if href.startswith("tel:") else txt
+                elif "logo-tlp" in src:
+                    tlp = href.replace("tel:", "").strip() if href.startswith("tel:") else txt
+                elif "logo-wa" in src and "wa.me/" in href:
+                    wa = href.split("wa.me/")[-1].split("?")[0].strip("/")
+                elif "logo-mail" in src:
+                    email = href.replace("mailto:", "").strip() if href.startswith("mailto:") else txt
+                elif "logo-loc" in src:
+                    alamat = txt
+            kontak = hp or tlp or wa
+        except Exception as exc:
+            logger.debug("KKI detail fetch fallback (%s): %s", card_url, exc)
+
+        return {
+            "source_id": f"BI-LIVE-{idx:04d}-{slug[:20]}",
+            "detail_url": card_url,
+            "nama_usaha": nama,
+            "pemilik": pemilik,
+            "sektor": sektor or "Jasa & Lainnya",
+            "alamat": alamat,
+            "kota": _extract_city(alamat, prov),
+            "provinsi": prov or "Indonesia",
+            "kontak": kontak,
+            "email": email,
+            "kurasi": "Kurasi KKI BI",
+            "lat": None,
+            "lng": None,
         }
-        resp = requests.get(self.url, headers=headers, timeout=timeout)
-        resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
+
+    def fetch_live_html(self, max_pages: int = 2, timeout: float = 10.0) -> list[dict[str, Any]]:
+        """Extract real UMKM directory profiles from karyakreatifindonesia.co.id (.listing-umkm .col)."""
+        headers = {"User-Agent": "UMKM-DataPulse-ETL/1.0 (Capstone MSBD D3TI USU)"}
         parsed: list[dict[str, Any]] = []
-        for idx, card in enumerate(soup.select(".product-card, .umkm-card, article")[:20], start=1):
-            title_el = card.select_one("h2, h3, h4, .title, .product-title")
-            if not title_el:
-                continue
-            name = title_el.get_text(" ", strip=True)
-            if not name:
-                continue
-            city_el = card.select_one(".city, .location, .kota")
-            sector_el = card.select_one(".category, .sector, .sektor")
-            parsed.append(
-                {
-                    "source_id": f"BI-LIVE-{idx:03d}",
-                    "nama_usaha": name,
-                    "pemilik": "Peserta KKI BI",
-                    "sektor": sector_el.get_text(" ", strip=True) if sector_el else "Kriya & Kerajinan",
-                    "alamat": "",
-                    "kota": city_el.get_text(" ", strip=True) if city_el else "Jakarta",
-                    "provinsi": "DKI Jakarta",
-                    "kontak": "",
-                    "email": "",
-                    "kurasi": "Kurasi KKI BI",
-                    "lat": None,
-                    "lng": None,
-                }
-            )
+        seen_urls: set[str] = set()
+        idx = 0
+        for page in range(1, max_pages + 1):
+            resp = requests.get(f"{self.url}?page={page}", headers=headers, timeout=timeout)
+            resp.raise_for_status()
+            soup = BeautifulSoup(resp.text, "html.parser")
+            cards = soup.select(".listing-umkm .col")
+            if not cards:
+                break
+            for card in cards:
+                a = card.find("a", href=True)
+                if not a:
+                    continue
+                detail_url = a["href"].strip()
+                if detail_url in seen_urls:
+                    continue
+                seen_urls.add(detail_url)
+                h4 = card.select_one("figcaption h4")
+                loc = card.select_one("figcaption .location")
+                cat = card.select_one("figcaption .category")
+                idx += 1
+                parsed.append(
+                    self._parse_detail_page(
+                        idx=idx,
+                        card_url=detail_url,
+                        card_name=h4.get_text(" ", strip=True) if h4 else "",
+                        prov=loc.get_text(" ", strip=True) if loc else "",
+                        sektor=cat.get_text(" ", strip=True) if cat else "",
+                        timeout=timeout,
+                    )
+                )
         return parsed
 
+    def load_catalog_file(self) -> list[dict[str, Any]]:
+        if self.catalog_path.exists():
+            data = json.loads(self.catalog_path.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return [dict(item) for item in data]
+        return []
+
     def fetch_records(self) -> list[dict[str, Any]]:
+        # Always include verified scraped KKI BI snapshot (1,159 entities); merge any new live items when enabled
+        snapshot = self.load_catalog_file()
         if self.live_scrape:
             try:
-                live_items = self.fetch_live_html()
-                if live_items:
-                    return live_items
+                live_items = self.fetch_live_html(max_pages=2)
+                existing_urls = {str(r.get("detail_url", "")) for r in snapshot}
+                extras = [r for r in live_items if r.get("detail_url") not in existing_urls]
+                if extras or not snapshot:
+                    return extras + snapshot
             except Exception as exc:
-                logger.info("Live KKI BI scrape unavailable (%s); using curated catalog fallback.", exc)
-        return [dict(item) for item in _KKI_BI_CATALOG_POOL]
+                logger.info("Live KKI BI scrape unavailable (%s); using local catalog snapshot.", exc)
+        return snapshot

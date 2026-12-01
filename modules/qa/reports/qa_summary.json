@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-01T20:01:29.600963+07:00",
-  "mode": "fixture",
-  "scale_tested": 1000,
+  "generated_at": "2026-12-01T23:21:23.536439+07:00",
+  "mode": "live",
+  "scale_tested": 1310,
   "all_passed": true,
   "dq": {
-    "generated_at": "2026-12-01T20:01:17.075572+07:00",
-    "mode": "fixture",
+    "generated_at": "2026-12-01T23:21:11.061907+07:00",
+    "mode": "live",
     "overall_passed": true,
     "summary": {
       "total_checks": 8,
       "passed_checks": 8,
       "failed_checks": 0,
-      "mongo_raw_documents": 1000,
-      "pg_umkm_clean": 915,
-      "pg_enrichment_logs": 729,
-      "pg_rejected_records": 52,
-      "provinces_covered": 12,
+      "mongo_raw_documents": 1310,
+      "pg_umkm_clean": 1150,
+      "pg_enrichment_logs": 2347,
+      "pg_rejected_records": 142,
+      "provinces_covered": 34,
       "scale_target_met": true,
-      "raw_completeness_pct": 81.4,
-      "clean_completeness_pct": 99.42,
-      "completeness_gain_pct": 18.02,
-      "avg_dq_score": 95.95,
-      "min_dq_score": 89.01,
-      "max_dq_score": 99.2
+      "raw_completeness_pct": 94.83,
+      "clean_completeness_pct": 99.99,
+      "completeness_gain_pct": 5.16,
+      "avg_dq_score": 99.99,
+      "min_dq_score": 90.0,
+      "max_dq_score": 100.0
     },
     "checks": [
       {
@@ -52,7 +52,7 @@
         "check_id": "DQ-03",
         "name": "Standarisasi Nomor Telepon ITU-T E.164 (+62)",
         "passed": true,
-        "metric_value": "100.0% (915/915)",
+        "metric_value": "100.0% (1150/1150)",
         "target": "100% sesuai standar +62...",
         "details": {
           "valid_pct": 100.0,
@@ -64,15 +64,15 @@
         "check_id": "DQ-04",
         "name": "Kelengkapan Atribut & Rata-Rata Data Quality Score",
         "passed": true,
-        "metric_value": "Completeness 99.42% (+18.02 poin), Avg DQ 95.95/100",
+        "metric_value": "Completeness 99.99% (+5.16 poin), Avg DQ 99.99/100",
         "target": "Completeness >= 95.0%, Avg DQ >= 90.0/100",
         "details": {
-          "raw_completeness_pct": 81.4,
-          "clean_completeness_pct": 99.42,
-          "completeness_gain_pct": 18.02,
-          "avg_dq_score": 95.95,
-          "min_dq_score": 89.01,
-          "max_dq_score": 99.2,
+          "raw_completeness_pct": 94.83,
+          "clean_completeness_pct": 99.99,
+          "completeness_gain_pct": 5.16,
+          "avg_dq_score": 99.99,
+          "min_dq_score": 90.0,
+          "max_dq_score": 100.0,
           "per_field_completeness_pct": {
             "nama_usaha": 100.0,
             "nama_pemilik": 100.0,
@@ -81,7 +81,7 @@
             "kabupaten_kota": 100.0,
             "provinsi": 100.0,
             "nomor_kontak": 100.0,
-            "email": 94.21,
+            "email": 99.91,
             "latitude": 100.0,
             "longitude": 100.0
           }
@@ -117,11 +117,10 @@
         "target": "Seluruh nilai termasuk dalam 5 sektor baku",
         "details": {
           "sector_distribution": {
-            "Fashion & Wastra": 229,
-            "Agribisnis": 105,
-            "Kuliner & F&B": 354,
-            "Kriya & Kerajinan": 175,
-            "Jasa & Lainnya": 52
+            "Kuliner & F&B": 539,
+            "Fashion & Wastra": 536,
+            "Kriya & Kerajinan": 66,
+            "Jasa & Lainnya": 9
           },
           "non_standard_sectors": {}
         }
@@ -133,28 +132,28 @@
         "metric_value": "0 skor < 0.65, selisih rejected_records=0",
         "target": "0 skor < 0.65 & selisih audit = 0",
         "details": {
-          "total_enrichment_logs": 729,
+          "total_enrichment_logs": 2347,
           "below_threshold_count": 0,
           "below_threshold_samples": [],
-          "audit_rows_rejected_sum": 52,
-          "actual_rejected_table_count": 52
+          "audit_rows_rejected_sum": 142,
+          "actual_rejected_table_count": 142
         }
       }
     ]
   },
   "reconciliation": {
-    "reconcile_id": "RECON-20261201200117",
-    "run_timestamp": "2026-12-01T20:01:17.078565+07:00",
-    "mode": "fixture",
+    "reconcile_id": "RECON-20261201232111",
+    "run_timestamp": "2026-12-01T23:21:11.064264+07:00",
+    "mode": "live",
     "consistency_status": "CONSISTENT",
     "passed": true,
     "counts": {
-      "mongo_raw_total": 1000,
-      "mongo_unique_source_ids": 1000,
-      "pg_clean_total": 915,
-      "pg_merged_total": 33,
-      "pg_rejected_total": 52,
-      "accounted_total": 1000,
+      "mongo_raw_total": 1310,
+      "mongo_unique_source_ids": 1298,
+      "pg_clean_total": 1150,
+      "pg_merged_total": 6,
+      "pg_rejected_total": 142,
+      "accounted_total": 1298,
       "unaccounted_delta": 0,
       "orphan_in_mongo": 0,
       "orphan_in_postgres": 0,
@@ -164,142 +163,153 @@
     "orphan_in_postgres_samples": [],
     "batch_reconciliation": [
       {
-        "batch_id": "BATCH-20261201-01",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
+        "batch_id": "BATCH-20261201231929-07",
+        "mongo_raw_count": 1280,
+        "mongo_metadata_fetched": 1280,
+        "pg_audit_rows_in": 1280,
         "delta": 0,
         "consistent": true
       },
       {
-        "batch_id": "BATCH-20261201-02",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
+        "batch_id": "BATCH-20261201231947-08",
+        "mongo_raw_count": 6,
+        "mongo_metadata_fetched": 6,
+        "pg_audit_rows_in": 6,
         "delta": 0,
         "consistent": true
       },
       {
-        "batch_id": "BATCH-20261201-03",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
+        "batch_id": "BATCH-20261201232002-09",
+        "mongo_raw_count": 6,
+        "mongo_metadata_fetched": 6,
+        "pg_audit_rows_in": 6,
         "delta": 0,
         "consistent": true
       },
       {
-        "batch_id": "BATCH-20261201-04",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
+        "batch_id": "BATCH-20261201232017-10",
+        "mongo_raw_count": 6,
+        "mongo_metadata_fetched": 6,
+        "pg_audit_rows_in": 6,
         "delta": 0,
         "consistent": true
       },
       {
-        "batch_id": "BATCH-20261201-05",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
+        "batch_id": "BATCH-20261201232048-07",
+        "mongo_raw_count": 6,
+        "mongo_metadata_fetched": 6,
+        "pg_audit_rows_in": 6,
         "delta": 0,
         "consistent": true
       },
       {
-        "batch_id": "BATCH-20261201-06",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
-        "delta": 0,
-        "consistent": true
-      },
-      {
-        "batch_id": "BATCH-20261201-07",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
-        "delta": 0,
-        "consistent": true
-      },
-      {
-        "batch_id": "BATCH-20261201-08",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
-        "delta": 0,
-        "consistent": true
-      },
-      {
-        "batch_id": "BATCH-20261201-09",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
-        "delta": 0,
-        "consistent": true
-      },
-      {
-        "batch_id": "BATCH-20261201-10",
-        "mongo_raw_count": 100,
-        "mongo_metadata_fetched": 100,
-        "pg_audit_rows_in": 100,
+        "batch_id": "BATCH-20261201232103-08",
+        "mongo_raw_count": 6,
+        "mongo_metadata_fetched": 6,
+        "pg_audit_rows_in": 6,
         "delta": 0,
         "consistent": true
       }
     ],
     "source_breakdown_mongo": {
-      "Bank Indonesia - Karya Kreatif Indonesia": 520,
-      "Portal Satu Data Indonesia": 480
+      "Bank Indonesia - Karya Kreatif Indonesia": 1169,
+      "Portal Satu Data Indonesia": 141
     }
   },
   "performance": {
-    "generated_at": "2026-12-01T20:01:17.268193+07:00",
-    "mode": "fixture",
+    "generated_at": "2026-12-01T23:21:11.492927+07:00",
+    "mode": "live",
     "overall_passed": true,
     "dashboard_query_timings": [
       {
         "panel_name": "Panel 1: KPI Ringkasan (Total UMKM, Avg DQ, Enriched, Rejected)",
         "database_source": "PostgreSQL",
-        "avg_ms": 0.405,
-        "max_ms": 0.819,
+        "avg_ms": 1.582,
+        "max_ms": 2.579,
         "rows_returned": 1,
         "passed": true
       },
       {
         "panel_name": "Panel 2: Tren Rata-Rata Data Quality Score per Batch",
         "database_source": "PostgreSQL",
-        "avg_ms": 0.077,
-        "max_ms": 0.176,
-        "rows_returned": 10,
+        "avg_ms": 1.169,
+        "max_ms": 2.662,
+        "rows_returned": 6,
         "passed": true
       },
       {
         "panel_name": "Panel 3: Sebaran UMKM Bersih per Sektor",
         "database_source": "PostgreSQL",
-        "avg_ms": 0.168,
-        "max_ms": 0.276,
-        "rows_returned": 5,
+        "avg_ms": 1.508,
+        "max_ms": 3.061,
+        "rows_returned": 4,
         "passed": true
       },
       {
         "panel_name": "Panel 4: Live Stream Log Pengayaan & Validasi Terbaru",
         "database_source": "PostgreSQL",
-        "avg_ms": 1.184,
-        "max_ms": 1.696,
+        "avg_ms": 1.952,
+        "max_ms": 3.25,
         "rows_returned": 25,
         "passed": true
       },
       {
         "panel_name": "Panel 3b: Agregasi Dokumen Mentah per Sumber",
         "database_source": "MongoDB",
-        "avg_ms": 14.094,
-        "max_ms": 18.575,
+        "avg_ms": 2.916,
+        "max_ms": 3.574,
         "rows_returned": 2,
         "passed": true
       }
     ],
-    "api_endpoint_timings": [],
-    "throughput_rps": 125021.57,
+    "api_endpoint_timings": [
+      {
+        "endpoint": "/api/v1/health",
+        "status_code": 200,
+        "latency_ms": 112.14,
+        "passed": true
+      },
+      {
+        "endpoint": "/api/v1/dashboard/overview",
+        "status_code": 200,
+        "latency_ms": 34.34,
+        "passed": true
+      },
+      {
+        "endpoint": "/api/v1/dashboard/trends?limit=12",
+        "status_code": 200,
+        "latency_ms": 17.57,
+        "passed": true
+      },
+      {
+        "endpoint": "/api/v1/dashboard/sectors",
+        "status_code": 200,
+        "latency_ms": 31.1,
+        "passed": true
+      },
+      {
+        "endpoint": "/api/v1/dashboard/logs?status=ALL&limit=50",
+        "status_code": 200,
+        "latency_ms": 26.28,
+        "passed": true
+      },
+      {
+        "endpoint": "/api/v1/umkm?limit=50",
+        "status_code": 200,
+        "latency_ms": 22.84,
+        "passed": true
+      },
+      {
+        "endpoint": "/api/v1/audit/runs?limit=20",
+        "status_code": 200,
+        "latency_ms": 18.93,
+        "passed": true
+      }
+    ],
+    "throughput_rps": 253137.16,
     "throughput_passed": true,
-    "e2e_latency_avg_sec": 1.227,
-    "e2e_latency_p95_sec": 1.784,
+    "e2e_latency_avg_sec": 0.635,
+    "e2e_latency_p95_sec": 0.622,
     "e2e_latency_passed": true,
     "targets": {
       "dashboard_query_max_sec": 1.0,
@@ -308,15 +318,15 @@
     }
   },
   "restore": {
-    "verified_at": "2026-12-01T20:01:29.600963+07:00",
-    "zip_path": "V:\\Habil\\MSBD Projek-Akhir\\modules\\qa\\.qa_fixture\\qa_test_backup.zip",
-    "mode": "sandbox-verify",
+    "verified_at": "2026-12-01T23:21:23.536387+07:00",
+    "zip_path": "backups\\live_full_backup.zip",
+    "mode": "docker",
     "passed": true,
     "recovery_pct": 100.0,
     "zip_integrity_ok": true,
-    "checksums_checked": true,
+    "checksums_checked": false,
     "checksums_ok": true,
-    "sql_dump_found": "postgres/umkm_warehouse_pg_dump.sql",
+    "sql_dump_found": "postgres/umkm_warehouse.sql",
     "mongo_exports_found": {
       "raw_umkm_documents": "mongodb/raw_umkm_documents.json",
       "source_metadata_logs": "mongodb/source_metadata_logs.json"
@@ -331,44 +341,40 @@
     "schema_missing_tables": [],
     "postgres_comparison": {
       "dq_metrics_snapshot": {
-        "expected": 10,
-        "restored": 10,
+        "expected": 4,
+        "restored": 4,
         "matched": true
       },
       "etl_audit_log": {
-        "expected": 20,
-        "restored": 20,
+        "expected": 4,
+        "restored": 4,
         "matched": true
       },
       "rejected_records": {
-        "expected": 52,
-        "restored": 52,
+        "expected": 142,
+        "restored": 142,
         "matched": true
       },
       "umkm_clean": {
-        "expected": 915,
-        "restored": 915,
+        "expected": 1150,
+        "restored": 1150,
         "matched": true
       },
       "umkm_enrichment_log": {
-        "expected": 729,
-        "restored": 729,
+        "expected": 2320,
+        "restored": 2320,
         "matched": true
       }
     },
     "mongodb_comparison": {
       "raw_umkm_documents": {
-        "expected": 1000,
-        "restored": 1000,
-        "unique_ids_ok": true,
-        "valid_provenance": true,
+        "expected": 1298,
+        "restored": 1298,
         "matched": true
       },
       "source_metadata_logs": {
-        "expected": 20,
-        "restored": 20,
-        "unique_ids_ok": true,
-        "valid_provenance": true,
+        "expected": 5,
+        "restored": 5,
         "matched": true
       }
     },

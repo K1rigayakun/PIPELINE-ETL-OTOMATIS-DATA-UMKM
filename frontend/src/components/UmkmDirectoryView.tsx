@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import {
+  ChevronLeft,
+  ChevronRight,
   FileJson,
   MapPin,
   Phone,
@@ -19,6 +21,46 @@ interface UmkmDirectoryViewProps {
   refreshTick: number;
 }
 
+const PAGE_SIZE = 20;
+
+const PROVINCE_OPTIONS = [
+  "ALL",
+  "Aceh",
+  "Bali",
+  "Bangka Belitung",
+  "Banten",
+  "Bengkulu",
+  "DI Yogyakarta",
+  "DKI Jakarta",
+  "Gorontalo",
+  "Jambi",
+  "Jawa Barat",
+  "Jawa Tengah",
+  "Jawa Timur",
+  "Kalimantan Barat",
+  "Kalimantan Selatan",
+  "Kalimantan Tengah",
+  "Kalimantan Timur",
+  "Kalimantan Utara",
+  "Kepulauan Riau",
+  "Lampung",
+  "Maluku",
+  "Maluku Utara",
+  "Nusa Tenggara Barat",
+  "Nusa Tenggara Timur",
+  "Papua",
+  "Papua Barat",
+  "Riau",
+  "Sulawesi Barat",
+  "Sulawesi Selatan",
+  "Sulawesi Tengah",
+  "Sulawesi Tenggara",
+  "Sulawesi Utara",
+  "Sumatera Barat",
+  "Sumatera Selatan",
+  "Sumatera Utara",
+];
+
 export function UmkmDirectoryView({
   selectedId,
   onSelectId,
@@ -28,15 +70,27 @@ export function UmkmDirectoryView({
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState("");
   const [sector, setSector] = useState("ALL");
+  const [province, setProvince] = useState("ALL");
+  const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
   const [detail, setDetail] = useState<UmkmDetailResponse | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
 
   useEffect(() => {
+    setPage(0);
+  }, [search, sector, province]);
+
+  useEffect(() => {
     let cancelled = false;
     setLoading(true);
     apiClient
-      .listUmkm({ search, sector, limit: 100 })
+      .listUmkm({
+        search,
+        sector,
+        province,
+        limit: PAGE_SIZE,
+        offset: page * PAGE_SIZE,
+      })
       .then((res) => {
         if (!cancelled) {
           setRecords(res.items);
@@ -50,7 +104,7 @@ export function UmkmDirectoryView({
     return () => {
       cancelled = true;
     };
-  }, [search, sector, refreshTick]);
+  }, [search, sector, province, page, refreshTick]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -73,12 +127,20 @@ export function UmkmDirectoryView({
     };
   }, [selectedId]);
 
-  const sectors = ["ALL", "Kuliner & F&B", "Fashion & Wastra", "Kriya & Kerajinan", "Agribisnis"];
+  const sectors = [
+    "ALL",
+    "Kuliner & F&B",
+    "Fashion & Wastra",
+    "Kriya & Kerajinan",
+    "Agribisnis",
+    "Jasa & Lainnya",
+  ];
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
     <div className="space-y-6">
       <div className="glass-card p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
           <div>
             <h2 className="text-lg font-bold text-[#1B365D]">
               Direktori Golden Record UMKM (PostgreSQL umkm_clean)
@@ -110,6 +172,19 @@ export function UmkmDirectoryView({
               {sectors.map((s) => (
                 <option key={s} value={s}>
                   {s === "ALL" ? "Semua Sektor" : s}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={province}
+              onChange={(e) => setProvince(e.target.value)}
+              aria-label="Filter provinsi UMKM"
+              className="px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-[#D8ECF4] bg-white text-[#1B365D] focus:outline-none focus:border-[#005A9C]"
+            >
+              {PROVINCE_OPTIONS.map((p) => (
+                <option key={p} value={p}>
+                  {p === "ALL" ? "Semua Provinsi" : p}
                 </option>
               ))}
             </select>
@@ -180,6 +255,35 @@ export function UmkmDirectoryView({
               )}
             </tbody>
           </table>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-[#D8ECF4] text-xs text-[#475569]">
+          <span>
+            Menampilkan {records.length} dari {total} entitas UMKM bersih
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={page === 0}
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              className="btn-secondary px-3 py-1.5 text-xs gap-1 disabled:opacity-45"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>Sebelumnya</span>
+            </button>
+            <span className="font-mono font-semibold text-[#1B365D]">
+              Hal {page + 1} / {totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={page + 1 >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              className="btn-secondary px-3 py-1.5 text-xs gap-1 disabled:opacity-45"
+            >
+              <span>Berikutnya</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -256,7 +360,7 @@ export function UmkmDirectoryView({
                       Rekaman awal sudah lengkap tanpa pengayaan tambahan.
                     </p>
                   ) : (
-                    <div className="space-y-2">
+                    <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
                       {detail.enrichment_history.map((h) => (
                         <div
                           key={h.id_log}

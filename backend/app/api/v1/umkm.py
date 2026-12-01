@@ -14,7 +14,7 @@ async def list_umkm(
     sector: str = Query(default="ALL"),
     province: str = Query(default="ALL"),
     min_dq: float = Query(default=0.0, ge=0.0, le=100.0),
-    limit: int = Query(default=50, ge=1, le=200),
+    limit: int = Query(default=50, ge=1, le=1000),
     offset: int = Query(default=0, ge=0),
 ) -> UmkmListResponse:
     return await request.app.state.container.store.list_umkm(

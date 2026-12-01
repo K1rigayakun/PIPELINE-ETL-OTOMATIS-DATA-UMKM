@@ -27,11 +27,15 @@ Prefix API v1: `/api/v1`
 - `GET /api/v1/etl/status`
   - Status APScheduler (`running`, `interval_seconds`, `next_run_at`, `total_batches_executed`), mode broker Kafka, serta tahapan terakhir.
 - `POST /api/v1/etl/trigger`
-  - Memicu eksekusi satu micro-batch ETL secara langsung (`batch_size`, `source_mode`). Mengembalikan ringkasan `etl_audit_log` terbaru dan menyiarkan pembaruan via WebSocket.
+  - Memicu eksekusi satu micro-batch ETL secara langsung (`batch_size` 1-2000, `source_mode`). Mengembalikan ringkasan `etl_audit_log` terbaru dan menyiarkan pembaruan via WebSocket.
 - `POST /api/v1/etl/scheduler/toggle`
   - Mengubah status aktif/jeda scheduler otomatis atau memperbarui `interval_seconds`.
 - `GET /api/v1/audit/runs?limit=20`
   - Daftar riwayat `etl_audit_log` dan `rejected_records`.
+- `GET /api/v1/qa/reconcile`
+  - Menjalankan job rekonsiliasi lintas database (MongoDB `raw_umkm_documents` vs PostgreSQL `umkm_clean` + `umkm_enrichment_log` merge + `rejected_records`) serta konsistensi per micro-batch (`0 orphan record`).
+- `GET /api/v1/export/backup`
+  - Mengunduh arsip backup ZIP berisi dump SQL PostgreSQL, ekspor NDJSON MongoDB (`raw_umkm_documents` dan `source_metadata_logs`), dan `manifest.json` SHA-256 yang siap diuji pada `modules/qa/verify_restore_zip.py`.
 - `GET /api/v1/architecture/summary`
   - Metadata skema 5 tabel PostgreSQL, 2 koleksi MongoDB, kontrak modul tim, dan kesiapan masing-masing anggota.
 

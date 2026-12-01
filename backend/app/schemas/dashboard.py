@@ -101,7 +101,7 @@ class UmkmListResponse(BaseModel):
 
 
 class EtlTriggerRequest(BaseModel):
-    batch_size: int = Field(default=6, ge=1, le=50)
+    batch_size: int = Field(default=6, ge=1, le=2000)
     source_mode: Literal["mixed", "kki_bi", "satu_data"] = "mixed"
 
 

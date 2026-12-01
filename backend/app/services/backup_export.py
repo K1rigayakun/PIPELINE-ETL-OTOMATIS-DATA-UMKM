@@ -158,8 +158,8 @@ async def build_backup_zip_bytes(store: HybridStoreFacade) -> tuple[bytes, str]:
         sql_lines.extend(_build_inserts(tbl, table_cols[tbl], pg_tables[tbl]))
 
     sql_bytes = ("\n".join(sql_lines) + "\n").encode("utf-8")
-    raw_ndjson = "\n".join(json.dumps(d, default=str, ensure_ascii=False) for d in raw_docs)
-    meta_ndjson = "\n".join(json.dumps(m, default=str, ensure_ascii=False) for m in meta_logs)
+    raw_ndjson = "\n".join(json.dumps(d, default=str, ensure_ascii=True) for d in raw_docs)
+    meta_ndjson = "\n".join(json.dumps(m, default=str, ensure_ascii=True) for m in meta_logs)
     raw_bytes = (raw_ndjson + ("\n" if raw_ndjson else "")).encode("utf-8")
     meta_bytes = (meta_ndjson + ("\n" if meta_ndjson else "")).encode("utf-8")
 

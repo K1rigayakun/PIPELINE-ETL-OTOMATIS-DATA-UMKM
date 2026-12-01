@@ -1,6 +1,6 @@
 # Arsitektur Basis Data Hibrida & Orkestrasi Pipeline ETL UMKM
 
-Dokumen ini disusun oleh **Backend, ETL Architecture & Dashboard Lead** sebagai **Backend, ETL Architecture dan Dashboard Lead** untuk menjadi acuan arsitektur terpusat bagi seluruh tim.
+Dokumen ini menjadi acuan arsitektur terpusat untuk seluruh komponen sistem Pipeline ETL Otomatis Data UMKM.
 
 ## 1. Gambaran Umum Arsitektur Poliglot
 
@@ -50,6 +50,9 @@ Agar seluruh anggota kelompok dapat bekerja paralel tanpa konflik kode, arsitekt
 ## 4. Strategi Runtime & Konsistensi Lintas Basis Data
 
 - **Idempotent Load**: Setiap penulisan ke MongoDB menggunakan `_id = RAW_{SOURCE}_{source_id}`, sedangkan ke PostgreSQL menggunakan `ON CONFLICT (id_umkm) DO UPDATE`.
+- **Skala Dataset & Pengujian Proposal (`500-1.500` Entitas)**: `modules/streaming/data/` menyediakan dataset terkurasi KKI BI (`350` entitas JSON) dan Satu Data (`350` entitas CSV) lintas 15 provinsi Indonesia, serta mendukung konektor HTTP langsung apabila `LIVE_SCRAPE_ENABLED=true` dan `LIVE_GEOCODE_ENABLED=true` diaktifkan.
+- **Rekonsiliasi & Arsip Backup ZIP**: `HybridReconciliationService` (`GET /api/v1/qa/reconcile`) memverifikasi paritas record MongoDB vs PostgreSQL (termasuk jejak merge duplikat), dan `GET /api/v1/export/backup` menghasilkan arsip ZIP berisi dump PostgreSQL + JSON MongoDB (`raw_umkm_documents` & `source_metadata_logs`) + `manifest.json`.
+- **Port & Koneksi Host Docker**: Layanan `umkm-postgres` memetakan port host `${POSTGRES_HOST_PORT:-5433}:5432` agar tidak berbenturan dengan service PostgreSQL lokal pada port `5432`, sedangkan komunikasi antarkontainer tetap memakai `postgres:5432`.
 - **Mode Runtime (`STORAGE_MODE`)**:
   - `auto`: Menggunakan PostgreSQL 16 + MongoDB 7 bila container aktif; apabila dijalankan lokal tanpa Docker, secara otomatis beralih ke `SandboxHybridStore` agar alur orkestrasi ETL, WebSocket, dan dasbor dapat diuji sepenuhnya.
   - `hybrid`: Mewajibkan koneksi aktif ke PostgreSQL 16 dan MongoDB 7.

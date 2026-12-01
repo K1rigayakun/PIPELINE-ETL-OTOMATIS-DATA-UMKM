@@ -11,15 +11,17 @@ router = APIRouter(tags=["QA Reconciliation & Backup"])
 @router.get("/qa/reconcile")
 async def run_cross_db_reconciliation(request: Request) -> dict:
     c = request.app.state.container
-    c.reconciler.mode = c.store.active_mode
-    report = await c.reconciler.reconcile_detailed()
-    return report.to_dict()
+    async with c.orchestrator._run_lock:
+        c.reconciler.mode = c.store.active_mode
+        report = await c.reconciler.reconcile_detailed()
+        return report.to_dict()
 
 
 @router.get("/export/backup")
 async def download_backup_zip(request: Request) -> Response:
     c = request.app.state.container
-    zip_bytes, filename = await build_backup_zip_bytes(c.store)
+    async with c.orchestrator._run_lock:
+        zip_bytes, filename = await build_backup_zip_bytes(c.store)
     return Response(
         content=zip_bytes,
         media_type="application/zip",

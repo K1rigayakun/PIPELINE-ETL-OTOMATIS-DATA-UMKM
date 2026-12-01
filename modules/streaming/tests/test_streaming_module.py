@@ -62,6 +62,17 @@ class TestStreamingModule(unittest.TestCase):
         for rec in res.clean_records:
             self.assertTrue(rec.nomor_kontak.startswith("+62"))
 
+    def test_scale_600_records_enrichment_dedup_and_rejection(self) -> None:
+        svc = StreamingPipelineService()
+        docs, meta = asyncio.run(svc.extract_batch("BATCH-SCALE-600", batch_size=600, source_mode="mixed"))
+        self.assertEqual(len(docs), 600)
+        res = asyncio.run(svc.transform_batch("RUN-SCALE-600", "BATCH-SCALE-600", docs, []))
+        self.assertGreaterEqual(len(res.clean_records), 500)
+        self.assertGreater(res.merged_count, 0)
+        self.assertGreater(len(res.rejected_records), 0)
+        self.assertGreater(len(res.enrichment_logs), 0)
+        self.assertGreaterEqual(res.avg_dq_score, 90.0)
+
 
 if __name__ == "__main__":
     unittest.main()

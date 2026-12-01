@@ -254,7 +254,10 @@ class PerformanceEvaluator:
             ts = d.get("extracted_at")
             if sid and ts:
                 try:
-                    raw_ts[str(sid)] = datetime.fromisoformat(str(ts))
+                    dt_raw = datetime.fromisoformat(str(ts))
+                    if dt_raw.tzinfo is None:
+                        dt_raw = dt_raw.replace(tzinfo=timezone.utc)
+                    raw_ts[str(sid)] = dt_raw
                 except ValueError:
                     pass
 
@@ -264,7 +267,10 @@ class PerformanceEvaluator:
             upd = r.get("updated_at")
             if uid in raw_ts and upd:
                 try:
-                    diff = abs((datetime.fromisoformat(str(upd)) - raw_ts[uid]).total_seconds())
+                    dt_upd = datetime.fromisoformat(str(upd))
+                    if dt_upd.tzinfo is None:
+                        dt_upd = dt_upd.replace(tzinfo=timezone.utc)
+                    diff = abs((dt_upd - raw_ts[uid]).total_seconds())
                     latencies.append(diff)
                 except ValueError:
                     pass

@@ -1,5 +1,6 @@
 "use client";
 
+import { MapPin } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import type { DashboardSectors } from "@/lib/types";
 
@@ -12,6 +13,7 @@ const PALETTE = ["#1B365D", "#005A9C", "#60C1E5", "#38A3D1", "#A0E0EF"];
 export function SectorAndSourcePanel({ data }: SectorAndSourcePanelProps) {
   const rawSources = data?.raw_sources || [];
   const sectors = data?.sectors || [];
+  const provinces = (data?.provinces || []).slice(0, 5);
 
   return (
     <div className="space-y-6">
@@ -80,7 +82,7 @@ export function SectorAndSourcePanel({ data }: SectorAndSourcePanelProps) {
           </span>
         </div>
 
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           {sectors.map((item, idx) => (
             <div key={item.sector}>
               <div className="flex items-center justify-between text-xs mb-1">
@@ -101,6 +103,33 @@ export function SectorAndSourcePanel({ data }: SectorAndSourcePanelProps) {
             </div>
           ))}
         </div>
+
+        {provinces.length > 0 && (
+          <div className="mt-5 pt-4 border-t border-[#D8ECF4]">
+            <div className="flex items-center justify-between mb-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1B365D]">
+                <MapPin className="w-3.5 h-3.5 text-[#005A9C]" />
+                <span>Top Provinsi UMKM</span>
+              </div>
+              <span className="text-[11px] text-[#475569]">
+                {data?.provinces.length ?? 0} provinsi
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-1.5">
+              {provinces.map((prov) => (
+                <div
+                  key={prov.provinsi}
+                  className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-[#F6FAFD]"
+                >
+                  <span className="text-[#1B365D] font-medium truncate">{prov.provinsi}</span>
+                  <span className="font-mono text-[11px] text-[#005A9C] font-semibold shrink-0">
+                    {prov.count} UMKM (DQ {prov.avg_dq_score})
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

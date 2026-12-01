@@ -32,7 +32,6 @@ from modules.streaming.transform.normalizer import (
     harmonize_sector,
     normalize_address,
     normalize_e164_indonesia,
-    strip_legal_prefix,
 )
 
 WIB = timezone(timedelta(hours=7))
@@ -50,12 +49,19 @@ class StreamingPipelineService:
         self._mixed_pool = self._build_interleaved_pool()
         self._cycle = itertools.cycle(self._mixed_pool)
 
+        # Pre-index secondary pool by lowercase city for fast O(1) lookup during scale runs
+        self._secondary_by_city: dict[str, list[dict[str, Any]]] = {}
+        for item in self.satudata.get_enrichment_reference_pool():
+            city_key = str(item.get("kota") or "").strip().lower()
+            self._secondary_by_city.setdefault(city_key, []).append(item)
+
     def _build_interleaved_pool(self) -> list[dict[str, Any]]:
         bi = [
             {
                 **r,
                 "source_name": "Bank Indonesia - Karya Kreatif Indonesia",
-                "source_url": KKI_BI_URL,
+                "source_url": r.get("detail_url") or KKI_BI_URL,
+                "source_url_base": KKI_BI_URL,
                 "src_tag": "BI",
             }
             for r in self.kki_scraper.fetch_records()
@@ -64,17 +70,25 @@ class StreamingPipelineService:
             {
                 **r,
                 "source_name": "Portal Satu Data Indonesia",
-                "source_url": SATU_DATA_URL,
+                "source_url": r.get("source_dataset") or SATU_DATA_URL,
+                "source_url_base": SATU_DATA_URL,
                 "src_tag": "SDI",
             }
             for r in self.satudata.fetch_records()
         ]
+        # Interleave 10 primary KKI BI records per 1 secondary Satu Data record so every micro-batch >= 6 spans both portals
         interleaved: list[dict[str, Any]] = []
-        for a, b in itertools.zip_longest(bi, sdi):
-            if a is not None:
-                interleaved.append(a)
-            if b is not None:
-                interleaved.append(b)
+        sdi_idx = 0
+        for idx, bi_item in enumerate(bi):
+            interleaved.append(bi_item)
+            if (idx + 1) % 5 == 0 and sdi_idx < len(sdi):
+                # Put SDI early for small batches (5 BI + 1 SDI in batch 6, 10:1 overall scale after)
+                if idx < 15 or (idx + 1) % 10 == 0:
+                    interleaved.append(sdi[sdi_idx])
+                    sdi_idx += 1
+        while sdi_idx < min(len(sdi), 300):
+            interleaved.append(sdi[sdi_idx])
+            sdi_idx += 1
         return interleaved
 
     async def extract_batch(
@@ -86,7 +100,8 @@ class StreamingPipelineService:
         source_counts: dict[tuple[str, str], int] = {}
 
         attempts = 0
-        while len(docs) < batch_size and attempts < batch_size * 4:
+        max_attempts = max(batch_size * 6, len(self._mixed_pool) + 20)
+        while len(docs) < batch_size and attempts < max_attempts:
             attempts += 1
             sample = dict(next(self._cycle))
             if source_mode == "kki_bi" and "Bank Indonesia" not in sample["source_name"]:
@@ -98,7 +113,7 @@ class StreamingPipelineService:
             payload = {
                 k: v
                 for k, v in sample.items()
-                if k not in ("source_id", "source_name", "source_url", "src_tag")
+                if k not in ("source_id", "source_name", "source_url", "source_url_base", "src_tag")
             }
             docs.append(
                 RawUmkmDocument(
@@ -111,7 +126,7 @@ class StreamingPipelineService:
                     raw_payload=payload,
                 )
             )
-            key = (sample["source_name"], sample["source_url"])
+            key = (sample["source_name"], sample.get("source_url_base") or sample["source_url"])
             source_counts[key] = source_counts.get(key, 0) + 1
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
@@ -129,6 +144,10 @@ class StreamingPipelineService:
         ]
         return docs, meta_logs
 
+    def _next_id(self, prefix: str, ts_tag: str) -> str:
+        self._seq += 1
+        return f"{prefix}-{ts_tag}-{self._seq:05d}"
+
     async def transform_batch(
         self,
         run_id: str,
@@ -139,12 +158,16 @@ class StreamingPipelineService:
         now = datetime.now(WIB)
         ts_tag = now.strftime("%H%M%S")
         clean_map: dict[str, UmkmCleanRecord] = {r.id_umkm: r for r in existing_clean}
+        city_index: dict[str, list[dict[str, str]]] = {}
+        for r in existing_clean:
+            city_index.setdefault(r.kabupaten_kota.strip().lower(), []).append(
+                {"id_umkm": r.id_umkm, "nama_usaha": r.nama_usaha, "kota": r.kabupaten_kota}
+            )
+
         clean_out: dict[str, UmkmCleanRecord] = {}
         enrichment_logs: list[UmkmEnrichmentLog] = []
         rejected_records: list[RejectedRecord] = []
         merged_count = 0
-
-        secondary_pool = self.satudata.get_enrichment_reference_pool()
 
         raw_completeness_list: list[float] = []
         clean_completeness_list: list[float] = []
@@ -160,21 +183,49 @@ class StreamingPipelineService:
             raw_alamat = str(p.get("alamat") or p.get("alamat_lengkap") or "").strip()
             raw_phone = str(p.get("kontak") or p.get("nomor_kontak") or "").strip()
             raw_email = str(p.get("email") or "").strip()
+            if raw_alamat in ("-", "http://-", "null", "None"):
+                raw_alamat = ""
+            if raw_phone in ("-", "null", "None"):
+                raw_phone = ""
+            if raw_email in ("-", "null", "None") or "@" not in raw_email:
+                raw_email = ""
             lat = p.get("lat") if p.get("lat") is not None else p.get("latitude")
             lng = p.get("lng") if p.get("lng") is not None else p.get("longitude")
+            try:
+                lat = float(lat) if lat not in (None, "") else None
+                lng = float(lng) if lng not in (None, "") else None
+            except (TypeError, ValueError):
+                lat, lng = None, None
 
-            # Cross-source fuzzy enrichment from Satu Data secondary pool if address or phone missing
-            if not raw_alamat or not raw_phone or not raw_email:
+            if not nama_usaha or not kota:
+                rejected_records.append(
+                    RejectedRecord(
+                        reject_id=self._next_id("REJ", ts_tag),
+                        run_id=run_id,
+                        source_id=doc.source_id,
+                        nama_usaha=nama_usaha or doc.source_id,
+                        raw_reason="Nama usaha atau kabupaten/kota kosong",
+                        failed_rule="MANDATORY_IDENTITY",
+                        created_at=now,
+                    )
+                )
+                continue
+
+            doc_logs: list[UmkmEnrichmentLog] = []
+
+            # Cross-source fuzzy enrichment from Satu Data secondary pool (indexed by city)
+            if "Satu Data" not in doc.source_name:
+                city_sec_candidates = self._secondary_by_city.get(kota.lower(), [])
                 matched_sec, sec_score = find_best_geographic_match(
-                    nama_usaha, kota, secondary_pool, threshold=self.fuzzy_threshold
+                    nama_usaha, kota, city_sec_candidates, threshold=self.fuzzy_threshold
                 )
                 if matched_sec:
-                    if not raw_alamat and matched_sec.get("alamat"):
-                        raw_alamat = str(matched_sec["alamat"])
-                        self._seq += 1
-                        enrichment_logs.append(
+                    sec_addr = str(matched_sec.get("alamat") or "").strip()
+                    if not raw_alamat and sec_addr:
+                        raw_alamat = sec_addr
+                        doc_logs.append(
                             UmkmEnrichmentLog(
-                                id_log=f"LOG-{ts_tag}-{self._seq:04d}",
+                                id_log=self._next_id("LOG", ts_tag),
                                 id_umkm=doc.source_id,
                                 nama_usaha=nama_usaha,
                                 field_diperkaya="alamat_lengkap",
@@ -187,21 +238,96 @@ class StreamingPipelineService:
                                 timestamp_enrichment=now,
                             )
                         )
+                    elif raw_alamat and "kec" not in raw_alamat.lower() and "kecamatan" in sec_addr.lower():
+                        old_addr = raw_alamat
+                        kec_part = sec_addr.split(",")[0].strip()
+                        raw_alamat = f"{raw_alamat}, {kec_part}"
+                        doc_logs.append(
+                            UmkmEnrichmentLog(
+                                id_log=self._next_id("LOG", ts_tag),
+                                id_umkm=doc.source_id,
+                                nama_usaha=nama_usaha,
+                                field_diperkaya="alamat_lengkap",
+                                nilai_lama=old_addr,
+                                nilai_baru=normalize_address(raw_alamat),
+                                sumber_pengaya="Satu Data Indonesia",
+                                metode_matching=f"Fuzzy Token Sort ({sec_score:.2f})",
+                                confidence_score=min(1.0, sec_score),
+                                action_status="ENRICHED",
+                                timestamp_enrichment=now,
+                            )
+                        )
                     if not raw_phone and matched_sec.get("kontak"):
                         raw_phone = str(matched_sec["kontak"])
+                        doc_logs.append(
+                            UmkmEnrichmentLog(
+                                id_log=self._next_id("LOG", ts_tag),
+                                id_umkm=doc.source_id,
+                                nama_usaha=nama_usaha,
+                                field_diperkaya="nomor_kontak",
+                                nilai_lama="(kosong)",
+                                nilai_baru=raw_phone,
+                                sumber_pengaya="Satu Data Indonesia",
+                                metode_matching=f"Fuzzy Token Sort ({sec_score:.2f})",
+                                confidence_score=min(1.0, sec_score),
+                                action_status="ENRICHED",
+                                timestamp_enrichment=now,
+                            )
+                        )
                     if not raw_email and matched_sec.get("email"):
                         raw_email = str(matched_sec["email"])
+                        doc_logs.append(
+                            UmkmEnrichmentLog(
+                                id_log=self._next_id("LOG", ts_tag),
+                                id_umkm=doc.source_id,
+                                nama_usaha=nama_usaha,
+                                field_diperkaya="email",
+                                nilai_lama="(kosong)",
+                                nilai_baru=raw_email,
+                                sumber_pengaya="Satu Data Indonesia",
+                                metode_matching=f"Fuzzy Token Sort ({sec_score:.2f})",
+                                confidence_score=min(1.0, sec_score),
+                                action_status="ENRICHED",
+                                timestamp_enrichment=now,
+                            )
+                        )
                     if lat is None and matched_sec.get("lat") is not None:
                         lat = matched_sec["lat"]
                         lng = matched_sec["lng"]
+                        doc_logs.append(
+                            UmkmEnrichmentLog(
+                                id_log=self._next_id("LOG", ts_tag),
+                                id_umkm=doc.source_id,
+                                nama_usaha=nama_usaha,
+                                field_diperkaya="latitude & longitude",
+                                nilai_lama="null, null",
+                                nilai_baru=f"{lat:.4f}, {lng:.4f}",
+                                sumber_pengaya="Satu Data Indonesia",
+                                metode_matching=f"Fuzzy Token Sort ({sec_score:.2f})",
+                                confidence_score=min(1.0, sec_score),
+                                action_status="ENRICHED",
+                                timestamp_enrichment=now,
+                            )
+                        )
 
-            # ITU-T E.164 normalization
+            # Check cross-source merge before E.164 rejection when secondary source omits telephone
             e164_phone, phone_ok = normalize_e164_indonesia(raw_phone)
+            if (not phone_ok or not e164_phone) and not raw_phone:
+                city_cands = city_index.get(kota.lower(), [])
+                cand_hit, _ = find_best_geographic_match(
+                    nama_usaha, kota, city_cands, threshold=0.72
+                )
+                if cand_hit and cand_hit["id_umkm"] != doc.source_id:
+                    golden = clean_map.get(cand_hit["id_umkm"])
+                    if golden and golden.nomor_kontak:
+                        e164_phone = golden.nomor_kontak
+                        phone_ok = True
+
+            # ITU-T E.164 normalization gate
             if not phone_ok or not e164_phone:
-                self._seq += 1
                 rejected_records.append(
                     RejectedRecord(
-                        reject_id=f"REJ-{ts_tag}-{self._seq:04d}",
+                        reject_id=self._next_id("REJ", ts_tag),
                         run_id=run_id,
                         source_id=doc.source_id,
                         nama_usaha=nama_usaha or doc.source_id,
@@ -213,19 +339,35 @@ class StreamingPipelineService:
                 continue
 
             valid_phone_count += 1
-            norm_alamat = normalize_address(raw_alamat) or f"Wilayah {kota}"
+            norm_alamat = normalize_address(raw_alamat)
+            if not norm_alamat:
+                norm_alamat = f"Wilayah {kota}, {provinsi}"
+                doc_logs.append(
+                    UmkmEnrichmentLog(
+                        id_log=self._next_id("LOG", ts_tag),
+                        id_umkm=doc.source_id,
+                        nama_usaha=nama_usaha,
+                        field_diperkaya="alamat_lengkap",
+                        nilai_lama="(kosong)",
+                        nilai_baru=norm_alamat,
+                        sumber_pengaya="Normalizer Wilayah",
+                        metode_matching="Fallback Wilayah Kabupaten/Kota",
+                        confidence_score=0.78,
+                        action_status="ENRICHED",
+                        timestamp_enrichment=now,
+                    )
+                )
             sektor = harmonize_sector(str(p.get("sektor") or p.get("kategori_sektor") or ""))
             email = raw_email or None
 
-            # Address & Nominatim spatial enrichment
+            # Nominatim spatial enrichment
             if lat is None or lng is None:
                 geo = self.nominatim.geocode(norm_alamat, kota, provinsi)
                 if geo:
                     lat, lng = geo
-                    self._seq += 1
-                    enrichment_logs.append(
+                    doc_logs.append(
                         UmkmEnrichmentLog(
-                            id_log=f"LOG-{ts_tag}-{self._seq:04d}",
+                            id_log=self._next_id("LOG", ts_tag),
                             id_umkm=doc.source_id,
                             nama_usaha=nama_usaha,
                             field_diperkaya="latitude & longitude",
@@ -239,35 +381,27 @@ class StreamingPipelineService:
                         )
                     )
 
-            # Check existing golden records for deduplication or idempotent refresh
-            candidate_list = [
-                {
-                    "id_umkm": r.id_umkm,
-                    "nama_usaha": r.nama_usaha,
-                    "kota": r.kabupaten_kota,
-                }
-                for r in clean_map.values()
-            ]
+            # Deduplication check indexed by city (O(1) lookup)
             matched_existing: UmkmCleanRecord | None = clean_map.get(doc.source_id)
             match_score = 1.0
             if matched_existing is None:
+                city_cands = city_index.get(kota.lower(), [])
+                dedup_thresh = 0.72 if "Satu Data" in doc.source_name else 0.85
                 cand_hit, match_score = find_best_geographic_match(
-                    nama_usaha, kota, candidate_list, threshold=0.80
+                    nama_usaha, kota, city_cands, threshold=dedup_thresh
                 )
                 if cand_hit:
                     matched_existing = clean_map.get(cand_hit["id_umkm"])
 
             if matched_existing is not None and matched_existing.id_umkm != doc.source_id:
                 merged_count += 1
-                # Ensure enrichment log FK points to matched_existing.id_umkm and is included in clean_out
-                for log in enrichment_logs:
-                    if log.id_umkm == doc.source_id:
-                        log.id_umkm = matched_existing.id_umkm
+                for log in doc_logs:
+                    log.id_umkm = matched_existing.id_umkm
+                enrichment_logs.extend(doc_logs)
 
-                self._seq += 1
                 enrichment_logs.append(
                     UmkmEnrichmentLog(
-                        id_log=f"LOG-{ts_tag}-{self._seq:04d}",
+                        id_log=self._next_id("LOG", ts_tag),
                         id_umkm=matched_existing.id_umkm,
                         nama_usaha=matched_existing.nama_usaha,
                         field_diperkaya="entity_deduplication",
@@ -313,10 +447,9 @@ class StreamingPipelineService:
                 continue
 
             if e164_phone and raw_phone != e164_phone:
-                self._seq += 1
-                enrichment_logs.append(
+                doc_logs.append(
                     UmkmEnrichmentLog(
-                        id_log=f"LOG-{ts_tag}-{self._seq:04d}",
+                        id_log=self._next_id("LOG", ts_tag),
                         id_umkm=doc.source_id,
                         nama_usaha=nama_usaha,
                         field_diperkaya="nomor_kontak",
@@ -330,6 +463,7 @@ class StreamingPipelineService:
                     )
                 )
 
+            enrichment_logs.extend(doc_logs)
             pemilik = str(p.get("pemilik") or p.get("nama_pemilik") or "Pengelola UMKM").strip()
             clean_comp, dq_score = compute_clean_dq_score(
                 nama_usaha,
@@ -362,8 +496,13 @@ class StreamingPipelineService:
                 source_primary=doc.source_name,
                 mongo_raw_id=doc.id,
             )
+            is_new = rec.id_umkm not in clean_map
             clean_map[rec.id_umkm] = rec
             clean_out[rec.id_umkm] = rec
+            if is_new:
+                city_index.setdefault(kota.lower(), []).append(
+                    {"id_umkm": rec.id_umkm, "nama_usaha": rec.nama_usaha, "kota": rec.kabupaten_kota}
+                )
 
         avg_raw = (
             round(sum(raw_completeness_list) / len(raw_completeness_list), 1)

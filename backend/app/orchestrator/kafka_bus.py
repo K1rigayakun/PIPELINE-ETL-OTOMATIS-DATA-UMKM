@@ -109,10 +109,10 @@ class EventBusOrchestrator:
         for doc in docs:
             payload = json.dumps(doc.model_dump(by_alias=True, mode="json")).encode("utf-8")
             producer.produce(self.topic_raw, key=doc.source_id.encode("utf-8"), value=payload)
-        producer.flush(timeout=4.0)
+        producer.flush(timeout=10.0)
 
         collected: list[RawUmkmDocument] = []
-        deadline = datetime.now(WIB).timestamp() + 5.0
+        deadline = datetime.now(WIB).timestamp() + max(10.0, len(docs) * 0.04)
         try:
             while len(collected) < len(docs) and datetime.now(WIB).timestamp() < deadline:
                 msg = consumer.poll(0.3)

@@ -50,8 +50,9 @@ def main() -> None:
             assert "Sandbox Mode" not in txt, "Label Sandbox Mode ditemukan pada UI"
             assert "PostgreSQL 16 + MongoDB 7 + Kafka ETL Monitor" not in txt, "Subtitle navbar masih muncul"
 
-        page.goto("http://127.0.0.1:3000", wait_until="networkidle", timeout=30000)
-        page.wait_for_selector("text=Total UMKM Bersih (PostgreSQL)", timeout=15000)
+        page.goto("http://127.0.0.1:3000", wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_selector("text=Total UMKM Bersih (PostgreSQL)", timeout=20000)
+        page.wait_for_selector("text=Top Provinsi UMKM", timeout=15000)
         page.wait_for_timeout(1200)
         assert_clean_text()
 
@@ -63,7 +64,7 @@ def main() -> None:
         page.wait_for_selector("text=selesai diproses", timeout=15000)
         page.wait_for_timeout(600)
 
-        # Switch to Direktori UMKM & inspect first UMKM provenance row
+        # Switch to Direktori UMKM & inspect first UMKM provenance row + pagination
         page.get_by_role("button", name="Direktori UMKM").click()
         page.wait_for_selector("text=Direktori Golden Record UMKM", timeout=10000)
         first_row = page.locator("tbody tr").first
@@ -77,8 +78,9 @@ def main() -> None:
         # Switch to Orkestrator ETL, trigger cross-DB reconciliation & verify Backup ZIP endpoint
         page.get_by_role("button", name="Orkestrator ETL").click()
         page.wait_for_selector("text=Alur Orkestrasi Pipeline ETL Hibrida", timeout=10000)
+        page.wait_for_selector("text=600 (Uji Skala)", timeout=10000)
         page.get_by_role("button", name="Jalankan Rekonsiliasi").click()
-        page.wait_for_selector("text=CONSISTENT", timeout=10000)
+        page.wait_for_selector("text=CONSISTENT", timeout=15000)
         page.wait_for_timeout(500)
         assert_clean_text()
         page.screenshot(path=str(SCREENSHOT_DIR / "03-etl-orchestrator.png"), full_page=True)
