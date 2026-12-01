@@ -36,6 +36,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from modules.postgres.config import (
+    is_cloud_postgres_dsn,
+    normalize_postgres_dsn,
+    open_pg_connection,
+    validate_schema_name,
+)
+
 
 class PostgresAdapter:
     """Psycopg3 adapter bridging FastAPI/Orchestrator with `modules/postgres/` 3NF warehouse."""
@@ -48,29 +55,43 @@ class PostgresAdapter:
         "dq_metrics_snapshot",
     )
 
-    def __init__(self, dsn: str) -> None:
-        self.dsn = dsn
+    def __init__(self, dsn: str, schema: str = "public") -> None:
+        self.dsn = normalize_postgres_dsn(dsn)
+        self.schema = validate_schema_name(schema)
+
+    def _connect(self, *, row_factory: Any = None, connect_timeout: int | None = None):
+        return open_pg_connection(
+            self.dsn,
+            self.schema,
+            row_factory=row_factory,
+            connect_timeout=connect_timeout,
+        )
 
     def ping_and_verify_schema(self) -> tuple[bool, str, float]:
         start = time.perf_counter()
         try:
-            with psycopg.connect(self.dsn, connect_timeout=1) as conn:
+            with self._connect(connect_timeout=8 if is_cloud_postgres_dsn(self.dsn) else 2) as conn:
                 with conn.cursor() as cur:
                     cur.execute(
                         """
                         SELECT table_name
                         FROM information_schema.tables
-                        WHERE table_schema = 'public'
+                        WHERE table_schema = %s
                           AND table_name = ANY(%s)
                         """,
-                        (list(self.REQUIRED_TABLES),),
+                        (self.schema, list(self.REQUIRED_TABLES)),
                     )
                     found = {row[0] for row in cur.fetchall()}
             elapsed = round((time.perf_counter() - start) * 1000, 2)
             missing = set(self.REQUIRED_TABLES) - found
+            label = "Supabase PostgreSQL" if "supabase." in self.dsn.lower() else "PostgreSQL 16"
             if missing:
-                return False, f"Terhubung ke PostgreSQL, menunggu skema dari modules/postgres: {sorted(missing)}", elapsed
-            return True, "PostgreSQL 16 terhubung dan 5 tabel 3NF tersedia", elapsed
+                return (
+                    False,
+                    f"Terhubung ke {label} (schema `{self.schema}`), menunggu skema modules/postgres: {sorted(missing)}",
+                    elapsed,
+                )
+            return True, f"{label} terhubung dan 5 tabel 3NF tersedia (schema `{self.schema}`)", elapsed
         except Exception as exc:
             elapsed = round((time.perf_counter() - start) * 1000, 2)
             return False, f"PostgreSQL tidak terjangkau ({type(exc).__name__})", elapsed
@@ -79,10 +100,13 @@ class PostgresAdapter:
         cur.execute(
             """
             SELECT 1
-            FROM pg_proc
-            WHERE proname = 'fn_upsert_umkm_batch_jsonb'
+            FROM pg_proc p
+            JOIN pg_namespace n ON n.oid = p.pronamespace
+            WHERE n.nspname = %s
+              AND p.proname = 'fn_upsert_umkm_batch_jsonb'
             LIMIT 1
-            """
+            """,
+            (self.schema,),
         )
         return cur.fetchone() is not None
 
@@ -92,7 +116,7 @@ class PostgresAdapter:
         audit: EtlAuditLog,
         snapshot: DqMetricsSnapshot,
     ) -> None:
-        with psycopg.connect(self.dsn, connect_timeout=5) as conn:
+        with self._connect(connect_timeout=12 if is_cloud_postgres_dsn(self.dsn) else 5) as conn:
             with conn.cursor() as cur:
                 if self._has_upsert_proc(cur):
                     cur.execute(
@@ -239,7 +263,7 @@ class PostgresAdapter:
             conn.commit()
 
     def fetch_overview_metrics(self) -> dict[str, Any]:
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     "SELECT COUNT(*) AS total_clean, COALESCE(AVG(data_quality_score), 0) AS avg_dq FROM umkm_clean"
@@ -267,7 +291,7 @@ class PostgresAdapter:
         }
 
     def fetch_trends(self, limit: int = 12) -> list[DqMetricsSnapshot]:
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     "SELECT * FROM dq_metrics_snapshot ORDER BY recorded_at DESC LIMIT %s",
@@ -278,7 +302,7 @@ class PostgresAdapter:
         return [DqMetricsSnapshot(**r) for r in rows]
 
     def fetch_sectors_and_provinces(self) -> tuple[list[SectorBreakdownItem], list[ProvinceBreakdownItem], int]:
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute("SELECT COUNT(*) AS cnt FROM umkm_clean")
                 total = (cur.fetchone() or {"cnt": 0})["cnt"] or 0
@@ -325,7 +349,7 @@ class PostgresAdapter:
 
     def fetch_live_logs(self, status: str = "ALL", search: str = "", limit: int = 50) -> list[LiveLogItem]:
         items: list[LiveLogItem] = []
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     """
@@ -407,7 +431,7 @@ class PostgresAdapter:
             params.append(province)
 
         where_sql = " AND ".join(clauses)
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute(f"SELECT COUNT(*) AS cnt FROM umkm_clean WHERE {where_sql}", params)
                 total = (cur.fetchone() or {"cnt": 0})["cnt"]
@@ -424,7 +448,7 @@ class PostgresAdapter:
         )
 
     def fetch_umkm_by_id(self, id_umkm: str) -> tuple[UmkmCleanRecord | None, list[UmkmEnrichmentLog]]:
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute("SELECT * FROM umkm_clean WHERE id_umkm = %s", (id_umkm,))
                 rec_row = cur.fetchone()
@@ -445,7 +469,7 @@ class PostgresAdapter:
         ]
 
     def fetch_audit_runs(self, limit: int = 20) -> tuple[list[EtlAuditLog], list[RejectedRecord]]:
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute("SELECT * FROM etl_audit_log ORDER BY created_at DESC LIMIT %s", (limit,))
                 runs = [EtlAuditLog(**r) for r in cur.fetchall()]
@@ -454,7 +478,7 @@ class PostgresAdapter:
         return runs, rejs
 
     def list_all_clean(self) -> list[UmkmCleanRecord]:
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+        with self._connect(row_factory=dict_row) as conn:
             with conn.cursor() as cur:
                 cur.execute("SELECT * FROM umkm_clean")
                 return [UmkmCleanRecord(**r) for r in cur.fetchall()]
@@ -462,7 +486,7 @@ class PostgresAdapter:
     def export_table_rows(self) -> dict[str, list[dict[str, Any]]]:
         """Fetch all rows from all 5 warehouse tables for portable SQL backup dump."""
         result: dict[str, list[dict[str, Any]]] = {}
-        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=5) as conn:
+        with self._connect(row_factory=dict_row, connect_timeout=10 if is_cloud_postgres_dsn(self.dsn) else 5) as conn:
             with conn.cursor() as cur:
                 for tbl in self.REQUIRED_TABLES:
                     cur.execute(f"SELECT * FROM {tbl}")

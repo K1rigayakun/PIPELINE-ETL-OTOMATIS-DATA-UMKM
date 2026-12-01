@@ -143,7 +143,17 @@ class HybridReconciliationService:
         settings: Optional[QASettings] = None,
         mode: str = "live",
     ) -> None:
-        self.settings = settings or get_qa_settings()
+        if settings is not None:
+            self.settings = settings
+        elif hybrid_store is not None and hasattr(hybrid_store, "postgres") and hasattr(hybrid_store, "mongo"):
+            cfg = get_qa_settings()
+            cfg.postgres_dsn_env = hybrid_store.postgres.dsn
+            cfg.postgres_schema = hybrid_store.postgres.schema
+            cfg.mongo_uri = hybrid_store.mongo.uri
+            cfg.mongo_db = hybrid_store.mongo.db_name
+            self.settings = cfg
+        else:
+            self.settings = get_qa_settings()
         self._external_adapter = adapter
         self._hybrid_store = hybrid_store
         self.mode = mode

@@ -35,7 +35,10 @@ class HybridStoreFacade:
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
-        self.postgres = PostgresAdapter(settings.postgres_dsn)
+        self.postgres = PostgresAdapter(
+            settings.effective_postgres_dsn,
+            schema=settings.effective_postgres_schema,
+        )
         self.mongo = MongoAdapter(settings.mongo_uri, settings.mongo_db)
         self.sandbox = SandboxHybridStore()
         self._resolved_mode: str = "sandbox"
@@ -46,6 +49,41 @@ class HybridStoreFacade:
     @property
     def active_mode(self) -> str:
         return self._resolved_mode
+
+    def ensure_cloud_schemas(self) -> dict[str, object]:
+        """Idempotently initialize Supabase/PostgreSQL schema and MongoDB validators/indexes."""
+        from modules.postgres.config import PostgresSettings, is_cloud_postgres_dsn
+        from modules.postgres.warehouse_port import PostgresWarehouseService
+
+        pg_info: dict[str, object] = {"executed": [], "skipped": True}
+        pg_ok, _, _ = self.postgres.ping_and_verify_schema()
+        if not pg_ok:
+            dsn = self.settings.effective_postgres_dsn
+            pg_settings = PostgresSettings(
+                dsn_env=dsn,
+                schema=self.settings.effective_postgres_schema,
+            )
+            svc = PostgresWarehouseService(
+                dsn=dsn,
+                settings=pg_settings,
+                schema=self.settings.effective_postgres_schema,
+            )
+            executed = svc.apply_sql_scripts()
+            pg_info = {"executed": executed, "skipped": False, "schema": svc.schema}
+
+        mg_info: dict[str, object] = {"skipped": True}
+        mg_ok, mg_msg, _ = self.mongo.ping()
+        if mg_ok and ("siap inisialisasi" in mg_msg or self.settings.auto_init_schema):
+            try:
+                mg_info = self.mongo.ensure_initialized()
+            except Exception as exc:
+                mg_info = {"error": f"{type(exc).__name__}: {exc}"}
+
+        return {
+            "postgres": pg_info,
+            "mongodb": mg_info,
+            "is_cloud_pg": is_cloud_postgres_dsn(self.settings.effective_postgres_dsn),
+        }
 
     async def probe_connections(self) -> dict[str, HealthComponent]:
         if self.settings.storage_mode == "sandbox":

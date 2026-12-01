@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import asyncio
 from typing import AsyncIterator
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -20,6 +21,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.container = container
 
     await container.store.probe_connections()
+    if settings.auto_init_schema and settings.storage_mode != "sandbox":
+        try:
+            await asyncio.to_thread(container.store.ensure_cloud_schemas)
+            await container.store.probe_connections()
+        except Exception:
+            pass
     container.bus.probe_broker()
     if container.store.active_mode == "hybrid":
         overview = await container.store.get_overview()

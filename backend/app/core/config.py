@@ -1,9 +1,17 @@
 """Application configuration powered by pydantic-settings."""
 
 from functools import lru_cache
+from pathlib import Path
+import sys
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from modules.postgres.config import normalize_postgres_dsn, validate_schema_name
 
 
 class Settings(BaseSettings):
@@ -22,6 +30,11 @@ class Settings(BaseSettings):
     storage_mode: Literal["auto", "hybrid", "sandbox"] = "auto"
 
     postgres_dsn: str = "postgresql://umkm_admin:umkm_secret_password@localhost:5432/umkm_warehouse"
+    supabase_db_url: str = ""
+    database_url: str = ""
+    postgres_schema: str = "public"
+    auto_init_schema: bool = False
+
     mongo_uri: str = "mongodb://localhost:27017"
     mongo_db: str = "umkm_datalake"
 
@@ -37,6 +50,15 @@ class Settings(BaseSettings):
     initial_seed_batch_size: int = 1280
 
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+
+    @property
+    def effective_postgres_dsn(self) -> str:
+        raw = self.supabase_db_url.strip() or self.database_url.strip() or self.postgres_dsn.strip()
+        return normalize_postgres_dsn(raw)
+
+    @property
+    def effective_postgres_schema(self) -> str:
+        return validate_schema_name(self.postgres_schema)
 
     @property
     def cors_origin_list(self) -> list[str]:

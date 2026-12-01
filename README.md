@@ -64,6 +64,15 @@ cd frontend
 npm run dev
 ```
 
+### Opsi C - Terhubung ke Cloud (Supabase PostgreSQL + MongoDB Atlas)
+```bash
+cp .env.cloud.example .env
+# Isi SUPABASE_DB_URL dan MONGO_URI di .env, lalu inisialisasi & uji koneksi:
+./backend/.venv/Scripts/python.exe scripts/connect_cloud.py --init --seed-size 1280
+docker compose -f docker-compose.cloud.yml up -d --build
+```
+Lihat panduan lengkap di [docs/cloud-setup.md](docs/cloud-setup.md).
+
 ---
 
 ## Pengujian Terintegrasi

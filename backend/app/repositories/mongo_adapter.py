@@ -7,14 +7,20 @@ and JSON export for backup ZIP archiving.
 
 from __future__ import annotations
 
+import sys
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from pymongo import DESCENDING, MongoClient, UpdateOne
 
 from app.schemas.dashboard import RawSourceItem
 from app.schemas.umkm import RawUmkmDocument, SourceMetadataLog
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 
 class MongoAdapter:
@@ -23,9 +29,44 @@ class MongoAdapter:
     def __init__(self, uri: str, db_name: str) -> None:
         self.uri = uri
         self.db_name = db_name
+        self._is_cloud = uri.startswith("mongodb+srv://") or ".mongodb.net" in uri.lower()
 
     def _get_client(self, timeout_ms: int = 2000) -> MongoClient[dict[str, Any]]:
-        return MongoClient(self.uri, serverSelectionTimeoutMS=timeout_ms, tz_aware=True)
+        effective_timeout = max(timeout_ms, 6000) if self._is_cloud else timeout_ms
+        return MongoClient(
+            self.uri,
+            serverSelectionTimeoutMS=effective_timeout,
+            connectTimeoutMS=effective_timeout,
+            tz_aware=True,
+        )
+
+    def ensure_initialized(self) -> dict[str, Any]:
+        """Create/sync MongoDB collections, $jsonSchema validators, and indexes (Atlas & Docker safe)."""
+        from modules.mongodb.config import get_mongo_settings
+        from modules.mongodb.db.setup_collections import (
+            _create_indexes,
+            _ensure_collection_with_validator,
+            _load_validator,
+        )
+
+        cfg = get_mongo_settings()
+        with self._get_client(timeout_ms=8000) as client:
+            db = client[self.db_name]
+            _ensure_collection_with_validator(
+                db, cfg.raw_collection, _load_validator("raw_umkm_documents.validator.json")
+            )
+            _ensure_collection_with_validator(
+                db, cfg.log_collection, _load_validator("source_metadata_logs.validator.json")
+            )
+            _ensure_collection_with_validator(
+                db, cfg.quarantine_collection, _load_validator("raw_umkm_quarantine.validator.json")
+            )
+            indexes = _create_indexes(db, cfg)
+            return {
+                "database": self.db_name,
+                "collections": [cfg.raw_collection, cfg.log_collection, cfg.quarantine_collection],
+                "indexes_created": {k: len(v) for k, v in indexes.items()},
+            }
 
     def ping(self) -> tuple[bool, str, float]:
         start = time.perf_counter()
@@ -35,9 +76,10 @@ class MongoAdapter:
                 db = client[self.db_name]
                 existing = set(db.list_collection_names())
             elapsed = round((time.perf_counter() - start) * 1000, 2)
+            label = "MongoDB Atlas" if self._is_cloud else "MongoDB 7"
             if {"raw_umkm_documents", "source_metadata_logs"} - existing:
-                return True, f"MongoDB 7 terhubung ke `{self.db_name}` (siap inisialisasi koleksi)", elapsed
-            return True, f"MongoDB 7 terhubung ke database `{self.db_name}`", elapsed
+                return True, f"{label} terhubung ke `{self.db_name}` (siap inisialisasi koleksi)", elapsed
+            return True, f"{label} terhubung ke database `{self.db_name}`", elapsed
         except Exception as exc:
             elapsed = round((time.perf_counter() - start) * 1000, 2)
             return False, f"MongoDB tidak terjangkau ({type(exc).__name__})", elapsed

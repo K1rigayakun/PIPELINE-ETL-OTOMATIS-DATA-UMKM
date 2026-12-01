@@ -7,8 +7,11 @@ dan `modules/qa/config.py`.
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 
 POSTGRES_MODULE_DIR = Path(__file__).resolve().parent
@@ -76,9 +79,73 @@ REQUIRED_FUNCTIONS: tuple[str, ...] = (
 )
 
 
+_SCHEMA_IDENT_RE = re.compile(r"^[a-z_][a-z0-9_]{0,62}$")
+
+
+def validate_schema_name(schema: str) -> str:
+    """Validate PostgreSQL identifier for safe schema isolation (`public` or `umkm_warehouse`)."""
+    cleaned = (schema or "public").strip().lower()
+    if not _SCHEMA_IDENT_RE.match(cleaned):
+        raise ValueError(f"Nama schema PostgreSQL tidak valid: {schema!r}")
+    return cleaned
+
+
+def is_cloud_postgres_dsn(dsn: str) -> bool:
+    """Detect whether DSN targets Supabase or remote TLS PostgreSQL."""
+    lower = (dsn or "").lower()
+    if "supabase." in lower or "sslmode=require" in lower or ":6543" in lower:
+        return True
+    parsed = urlparse(dsn or "")
+    host = (parsed.hostname or "").lower()
+    return bool(host) and host not in {"localhost", "127.0.0.1", "postgres", "host.docker.internal", "::1"}
+
+
+def normalize_postgres_dsn(dsn: str) -> str:
+    """Append `sslmode=require` automatically when targeting Supabase Cloud."""
+    raw = (dsn or "").strip()
+    if not raw:
+        return raw
+    parsed = urlparse(raw)
+    host = (parsed.hostname or "").lower()
+    if "supabase." in host:
+        qs = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        if "sslmode" not in qs:
+            qs["sslmode"] = "require"
+            parsed = parsed._replace(query=urlencode(qs))
+            return urlunparse(parsed)
+    return raw
+
+
+def open_pg_connection(
+    dsn: str,
+    schema: str = "public",
+    *,
+    row_factory: Any = None,
+    connect_timeout: int | None = None,
+):
+    """Open a psycopg3 connection compatible with local PostgreSQL and Supabase PgBouncer poolers."""
+    import psycopg
+
+    norm_dsn = normalize_postgres_dsn(dsn)
+    cloud = is_cloud_postgres_dsn(norm_dsn)
+    timeout = connect_timeout if connect_timeout is not None else (10 if cloud else 3)
+    kwargs: dict[str, Any] = {
+        "connect_timeout": timeout,
+        "prepare_threshold": None if cloud else 5,
+    }
+    if row_factory is not None:
+        kwargs["row_factory"] = row_factory
+    conn = psycopg.connect(norm_dsn, **kwargs)
+    safe_schema = validate_schema_name(schema)
+    if safe_schema != "public":
+        with conn.cursor() as cur:
+            cur.execute(f"SET search_path TO {safe_schema}, public")
+    return conn
+
+
 @dataclass
 class PostgresSettings:
-    """Konfigurasi runtime untuk PostgreSQL 16 Warehouse."""
+    """Konfigurasi runtime untuk PostgreSQL 16 / Supabase Warehouse."""
 
     host: str = field(default_factory=lambda: os.getenv("POSTGRES_HOST", "localhost"))
     port: int = field(default_factory=lambda: int(os.getenv("POSTGRES_PORT", "5432")))
@@ -87,7 +154,14 @@ class PostgresSettings:
     password: str = field(
         default_factory=lambda: os.getenv("POSTGRES_PASSWORD", "umkm_secret_password")
     )
-    dsn_env: str = field(default_factory=lambda: os.getenv("POSTGRES_DSN", ""))
+    schema: str = field(default_factory=lambda: validate_schema_name(os.getenv("POSTGRES_SCHEMA", "public")))
+    dsn_env: str = field(
+        default_factory=lambda: (
+            os.getenv("POSTGRES_DSN", "").strip()
+            or os.getenv("SUPABASE_DB_URL", "").strip()
+            or os.getenv("DATABASE_URL", "").strip()
+        )
+    )
     container_name: str = field(
         default_factory=lambda: os.getenv("POSTGRES_CONTAINER", "umkm-postgres")
     )
@@ -96,7 +170,7 @@ class PostgresSettings:
     @property
     def dsn(self) -> str:
         if self.dsn_env:
-            return self.dsn_env
+            return normalize_postgres_dsn(self.dsn_env)
         return f"postgresql://{self.user}:{self.password}@{self.host}:{self.port}/{self.database}"
 
 

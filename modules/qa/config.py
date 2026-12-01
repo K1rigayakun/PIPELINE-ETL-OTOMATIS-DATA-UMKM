@@ -36,11 +36,14 @@ def _load_dotenv(env_path: Path) -> None:
 _load_dotenv(REPO_ROOT / ".env")
 
 
+from modules.postgres.config import normalize_postgres_dsn, validate_schema_name
+
+
 @dataclass
 class QASettings:
     """Konfigurasi runtime untuk QA, Rekonsiliasi, dan Verifikasi Restore."""
 
-    # Koneksi PostgreSQL 16 (mengikuti .env.example & docker-compose.yml)
+    # Koneksi PostgreSQL 16 / Supabase (mengikuti .env.example & docker-compose.yml)
     postgres_host: str = field(default_factory=lambda: os.getenv("POSTGRES_HOST", "localhost"))
     postgres_port: int = field(default_factory=lambda: int(os.getenv("POSTGRES_PORT", "5432")))
     postgres_db: str = field(default_factory=lambda: os.getenv("POSTGRES_DB", "umkm_warehouse"))
@@ -48,7 +51,16 @@ class QASettings:
     postgres_password: str = field(
         default_factory=lambda: os.getenv("POSTGRES_PASSWORD", "umkm_secret_password")
     )
-    postgres_dsn_env: str = field(default_factory=lambda: os.getenv("POSTGRES_DSN", ""))
+    postgres_schema: str = field(
+        default_factory=lambda: validate_schema_name(os.getenv("POSTGRES_SCHEMA", "public"))
+    )
+    postgres_dsn_env: str = field(
+        default_factory=lambda: (
+            os.getenv("POSTGRES_DSN", "").strip()
+            or os.getenv("SUPABASE_DB_URL", "").strip()
+            or os.getenv("DATABASE_URL", "").strip()
+        )
+    )
     postgres_container: str = field(
         default_factory=lambda: os.getenv("POSTGRES_CONTAINER", "umkm-postgres")
     )
@@ -82,7 +94,7 @@ class QASettings:
     @property
     def postgres_dsn(self) -> str:
         if self.postgres_dsn_env:
-            return self.postgres_dsn_env
+            return normalize_postgres_dsn(self.postgres_dsn_env)
         return (
             f"postgresql://{self.postgres_user}:{self.postgres_password}"
             f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"

@@ -25,6 +25,8 @@ from modules.postgres.config import (
     REQUIRED_VIEWS,
     PostgresSettings,
     get_postgres_settings,
+    open_pg_connection,
+    validate_schema_name,
 )
 
 
@@ -51,24 +53,44 @@ def _to_plain_dict(obj: Any) -> dict[str, Any]:
 class PostgresWarehouseService:
     """Implementasi `PostgresWarehousePort` (Ports & Adapters) berbasis PostgreSQL 16 & psycopg v3."""
 
-    def __init__(self, dsn: str | None = None, settings: PostgresSettings | None = None) -> None:
+    def __init__(
+        self,
+        dsn: str | None = None,
+        settings: PostgresSettings | None = None,
+        schema: str | None = None,
+    ) -> None:
         self.settings = settings or get_postgres_settings()
         self.dsn = dsn or self.settings.dsn
+        self.schema = validate_schema_name(schema or self.settings.schema)
 
-    def _connect(self, connect_timeout: int = 5):
-        import psycopg
+    def _connect(self, connect_timeout: int | None = None):
         from psycopg.rows import dict_row
 
-        return psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=connect_timeout)
+        return open_pg_connection(
+            self.dsn,
+            self.schema,
+            row_factory=dict_row,
+            connect_timeout=connect_timeout,
+        )
 
     def apply_sql_scripts(self) -> list[str]:
-        """Menjalankan seluruh file inisialisasi SQL (`01_*.sql` s.d. `03_*.sql`) secara idempoten."""
+        """Menjalankan seluruh file inisialisasi SQL (`01_*.sql` s.d. `04_*.sql`) secara idempoten."""
         sql_files = sorted(POSTGRES_MODULE_DIR.glob("[0-9][0-9]_*.sql"))
         executed: list[str] = []
-        with self._connect() as conn:
+        with self._connect(connect_timeout=15) as conn:
+            if self.schema != "public":
+                with conn.cursor() as cur:
+                    cur.execute(f"CREATE SCHEMA IF NOT EXISTS {self.schema};")
+                conn.commit()
             with conn.cursor() as cur:
                 for sql_path in sql_files:
                     sql_text = sql_path.read_text(encoding="utf-8")
+                    if self.schema != "public":
+                        sql_text = sql_text.replace(
+                            "BEGIN;",
+                            f"BEGIN;\nSET LOCAL search_path TO {self.schema}, public;",
+                            1,
+                        )
                     cur.execute(sql_text)
                     executed.append(sql_path.name)
             conn.commit()
@@ -83,8 +105,9 @@ class PostgresWarehouseService:
                     """
                     SELECT table_name
                     FROM information_schema.tables
-                    WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
-                    """
+                    WHERE table_schema = %s AND table_type = 'BASE TABLE'
+                    """,
+                    (self.schema,),
                 )
                 tables = {row["table_name"] for row in cur.fetchall()}
 
@@ -92,8 +115,9 @@ class PostgresWarehouseService:
                     """
                     SELECT indexname
                     FROM pg_indexes
-                    WHERE schemaname = 'public'
-                    """
+                    WHERE schemaname = %s
+                    """,
+                    (self.schema,),
                 )
                 indexes = {row["indexname"] for row in cur.fetchall()}
 
@@ -101,8 +125,9 @@ class PostgresWarehouseService:
                     """
                     SELECT table_name
                     FROM information_schema.views
-                    WHERE table_schema = 'public'
-                    """
+                    WHERE table_schema = %s
+                    """,
+                    (self.schema,),
                 )
                 views = {row["table_name"] for row in cur.fetchall()}
 
@@ -110,8 +135,9 @@ class PostgresWarehouseService:
                     """
                     SELECT routine_name
                     FROM information_schema.routines
-                    WHERE specific_schema = 'public'
-                    """
+                    WHERE specific_schema = %s
+                    """,
+                    (self.schema,),
                 )
                 functions = {row["routine_name"] for row in cur.fetchall()}
 

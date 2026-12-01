@@ -135,8 +135,16 @@ class LiveHybridQAAdapter(QADataAdapter):
             ) from exc
 
         self.settings = settings
-        self.pg_conn = psycopg.connect(settings.postgres_dsn, row_factory=dict_row, connect_timeout=5)
-        self.mongo_client = MongoClient(settings.mongo_uri, serverSelectionTimeoutMS=5000)
+        from modules.postgres.config import open_pg_connection
+
+        self.pg_conn = open_pg_connection(
+            settings.postgres_dsn,
+            settings.postgres_schema,
+            row_factory=dict_row,
+            connect_timeout=10,
+        )
+        mongo_timeout = 8000 if (settings.mongo_uri.startswith("mongodb+srv://") or ".mongodb.net" in settings.mongo_uri.lower()) else 5000
+        self.mongo_client = MongoClient(settings.mongo_uri, serverSelectionTimeoutMS=mongo_timeout)
         self.mongo_client.admin.command("ping")
         self.mongo_db = self.mongo_client[settings.mongo_db]
 
@@ -151,12 +159,12 @@ class LiveHybridQAAdapter(QADataAdapter):
         sql = """
             SELECT table_name, column_name
             FROM information_schema.columns
-            WHERE table_schema = 'public'
+            WHERE table_schema = %s
             ORDER BY table_name, ordinal_position
         """
         schema: Dict[str, List[str]] = {}
         with self.pg_conn.cursor() as cur:
-            cur.execute(sql)
+            cur.execute(sql, (self.settings.postgres_schema,))
             for row in cur.fetchall():
                 schema.setdefault(row["table_name"], []).append(row["column_name"])
         return schema
