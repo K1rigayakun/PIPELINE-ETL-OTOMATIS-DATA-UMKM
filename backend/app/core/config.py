@@ -3,6 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,13 +21,21 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
 
     storage_mode: Literal["auto", "hybrid", "sandbox"] = "auto"
+    pipeline_provider: Literal["sandbox", "kki"] = "sandbox"
+
+    kki_delay_seconds: float = Field(default=1.5, ge=0.0)
+    kki_timeout_seconds: int = Field(default=30, gt=0)
+    kki_max_pages: int = Field(default=1, ge=1, le=20)
+    kki_max_businesses: int = Field(default=5, ge=1, le=100)
+    kki_max_retries: int = Field(default=2, ge=0)
+    kki_extraction_timeout: float | None = Field(default=60.0, gt=0.0)
 
     postgres_dsn: str = "postgresql://umkm_admin:umkm_secret_password@localhost:5432/umkm_warehouse"
     mongo_uri: str = "mongodb://localhost:27017"
     mongo_db: str = "umkm_datalake"
 
     kafka_enabled: bool = False
-    kafka_bootstrap_servers: str = "localhost:9092"
+    kafka_bootstrap_servers: str = "localhost:29092"
     kafka_topic_raw: str = "umkm.raw.events"
     kafka_topic_enrich: str = "umkm.enriched.events"
     kafka_group_id: str = "umkm-etl-orchestrator"

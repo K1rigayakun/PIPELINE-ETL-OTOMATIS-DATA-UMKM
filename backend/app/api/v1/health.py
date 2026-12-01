@@ -13,7 +13,7 @@ WIB = timezone(timedelta(hours=7))
 async def get_health(request: Request) -> HealthResponse:
     container = request.app.state.container
     db_components = await container.store.probe_connections()
-    kafka_ok, kafka_msg = container.bus.probe_broker()
+    kafka_ok, kafka_msg = await container.bus.async_probe_broker()
 
     components = dict(db_components)
     components["kafka"] = HealthComponent(

@@ -2,15 +2,25 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
+from app.connectors.kki_extractor_adapter import KKIExtractorAdapter
+from app.connectors.kki_scraper import KKIScraper
 from app.core.config import Settings
+from app.core.contracts import ExtractorPort, TransformPort
 from app.orchestrator.kafka_bus import EventBusOrchestrator
 from app.orchestrator.pipeline_runner import PipelineOrchestrator
 from app.orchestrator.sandbox_provider import SandboxPipelineProvider
 from app.orchestrator.scheduler import EtlSchedulerManager
 from app.realtime.ws_manager import WebSocketManager
 from app.repositories.hybrid_store import HybridStoreFacade
+from app.transforms import (
+    KKIBasicTransformer,
+    KKIDataQualityScorer,
+    KKIEnricher,
+    KKIFuzzyMatcher,
+)
 
 
 @dataclass
@@ -23,21 +33,47 @@ class AppContainer:
     scheduler: EtlSchedulerManager
 
 
-def build_container(settings: Settings) -> AppContainer:
+def build_container(
+    settings: Settings,
+    scraper_factory: Callable[..., KKIScraper] | None = None,
+) -> AppContainer:
     store = HybridStoreFacade(settings)
     bus = EventBusOrchestrator(
         bootstrap_servers=settings.kafka_bootstrap_servers,
         topic_raw=settings.kafka_topic_raw,
         kafka_enabled=settings.kafka_enabled,
+        group_id=settings.kafka_group_id,
     )
     ws_manager = WebSocketManager()
-    provider = SandboxPipelineProvider()
+
+    if settings.pipeline_provider == "sandbox":
+        provider = SandboxPipelineProvider()
+        extractor: ExtractorPort = provider
+        transformer: TransformPort = provider
+    elif settings.pipeline_provider == "kki":
+        extractor = KKIExtractorAdapter(
+            delay=settings.kki_delay_seconds,
+            timeout=settings.kki_timeout_seconds,
+            max_pages=settings.kki_max_pages,
+            max_businesses=settings.kki_max_businesses,
+            max_retries=settings.kki_max_retries,
+            extraction_timeout=settings.kki_extraction_timeout,
+            scraper_factory=scraper_factory or KKIScraper,
+        )
+        transformer = KKIBasicTransformer(
+            enricher=KKIEnricher(),
+            matcher=KKIFuzzyMatcher(),
+            scorer=KKIDataQualityScorer(),
+        )
+    else:
+        raise ValueError(f"Unsupported pipeline_provider: {settings.pipeline_provider}")
+
     orchestrator = PipelineOrchestrator(
         store=store,
         bus=bus,
         ws_manager=ws_manager,
-        extractor=provider,
-        transformer=provider,
+        extractor=extractor,
+        transformer=transformer,
     )
     scheduler = EtlSchedulerManager(
         orchestrator=orchestrator,

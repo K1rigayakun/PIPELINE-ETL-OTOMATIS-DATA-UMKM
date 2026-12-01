@@ -8,3 +8,7 @@ requires-python = ">=3.11"
 pythonpath = ["."]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+markers = [
+    "integration: Live infrastructure integration tests (require running Docker/Kafka broker)",
+]
+addopts = "-m 'not integration'"
