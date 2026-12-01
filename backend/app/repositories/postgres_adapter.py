@@ -7,15 +7,22 @@ from `modules/postgres/` when available.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import json
 import sys
+import threading
 import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import psycopg
-from psycopg.rows import dict_row
+from psycopg.rows import dict_row, tuple_row
+
+try:
+    from psycopg_pool import ConnectionPool
+except ImportError:  # pragma: no cover
+    ConnectionPool = None  # type: ignore[assignment,misc]
 
 from app.schemas.dashboard import (
     LiveLogItem,
@@ -58,19 +65,61 @@ class PostgresAdapter:
     def __init__(self, dsn: str, schema: str = "public") -> None:
         self.dsn = normalize_postgres_dsn(dsn)
         self.schema = validate_schema_name(schema)
+        self._pool_lock = threading.Lock()
+        self._pool: Any = None
 
+    def _get_pool(self):
+        if ConnectionPool is None:
+            return None
+        if self._pool is None:
+            with self._pool_lock:
+                if self._pool is None:
+                    cloud = is_cloud_postgres_dsn(self.dsn)
+                    self._pool = ConnectionPool(
+                        self.dsn,
+                        min_size=1,
+                        max_size=6,
+                        timeout=12.0,
+                        kwargs={
+                            "prepare_threshold": None if cloud else 5,
+                            "connect_timeout": 10 if cloud else 3,
+                        },
+                    )
+        return self._pool
+
+    @contextmanager
     def _connect(self, *, row_factory: Any = None, connect_timeout: int | None = None):
-        return open_pg_connection(
+        pool = self._get_pool()
+        if pool is not None:
+            with pool.connection() as conn:
+                prev_factory = conn.row_factory
+                if row_factory is not None:
+                    conn.row_factory = row_factory
+                try:
+                    if self.schema != "public":
+                        with conn.cursor() as cur:
+                            cur.execute(f"SET search_path TO {self.schema}, public")
+                    yield conn
+                finally:
+                    conn.row_factory = prev_factory if prev_factory is not None else tuple_row
+            return
+
+        with open_pg_connection(
             self.dsn,
             self.schema,
             row_factory=row_factory,
             connect_timeout=connect_timeout,
-        )
+        ) as conn:
+            yield conn
 
     def ping_and_verify_schema(self) -> tuple[bool, str, float]:
         start = time.perf_counter()
         try:
-            with self._connect(connect_timeout=8 if is_cloud_postgres_dsn(self.dsn) else 2) as conn:
+            with open_pg_connection(
+                self.dsn,
+                self.schema,
+                connect_timeout=8 if is_cloud_postgres_dsn(self.dsn) else 2,
+            ) as conn:
                 with conn.cursor() as cur:
                     cur.execute(
                         """

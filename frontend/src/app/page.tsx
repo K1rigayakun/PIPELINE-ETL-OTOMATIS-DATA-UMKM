@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArchitectureView } from "@/components/ArchitectureView";
 import { DqTrendChart } from "@/components/DqTrendChart";
 import { HeroHeader } from "@/components/HeroHeader";
@@ -41,18 +41,19 @@ export default function HomePage() {
   const [isTriggering, setIsTriggering] = useState(false);
   const [bannerMsg, setBannerMsg] = useState<string | null>(null);
   const [refreshTick, setRefreshTick] = useState(0);
+  const isPollingRef = useRef(false);
 
-  const loadAll = useCallback(async () => {
+  const loadLiveTelemetry = useCallback(async () => {
+    if (isPollingRef.current) return;
+    isPollingRef.current = true;
     try {
-      const [ov, tr, sec, lg, etl, aud, arch, recon] = await Promise.all([
+      const [ov, tr, sec, lg, etl, aud] = await Promise.all([
         apiClient.getOverview(),
         apiClient.getTrends(12),
         apiClient.getSectors(),
         apiClient.getLogs(statusFilter, searchQuery, 40),
         apiClient.getEtlStatus(),
         apiClient.getAuditRuns(15),
-        apiClient.getArchitecture(),
-        apiClient.getReconciliation(),
       ]);
       setOverview(ov);
       setTrends(tr);
@@ -60,18 +61,37 @@ export default function HomePage() {
       setLogs(lg);
       setEtlStatus(etl);
       setAuditData(aud);
-      setArchitecture(arch);
-      setReconciliation(recon);
     } catch (err) {
       console.error("Gagal memuat data dasbor:", err);
+    } finally {
+      isPollingRef.current = false;
     }
   }, [statusFilter, searchQuery]);
 
-  useEffect(() => {
-    loadAll();
-  }, [loadAll, refreshTick]);
+  const refreshReconciliation = useCallback(async () => {
+    try {
+      const recon = await apiClient.getReconciliation();
+      setReconciliation(recon);
+    } catch (err) {
+      console.error("Gagal memuat rekonsiliasi lintas DB:", err);
+    }
+  }, []);
 
-  // Real-time WebSocket stream with automatic 3-second REST polling fallback (per Proposal Section F)
+  useEffect(() => {
+    apiClient.getArchitecture().then(setArchitecture).catch(console.error);
+  }, []);
+
+  useEffect(() => {
+    loadLiveTelemetry();
+  }, [loadLiveTelemetry, refreshTick]);
+
+  useEffect(() => {
+    if (activeTab === "orchestrator") {
+      refreshReconciliation();
+    }
+  }, [activeTab, refreshReconciliation]);
+
+  // Real-time WebSocket stream with automatic REST polling fallback (per Proposal Section F)
   useEffect(() => {
     let ws: WebSocket | null = null;
     let alive = true;
@@ -106,8 +126,8 @@ export default function HomePage() {
     }
 
     const pollTimer = setInterval(() => {
-      loadAll();
-    }, 3000);
+      loadLiveTelemetry();
+    }, 4000);
 
     return () => {
       alive = false;
@@ -116,7 +136,7 @@ export default function HomePage() {
         ws.close();
       }
     };
-  }, [loadAll]);
+  }, [loadLiveTelemetry]);
 
   const handleTriggerBatch = async (
     batchSize = 6,
@@ -219,7 +239,7 @@ export default function HomePage() {
             isTriggering={isTriggering}
             onTriggerCustom={handleTriggerBatch}
             onToggleScheduler={handleToggleScheduler}
-            onRefreshReconciliation={loadAll}
+            onRefreshReconciliation={refreshReconciliation}
           />
         )}
 

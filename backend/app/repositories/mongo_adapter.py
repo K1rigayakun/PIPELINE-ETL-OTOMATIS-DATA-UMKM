@@ -8,6 +8,7 @@ and JSON export for backup ZIP archiving.
 from __future__ import annotations
 
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,6 +31,8 @@ class MongoAdapter:
         self.uri = uri
         self.db_name = db_name
         self._is_cloud = uri.startswith("mongodb+srv://") or ".mongodb.net" in uri.lower()
+        self._client_lock = threading.Lock()
+        self._client: MongoClient[dict[str, Any]] | None = None
 
     def _get_client(self, timeout_ms: int = 2000) -> MongoClient[dict[str, Any]]:
         effective_timeout = max(timeout_ms, 6000) if self._is_cloud else timeout_ms
@@ -39,6 +42,21 @@ class MongoAdapter:
             connectTimeoutMS=effective_timeout,
             tz_aware=True,
         )
+
+    def _get_pool_client(self) -> MongoClient[dict[str, Any]]:
+        if self._client is None:
+            with self._client_lock:
+                if self._client is None:
+                    timeout_ms = 6000 if self._is_cloud else 2500
+                    self._client = MongoClient(
+                        self.uri,
+                        serverSelectionTimeoutMS=timeout_ms,
+                        connectTimeoutMS=timeout_ms,
+                        maxPoolSize=20,
+                        minPoolSize=1,
+                        tz_aware=True,
+                    )
+        return self._client
 
     def ensure_initialized(self) -> dict[str, Any]:
         """Create/sync MongoDB collections, $jsonSchema validators, and indexes (Atlas & Docker safe)."""
@@ -87,82 +105,78 @@ class MongoAdapter:
     def upsert_raw_documents(
         self, docs: list[RawUmkmDocument], metadata_logs: list[SourceMetadataLog]
     ) -> int:
-        with self._get_client() as client:
-            db = client[self.db_name]
-            if docs:
-                ops = []
-                for doc in docs:
-                    payload = doc.model_dump(by_alias=True)
-                    if isinstance(payload.get("extracted_at"), datetime) and payload["extracted_at"].tzinfo is None:
-                        payload["extracted_at"] = payload["extracted_at"].replace(tzinfo=timezone.utc)
-                    ops.append(
-                        UpdateOne(
-                            {"_id": doc.id},
-                            {"$set": payload},
-                            upsert=True,
-                        )
+        db = self._get_pool_client()[self.db_name]
+        if docs:
+            ops = []
+            for doc in docs:
+                payload = doc.model_dump(by_alias=True)
+                if isinstance(payload.get("extracted_at"), datetime) and payload["extracted_at"].tzinfo is None:
+                    payload["extracted_at"] = payload["extracted_at"].replace(tzinfo=timezone.utc)
+                ops.append(
+                    UpdateOne(
+                        {"_id": doc.id},
+                        {"$set": payload},
+                        upsert=True,
                     )
-                db["raw_umkm_documents"].bulk_write(ops, ordered=False)
+                )
+            db["raw_umkm_documents"].bulk_write(ops, ordered=False)
 
-            if metadata_logs:
-                log_ops = []
-                for log in metadata_logs:
-                    l_payload = log.model_dump()
-                    if isinstance(l_payload.get("logged_at"), datetime) and l_payload["logged_at"].tzinfo is None:
-                        l_payload["logged_at"] = l_payload["logged_at"].replace(tzinfo=timezone.utc)
-                    log_ops.append(
-                        UpdateOne(
-                            {"batch_id": log.batch_id, "source_name": log.source_name},
-                            {"$set": l_payload},
-                            upsert=True,
-                        )
+        if metadata_logs:
+            log_ops = []
+            for log in metadata_logs:
+                l_payload = log.model_dump()
+                if isinstance(l_payload.get("logged_at"), datetime) and l_payload["logged_at"].tzinfo is None:
+                    l_payload["logged_at"] = l_payload["logged_at"].replace(tzinfo=timezone.utc)
+                log_ops.append(
+                    UpdateOne(
+                        {"batch_id": log.batch_id, "source_name": log.source_name},
+                        {"$set": l_payload},
+                        upsert=True,
                     )
-                db["source_metadata_logs"].bulk_write(log_ops, ordered=False)
-            return len(docs)
+                )
+            db["source_metadata_logs"].bulk_write(log_ops, ordered=False)
+        return len(docs)
 
     def aggregate_sources(self) -> tuple[list[RawSourceItem], int]:
-        with self._get_client() as client:
-            db = client[self.db_name]
-            total = db["raw_umkm_documents"].count_documents({})
-            denom = total or 1
-            pipeline = [
-                {"$group": {"_id": "$source_name", "count": {"$sum": 1}}},
-                {"$sort": {"count": -1}},
-            ]
-            items = [
-                RawSourceItem(
-                    source_name=row["_id"] or "Unknown",
-                    document_count=row["count"],
-                    percentage=round((row["count"] / denom) * 100, 1),
-                )
-                for row in db["raw_umkm_documents"].aggregate(pipeline)
-            ]
-            return items, total
+        db = self._get_pool_client()[self.db_name]
+        total = db["raw_umkm_documents"].count_documents({})
+        denom = total or 1
+        pipeline = [
+            {"$group": {"_id": "$source_name", "count": {"$sum": 1}}},
+            {"$sort": {"count": -1}},
+        ]
+        items = [
+            RawSourceItem(
+                source_name=row["_id"] or "Unknown",
+                document_count=row["count"],
+                percentage=round((row["count"] / denom) * 100, 1),
+            )
+            for row in db["raw_umkm_documents"].aggregate(pipeline)
+        ]
+        return items, total
 
     def get_raw_by_source_id(self, source_id: str) -> RawUmkmDocument | None:
-        with self._get_client() as client:
-            db = client[self.db_name]
-            doc = db["raw_umkm_documents"].find_one(
-                {"$or": [{"source_id": source_id}, {"_id": source_id}]},
-                sort=[("extracted_at", DESCENDING)],
-            )
-            if not doc:
-                return None
-            return RawUmkmDocument(
-                _id=str(doc["_id"]),
-                source_id=str(doc["source_id"]),
-                source_name=str(doc["source_name"]),
-                source_url=str(doc["source_url"]),
-                batch_id=str(doc["batch_id"]),
-                extracted_at=doc["extracted_at"],
-                raw_payload=dict(doc["raw_payload"]),
-            )
+        db = self._get_pool_client()[self.db_name]
+        doc = db["raw_umkm_documents"].find_one(
+            {"$or": [{"source_id": source_id}, {"_id": source_id}]},
+            sort=[("extracted_at", DESCENDING)],
+        )
+        if not doc:
+            return None
+        return RawUmkmDocument(
+            _id=str(doc["_id"]),
+            source_id=str(doc["source_id"]),
+            source_name=str(doc["source_name"]),
+            source_url=str(doc["source_url"]),
+            batch_id=str(doc["batch_id"]),
+            extracted_at=doc["extracted_at"],
+            raw_payload=dict(doc["raw_payload"]),
+        )
 
     def export_collection_docs(self, collection_name: str) -> list[dict[str, Any]]:
-        with self._get_client() as client:
-            db = client[self.db_name]
-            docs = list(db[collection_name].find({}))
-            for d in docs:
-                if "_id" in d:
-                    d["_id"] = str(d["_id"])
-            return docs
+        db = self._get_pool_client()[self.db_name]
+        docs = list(db[collection_name].find({}))
+        for d in docs:
+            if "_id" in d:
+                d["_id"] = str(d["_id"])
+        return docs

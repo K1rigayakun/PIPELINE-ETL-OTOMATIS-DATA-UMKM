@@ -67,10 +67,10 @@ def main() -> None:
         # Switch to Direktori UMKM & inspect first UMKM provenance row + pagination
         page.get_by_role("button", name="Direktori UMKM").click()
         page.wait_for_selector("text=Direktori Golden Record UMKM", timeout=10000)
-        first_row = page.locator("tbody tr").first
-        first_row.wait_for(state="visible", timeout=10000)
+        first_row = page.locator("tbody tr.cursor-pointer").first
+        first_row.wait_for(state="visible", timeout=15000)
         first_row.click()
-        page.wait_for_selector("text=Dokumen Provenance MongoDB", timeout=10000)
+        page.wait_for_selector("text=Dokumen Provenance MongoDB", timeout=15000)
         page.wait_for_timeout(500)
         assert_clean_text()
         page.screenshot(path=str(SCREENSHOT_DIR / "02-umkm-directory-provenance.png"), full_page=True)

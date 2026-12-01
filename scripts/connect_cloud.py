@@ -15,9 +15,9 @@ from __future__ import annotations
 import argparse
 import asyncio
 import os
+import re
 import sys
 from pathlib import Path
-from urllib.parse import urlparse, urlunparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BACKEND_DIR = REPO_ROOT / "backend"
@@ -29,17 +29,27 @@ from app.core.config import Settings
 from app.core.container import build_container
 from modules.postgres.config import normalize_postgres_dsn, validate_schema_name
 
+_CRED_MASK_RE = re.compile(r"(://[^:/@]+:)[^@]+(@)")
+
+
+def _load_dotenv(env_path: Path) -> None:
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        k = key.strip()
+        v = value.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
 
 def _mask_url(raw_url: str) -> str:
     if not raw_url:
         return "(kosong)"
-    parsed = urlparse(raw_url)
-    if parsed.password:
-        netloc = f"{parsed.username or 'user'}:***@{parsed.hostname}"
-        if parsed.port:
-            netloc += f":{parsed.port}"
-        return urlunparse(parsed._replace(netloc=netloc))
-    return raw_url
+    return _CRED_MASK_RE.sub(r"\1***\2", raw_url)
 
 
 def _write_env_file(
@@ -76,6 +86,7 @@ def _write_env_file(
 
 
 async def _run(args: argparse.Namespace) -> int:
+    _load_dotenv(REPO_ROOT / ".env")
     supabase_url = (
         args.supabase_url
         or os.getenv("SUPABASE_DB_URL", "").strip()

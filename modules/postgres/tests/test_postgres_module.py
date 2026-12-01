@@ -38,6 +38,7 @@ from modules.postgres.config import (
     REQUIRED_TABLES,
     REQUIRED_VIEWS,
     PostgresSettings,
+    is_cloud_postgres_dsn,
 )
 from modules.postgres.warehouse_port import PostgresWarehouseService
 
@@ -166,10 +167,11 @@ class TestPostgresStaticContracts(unittest.TestCase):
 
 
 def _resolve_live_dsn() -> str | None:
-    dsn = os.getenv("TEST_POSTGRES_DSN") or os.getenv("POSTGRES_DSN")
+    dsn = os.getenv("TEST_POSTGRES_DSN", "").strip()
     if not dsn:
-        settings = PostgresSettings()
-        dsn = settings.dsn
+        return None
+    if is_cloud_postgres_dsn(dsn) and os.getenv("ALLOW_DESTRUCTIVE_CLOUD_TESTS", "").lower() != "true":
+        return None
     try:
         import psycopg
 
