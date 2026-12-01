@@ -36,7 +36,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from modules.qa.adapter import QADataAdapter, StoreObjectQAAdapter, create_qa_adapter
+from modules.qa.adapter import (
+    LiveHybridQAAdapter,
+    QADataAdapter,
+    StoreObjectQAAdapter,
+    create_qa_adapter,
+)
 from modules.qa.config import QASettings, get_qa_settings
 
 WIB = timezone(timedelta(hours=7))
@@ -179,12 +184,28 @@ class HybridReconciliationService:
         adapter, should_close = self._resolve_adapter()
 
         try:
-            raw_docs = adapter.fetch_mongo_collection("raw_umkm_documents")
-            meta_docs = adapter.fetch_mongo_collection("source_metadata_logs")
-            clean_rows = adapter.fetch_pg_table("umkm_clean")
-            rejected_rows = adapter.fetch_pg_table("rejected_records")
-            enrich_rows = adapter.fetch_pg_table("umkm_enrichment_log")
-            audit_rows = adapter.fetch_pg_table("etl_audit_log")
+            if isinstance(adapter, LiveHybridQAAdapter):
+                raw_docs = adapter.fetch_mongo_collection(
+                    "raw_umkm_documents",
+                    {"_id": 0, "source_id": 1, "source_name": 1, "batch_id": 1},
+                )
+                meta_docs = adapter.fetch_mongo_collection(
+                    "source_metadata_logs",
+                    {"_id": 0, "batch_id": 1, "fetched_count": 1, "record_count": 1},
+                )
+                clean_rows = adapter.fetch_pg_table("umkm_clean", ["id_umkm"])
+                rejected_rows = adapter.fetch_pg_table("rejected_records", ["source_id"])
+                enrich_rows = adapter.fetch_pg_table(
+                    "umkm_enrichment_log", ["id_umkm", "field_diperkaya", "nilai_lama"]
+                )
+                audit_rows = adapter.fetch_pg_table("etl_audit_log", ["batch_id", "rows_in"])
+            else:
+                raw_docs = adapter.fetch_mongo_collection("raw_umkm_documents")
+                meta_docs = adapter.fetch_mongo_collection("source_metadata_logs")
+                clean_rows = adapter.fetch_pg_table("umkm_clean")
+                rejected_rows = adapter.fetch_pg_table("rejected_records")
+                enrich_rows = adapter.fetch_pg_table("umkm_enrichment_log")
+                audit_rows = adapter.fetch_pg_table("etl_audit_log")
         finally:
             if should_close:
                 adapter.close()

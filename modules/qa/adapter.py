@@ -148,11 +148,18 @@ class LiveHybridQAAdapter(QADataAdapter):
         self.mongo_client.admin.command("ping")
         self.mongo_db = self.mongo_client[settings.mongo_db]
 
-    def fetch_pg_table(self, table_name: str) -> List[Dict[str, Any]]:
+    def fetch_pg_table(
+        self, table_name: str, columns: Optional[List[str]] = None
+    ) -> List[Dict[str, Any]]:
         if table_name not in POSTGRES_SCHEMA_CONTRACT:
             raise ValueError(f"Tabel tidak dikenal dalam kontrak skema: {table_name}")
+        select_clause = "*"
+        if columns:
+            safe_cols = [c for c in columns if c.isidentifier()]
+            if safe_cols:
+                select_clause = ", ".join(safe_cols)
         with self.pg_conn.cursor() as cur:
-            cur.execute(f"SELECT * FROM {table_name}")
+            cur.execute(f"SELECT {select_clause} FROM {table_name}")
             return [dict(r) for r in cur.fetchall()]
 
     def get_pg_schema_columns(self) -> Dict[str, List[str]]:
@@ -176,9 +183,16 @@ class LiveHybridQAAdapter(QADataAdapter):
             rows = [dict(r) for r in cur.fetchall()]
         return rows, time.perf_counter() - start
 
-    def fetch_mongo_collection(self, collection_name: str) -> List[Dict[str, Any]]:
+    def fetch_mongo_collection(
+        self, collection_name: str, projection: Optional[Dict[str, int]] = None
+    ) -> List[Dict[str, Any]]:
         docs: List[Dict[str, Any]] = []
-        for doc in self.mongo_db[collection_name].find({}):
+        cursor = (
+            self.mongo_db[collection_name].find({}, projection).batch_size(5000)
+            if projection
+            else self.mongo_db[collection_name].find({}).batch_size(5000)
+        )
+        for doc in cursor:
             if "_id" in doc:
                 doc["_id"] = str(doc["_id"])
             docs.append(doc)

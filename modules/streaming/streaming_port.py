@@ -46,6 +46,7 @@ class StreamingPipelineService:
         self.nominatim = NominatimClient()
         self.fuzzy_threshold = fuzzy_threshold
         self._seq = 0
+        self._run_nonce = int(time.time()) % 10000
         self._mixed_pool = self._build_interleaved_pool()
         self._cycle = itertools.cycle(self._mixed_pool)
 
@@ -86,7 +87,7 @@ class StreamingPipelineService:
                 if idx < 15 or (idx + 1) % 10 == 0:
                     interleaved.append(sdi[sdi_idx])
                     sdi_idx += 1
-        while sdi_idx < min(len(sdi), 300):
+        while sdi_idx < len(sdi):
             interleaved.append(sdi[sdi_idx])
             sdi_idx += 1
         return interleaved
@@ -146,7 +147,7 @@ class StreamingPipelineService:
 
     def _next_id(self, prefix: str, ts_tag: str) -> str:
         self._seq += 1
-        return f"{prefix}-{ts_tag}-{self._seq:05d}"
+        return f"{prefix}-{ts_tag}-{self._run_nonce:04d}{self._seq:05d}"
 
     async def transform_batch(
         self,

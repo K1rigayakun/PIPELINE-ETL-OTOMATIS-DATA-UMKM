@@ -139,21 +139,33 @@ async def _run(args: argparse.Namespace) -> int:
         print("[ERROR] Salah satu koneksi belum berstatus 'connected'. Periksa DSN, password, whitelist IP Atlas, atau jalankan --init.")
         return 2
 
-    if args.seed_size > 0:
-        print(f"[4/4] Memuat {args.seed_size} entitas UMKM riil (KKI BI + Satu Data + Nominatim OSM)...")
-        trigger_res = await container.orchestrator.execute_micro_batch(
-            batch_size=args.seed_size,
-            source_mode="mixed",
-        )
-        print(
-            f"      Selesai batch {trigger_res.audit.batch_id}: "
-            f"masuk={trigger_res.audit.rows_in}, "
-            f"merged={trigger_res.audit.rows_merged}, "
-            f"ditolak={trigger_res.audit.rows_rejected}, "
-            f"avg_dq={trigger_res.audit.avg_dq_score}"
-        )
+    target_seed = args.seed_size
+    if args.seed_all:
+        pool = getattr(container.orchestrator.extractor, "_mixed_pool", [])
+        target_seed = len(pool) or 19244
+
+    if target_seed > 0:
+        print(f"[4/4] Memuat {target_seed} entitas UMKM riil (KKI BI + Satu Data + Nominatim OSM)...")
+        remaining = target_seed
+        chunk_idx = 0
+        total_chunks = (target_seed + 1999) // 2000
+        while remaining > 0:
+            chunk = min(remaining, 2000)
+            chunk_idx += 1
+            trigger_res = await container.orchestrator.execute_micro_batch(
+                batch_size=chunk,
+                source_mode="mixed",
+            )
+            print(
+                f"      [Chunk {chunk_idx}/{total_chunks}] {trigger_res.audit.batch_id}: "
+                f"masuk={trigger_res.audit.rows_in}, "
+                f"merged={trigger_res.audit.rows_merged}, "
+                f"ditolak={trigger_res.audit.rows_rejected}, "
+                f"avg_dq={trigger_res.audit.avg_dq_score}"
+            )
+            remaining -= chunk
     else:
-        print("[4/4] Melewati muat data awal (tambahkan --seed-size 1280 untuk mengisi data riil).")
+        print("[4/4] Melewati muat data awal (tambahkan --seed-all atau --seed-size 1280 untuk mengisi data riil).")
 
     container.reconciler.mode = container.store.active_mode
     rec = await container.reconciler.reconcile_detailed()
@@ -178,6 +190,7 @@ def main() -> None:
     parser.add_argument("--mongo-db", default="", help="Nama database MongoDB target (default: umkm_datalake)")
     parser.add_argument("--init", action="store_true", help="Terapkan migrasi tabel, view, fungsi, RLS Supabase & validator MongoDB")
     parser.add_argument("--seed-size", type=int, default=0, help="Jumlah record UMKM riil untuk dimuat awal (mis. 600 atau 1280)")
+    parser.add_argument("--seed-all", action="store_true", help="Muat 100%% seluruh dataset riil gabungan (KKI BI + Satu Data) ke Supabase & MongoDB")
     parser.add_argument("--save-env", action="store_true", help="Simpan konfigurasi koneksi ke berkas .env lokal")
     args = parser.parse_args()
     raise SystemExit(asyncio.run(_run(args)))

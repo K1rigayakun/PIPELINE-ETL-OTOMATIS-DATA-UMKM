@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
@@ -33,6 +34,9 @@ class EventBusOrchestrator:
         self.events_consumed = 0
         self.last_event_at: datetime | None = None
         self._local_queue: asyncio.Queue[RawUmkmDocument] = asyncio.Queue()
+        self._topic_ensured = False
+        self._producer = None
+        self._consumer = None
 
     def probe_broker(self) -> tuple[bool, str]:
         if not self.kafka_enabled:
@@ -78,44 +82,55 @@ class EventBusOrchestrator:
         self.last_event_at = datetime.now(WIB)
         return consumed_local
 
-    def _kafka_roundtrip_sync(self, docs: list[RawUmkmDocument]) -> list[RawUmkmDocument]:
+    def _ensure_kafka_clients(self) -> tuple:
         from confluent_kafka import Consumer, Producer
         from confluent_kafka.admin import AdminClient, NewTopic
 
-        admin = AdminClient({"bootstrap.servers": self.bootstrap_servers})
-        md = admin.list_topics(timeout=2.0)
-        if self.topic_raw not in md.topics:
-            fs = admin.create_topics([NewTopic(self.topic_raw, num_partitions=1, replication_factor=1)])
-            for fut in fs.values():
-                try:
-                    fut.result(timeout=3.0)
-                except Exception:
-                    pass
+        if not self._topic_ensured:
+            admin = AdminClient({"bootstrap.servers": self.bootstrap_servers})
+            md = admin.list_topics(timeout=2.0)
+            if self.topic_raw not in md.topics:
+                fs = admin.create_topics([NewTopic(self.topic_raw, num_partitions=1, replication_factor=1)])
+                for fut in fs.values():
+                    try:
+                        fut.result(timeout=3.0)
+                    except Exception:
+                        pass
+            self._topic_ensured = True
 
+        if self._consumer is None:
+            consumer = Consumer(
+                {
+                    "bootstrap.servers": self.bootstrap_servers,
+                    "group.id": self.group_id,
+                    "auto.offset.reset": "latest",
+                    "enable.auto.commit": False,
+                }
+            )
+            consumer.subscribe([self.topic_raw])
+            assign_deadline = time.monotonic() + 5.0
+            while not consumer.assignment() and time.monotonic() < assign_deadline:
+                consumer.poll(0.1)
+            self._consumer = consumer
+
+        if self._producer is None:
+            self._producer = Producer({"bootstrap.servers": self.bootstrap_servers})
+
+        return self._producer, self._consumer
+
+    def _kafka_roundtrip_sync(self, docs: list[RawUmkmDocument]) -> list[RawUmkmDocument]:
         batch_ids = {d.batch_id for d in docs}
-        consumer = Consumer(
-            {
-                "bootstrap.servers": self.bootstrap_servers,
-                "group.id": self.group_id,
-                "auto.offset.reset": "latest",
-                "enable.auto.commit": False,
-            }
-        )
-        consumer.subscribe([self.topic_raw])
-        # Trigger partition assignment before producing
-        consumer.poll(0.5)
-
-        producer = Producer({"bootstrap.servers": self.bootstrap_servers})
-        for doc in docs:
-            payload = json.dumps(doc.model_dump(by_alias=True, mode="json")).encode("utf-8")
-            producer.produce(self.topic_raw, key=doc.source_id.encode("utf-8"), value=payload)
-        producer.flush(timeout=10.0)
-
-        collected: list[RawUmkmDocument] = []
-        deadline = datetime.now(WIB).timestamp() + max(10.0, len(docs) * 0.04)
         try:
+            producer, consumer = self._ensure_kafka_clients()
+            for doc in docs:
+                payload = json.dumps(doc.model_dump(by_alias=True, mode="json")).encode("utf-8")
+                producer.produce(self.topic_raw, key=doc.source_id.encode("utf-8"), value=payload)
+            producer.flush(timeout=10.0)
+
+            collected: list[RawUmkmDocument] = []
+            deadline = datetime.now(WIB).timestamp() + max(8.0, len(docs) * 0.04)
             while len(collected) < len(docs) and datetime.now(WIB).timestamp() < deadline:
-                msg = consumer.poll(0.3)
+                msg = consumer.poll(0.25)
                 if msg is None or msg.error():
                     continue
                 raw = json.loads(msg.value().decode("utf-8"))
@@ -123,7 +138,13 @@ class EventBusOrchestrator:
                     collected.append(RawUmkmDocument(**raw))
             if len(collected) == len(docs):
                 consumer.commit(asynchronous=False)
-        finally:
-            consumer.close()
-
-        return collected
+            return collected
+        except Exception:
+            if self._consumer is not None:
+                try:
+                    self._consumer.close()
+                except Exception:
+                    pass
+                self._consumer = None
+            self._producer = None
+            raise

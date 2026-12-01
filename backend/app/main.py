@@ -31,9 +31,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if container.store.active_mode == "hybrid":
         overview = await container.store.get_overview()
         if overview.total_clean_umkm == 0:
-            await container.orchestrator.execute_micro_batch(
-                batch_size=settings.initial_seed_batch_size, source_mode="mixed"
-            )
+            remaining = max(0, settings.initial_seed_batch_size)
+            while remaining > 0:
+                chunk = min(remaining, 2000)
+                await container.orchestrator.execute_micro_batch(
+                    batch_size=chunk, source_mode="mixed"
+                )
+                remaining -= chunk
     container.scheduler.start()
 
     try:
