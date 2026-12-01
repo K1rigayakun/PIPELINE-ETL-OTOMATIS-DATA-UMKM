@@ -1,0 +1,377 @@
+{
+  "generated_at": "2026-12-01T20:01:29.600963+07:00",
+  "mode": "fixture",
+  "scale_tested": 1000,
+  "all_passed": true,
+  "dq": {
+    "generated_at": "2026-12-01T20:01:17.075572+07:00",
+    "mode": "fixture",
+    "overall_passed": true,
+    "summary": {
+      "total_checks": 8,
+      "passed_checks": 8,
+      "failed_checks": 0,
+      "mongo_raw_documents": 1000,
+      "pg_umkm_clean": 915,
+      "pg_enrichment_logs": 729,
+      "pg_rejected_records": 52,
+      "provinces_covered": 12,
+      "scale_target_met": true,
+      "raw_completeness_pct": 81.4,
+      "clean_completeness_pct": 99.42,
+      "completeness_gain_pct": 18.02,
+      "avg_dq_score": 95.95,
+      "min_dq_score": 89.01,
+      "max_dq_score": 99.2
+    },
+    "checks": [
+      {
+        "check_id": "DQ-01",
+        "name": "Kepatuhan Kontrak Skema PostgreSQL (5 Tabel) & Provenance MongoDB",
+        "passed": true,
+        "metric_value": "100% Sesuai",
+        "target": "5 Tabel PG + 2 Koleksi MongoDB lengkap",
+        "details": {
+          "missing_pg_tables": [],
+          "missing_pg_columns": {},
+          "mongo_provenance_violations": {}
+        }
+      },
+      {
+        "check_id": "DQ-02",
+        "name": "Integritas Kunci Primer (PK) & Kunci Tamu (FK)",
+        "passed": true,
+        "metric_value": "0 duplikat PK, 0 FK putus",
+        "target": "0 duplikat PK & 0 FK putus",
+        "details": {
+          "duplicate_pk_samples": [],
+          "broken_fk_log_samples": []
+        }
+      },
+      {
+        "check_id": "DQ-03",
+        "name": "Standarisasi Nomor Telepon ITU-T E.164 (+62)",
+        "passed": true,
+        "metric_value": "100.0% (915/915)",
+        "target": "100% sesuai standar +62...",
+        "details": {
+          "valid_pct": 100.0,
+          "invalid_count": 0,
+          "invalid_samples": []
+        }
+      },
+      {
+        "check_id": "DQ-04",
+        "name": "Kelengkapan Atribut & Rata-Rata Data Quality Score",
+        "passed": true,
+        "metric_value": "Completeness 99.42% (+18.02 poin), Avg DQ 95.95/100",
+        "target": "Completeness >= 95.0%, Avg DQ >= 90.0/100",
+        "details": {
+          "raw_completeness_pct": 81.4,
+          "clean_completeness_pct": 99.42,
+          "completeness_gain_pct": 18.02,
+          "avg_dq_score": 95.95,
+          "min_dq_score": 89.01,
+          "max_dq_score": 99.2,
+          "per_field_completeness_pct": {
+            "nama_usaha": 100.0,
+            "nama_pemilik": 100.0,
+            "kategori_sektor": 100.0,
+            "alamat_lengkap": 100.0,
+            "kabupaten_kota": 100.0,
+            "provinsi": 100.0,
+            "nomor_kontak": 100.0,
+            "email": 94.21,
+            "latitude": 100.0,
+            "longitude": 100.0
+          }
+        }
+      },
+      {
+        "check_id": "DQ-05",
+        "name": "Validitas Koordinat GPS Wilayah Indonesia (Nominatim)",
+        "passed": true,
+        "metric_value": "100.0% valid (0 di luar batas)",
+        "target": "100% dalam lat [-11.5, 6.5] & lon [94.5, 141.5]",
+        "details": {
+          "valid_pct": 100.0,
+          "invalid_count": 0,
+          "invalid_samples": []
+        }
+      },
+      {
+        "check_id": "DQ-06",
+        "name": "Deteksi Duplikasi Residu (Normalisasi Prefiks CV/PT/UD + Kota)",
+        "passed": true,
+        "metric_value": "0 kelompok duplikat residu",
+        "target": "0 duplikat residu pada umkm_clean",
+        "details": {
+          "duplicate_groups_sample": {}
+        }
+      },
+      {
+        "check_id": "DQ-07",
+        "name": "Harmonisasi Kategori Sektor Usaha",
+        "passed": true,
+        "metric_value": "100% Sektor Baku",
+        "target": "Seluruh nilai termasuk dalam 5 sektor baku",
+        "details": {
+          "sector_distribution": {
+            "Fashion & Wastra": 229,
+            "Agribisnis": 105,
+            "Kuliner & F&B": 354,
+            "Kriya & Kerajinan": 175,
+            "Jasa & Lainnya": 52
+          },
+          "non_standard_sectors": {}
+        }
+      },
+      {
+        "check_id": "DQ-08",
+        "name": "Ambang Batas Fuzzy Matching (>= 0.65) & Akuntansi Audit Log",
+        "passed": true,
+        "metric_value": "0 skor < 0.65, selisih rejected_records=0",
+        "target": "0 skor < 0.65 & selisih audit = 0",
+        "details": {
+          "total_enrichment_logs": 729,
+          "below_threshold_count": 0,
+          "below_threshold_samples": [],
+          "audit_rows_rejected_sum": 52,
+          "actual_rejected_table_count": 52
+        }
+      }
+    ]
+  },
+  "reconciliation": {
+    "reconcile_id": "RECON-20261201200117",
+    "run_timestamp": "2026-12-01T20:01:17.078565+07:00",
+    "mode": "fixture",
+    "consistency_status": "CONSISTENT",
+    "passed": true,
+    "counts": {
+      "mongo_raw_total": 1000,
+      "mongo_unique_source_ids": 1000,
+      "pg_clean_total": 915,
+      "pg_merged_total": 33,
+      "pg_rejected_total": 52,
+      "accounted_total": 1000,
+      "unaccounted_delta": 0,
+      "orphan_in_mongo": 0,
+      "orphan_in_postgres": 0,
+      "batch_mismatch_count": 0
+    },
+    "orphan_in_mongo_samples": [],
+    "orphan_in_postgres_samples": [],
+    "batch_reconciliation": [
+      {
+        "batch_id": "BATCH-20261201-01",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-02",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-03",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-04",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-05",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-06",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-07",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-08",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-09",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      },
+      {
+        "batch_id": "BATCH-20261201-10",
+        "mongo_raw_count": 100,
+        "mongo_metadata_fetched": 100,
+        "pg_audit_rows_in": 100,
+        "delta": 0,
+        "consistent": true
+      }
+    ],
+    "source_breakdown_mongo": {
+      "Bank Indonesia - Karya Kreatif Indonesia": 520,
+      "Portal Satu Data Indonesia": 480
+    }
+  },
+  "performance": {
+    "generated_at": "2026-12-01T20:01:17.268193+07:00",
+    "mode": "fixture",
+    "overall_passed": true,
+    "dashboard_query_timings": [
+      {
+        "panel_name": "Panel 1: KPI Ringkasan (Total UMKM, Avg DQ, Enriched, Rejected)",
+        "database_source": "PostgreSQL",
+        "avg_ms": 0.405,
+        "max_ms": 0.819,
+        "rows_returned": 1,
+        "passed": true
+      },
+      {
+        "panel_name": "Panel 2: Tren Rata-Rata Data Quality Score per Batch",
+        "database_source": "PostgreSQL",
+        "avg_ms": 0.077,
+        "max_ms": 0.176,
+        "rows_returned": 10,
+        "passed": true
+      },
+      {
+        "panel_name": "Panel 3: Sebaran UMKM Bersih per Sektor",
+        "database_source": "PostgreSQL",
+        "avg_ms": 0.168,
+        "max_ms": 0.276,
+        "rows_returned": 5,
+        "passed": true
+      },
+      {
+        "panel_name": "Panel 4: Live Stream Log Pengayaan & Validasi Terbaru",
+        "database_source": "PostgreSQL",
+        "avg_ms": 1.184,
+        "max_ms": 1.696,
+        "rows_returned": 25,
+        "passed": true
+      },
+      {
+        "panel_name": "Panel 3b: Agregasi Dokumen Mentah per Sumber",
+        "database_source": "MongoDB",
+        "avg_ms": 14.094,
+        "max_ms": 18.575,
+        "rows_returned": 2,
+        "passed": true
+      }
+    ],
+    "api_endpoint_timings": [],
+    "throughput_rps": 125021.57,
+    "throughput_passed": true,
+    "e2e_latency_avg_sec": 1.227,
+    "e2e_latency_p95_sec": 1.784,
+    "e2e_latency_passed": true,
+    "targets": {
+      "dashboard_query_max_sec": 1.0,
+      "throughput_min_rps": 50.0,
+      "e2e_latency_max_sec": 5.0
+    }
+  },
+  "restore": {
+    "verified_at": "2026-12-01T20:01:29.600963+07:00",
+    "zip_path": "V:\\Habil\\MSBD Projek-Akhir\\modules\\qa\\.qa_fixture\\qa_test_backup.zip",
+    "mode": "sandbox-verify",
+    "passed": true,
+    "recovery_pct": 100.0,
+    "zip_integrity_ok": true,
+    "checksums_checked": true,
+    "checksums_ok": true,
+    "sql_dump_found": "postgres/umkm_warehouse_pg_dump.sql",
+    "mongo_exports_found": {
+      "raw_umkm_documents": "mongodb/raw_umkm_documents.json",
+      "source_metadata_logs": "mongodb/source_metadata_logs.json"
+    },
+    "schema_tables_restored": [
+      "dq_metrics_snapshot",
+      "etl_audit_log",
+      "rejected_records",
+      "umkm_clean",
+      "umkm_enrichment_log"
+    ],
+    "schema_missing_tables": [],
+    "postgres_comparison": {
+      "dq_metrics_snapshot": {
+        "expected": 10,
+        "restored": 10,
+        "matched": true
+      },
+      "etl_audit_log": {
+        "expected": 20,
+        "restored": 20,
+        "matched": true
+      },
+      "rejected_records": {
+        "expected": 52,
+        "restored": 52,
+        "matched": true
+      },
+      "umkm_clean": {
+        "expected": 915,
+        "restored": 915,
+        "matched": true
+      },
+      "umkm_enrichment_log": {
+        "expected": 729,
+        "restored": 729,
+        "matched": true
+      }
+    },
+    "mongodb_comparison": {
+      "raw_umkm_documents": {
+        "expected": 1000,
+        "restored": 1000,
+        "unique_ids_ok": true,
+        "valid_provenance": true,
+        "matched": true
+      },
+      "source_metadata_logs": {
+        "expected": 20,
+        "restored": 20,
+        "unique_ids_ok": true,
+        "valid_provenance": true,
+        "matched": true
+      }
+    },
+    "errors": []
+  }
+}
