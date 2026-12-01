@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+ * UI/UX Pro Max Design System (saas-analytics) harmonized with Color Hunt Palette:
+ * - Deep Navy : #1B365D
+ * - Ocean Blue: #005A9C
+ * - Sky Cyan  : #60C1E5
+ * - Ice Cyan  : #A0E0EF
+ */
+:root {
+  --navy: #1b365d;
+  --primary: #005a9c;
+  --primary-dark: #1b365d;
+  --secondary: #60c1e5;
+  --accent-ice: #a0e0ef;
+  --cta: #005a9c;
+  --cta-dark: #1b365d;
+  --live-green: #16a34a;
+  --bg: #ffffff;
+  --bg-subtle: #f6fafd;
+  --text: #1b365d;
+  --text-muted: #475569;
+  --border: #d8ecf4;
+}
+
+.saas-analytics {
+  font-family: var(--font-open-sans), "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  color: var(--text);
+  background-color: var(--bg-subtle);
+  min-height: 100vh;
+}
+
+.saas-analytics h1,
+.saas-analytics h2,
+.saas-analytics h3,
+.saas-analytics h4,
+.saas-analytics h5,
+.saas-analytics h6 {
+  font-family: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  color: var(--navy);
+}
+
+.glass-card {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 90, 156, 0.14);
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(0, 90, 156, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.25s ease;
+}
+
+.glass-card-hover:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 90, 156, 0.28);
+  box-shadow: 0 10px 32px rgba(27, 54, 93, 0.12);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, var(--navy), var(--primary), var(--secondary));
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--navy), var(--primary), var(--secondary));
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(75% 55% at 15% -10%, rgba(160, 224, 239, 0.45), transparent),
+    radial-gradient(60% 45% at 85% 0%, rgba(96, 193, 229, 0.28), transparent),
+    linear-gradient(180deg, #ffffff 0%, #f6fafd 100%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--navy), var(--primary));
+  color: #ffffff;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary), #0070c0);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 90, 156, 0.28);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  border: 1.5px solid rgba(0, 90, 156, 0.28);
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(160, 224, 239, 0.22);
+  border-color: var(--primary);
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.pulse-ring {
+  animation: 1.5s ease-out infinite pulse-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saas-analytics *,
+  .saas-analytics :before,
+  .saas-analytics :after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
