@@ -212,3 +212,32 @@ export interface ArchitectureSummary {
   }>;
   team_modules: ModuleOwnershipItem[];
 }
+
+export interface ReconciliationReport {
+  reconcile_id: string;
+  run_timestamp: string;
+  mode: string;
+  consistency_status: "CONSISTENT" | "DISCREPANCY_FOUND";
+  passed: boolean;
+  counts: {
+    mongo_raw_total: number;
+    mongo_unique_source_ids: number;
+    pg_clean_total: number;
+    pg_merged_total: number;
+    pg_rejected_total: number;
+    accounted_total: number;
+    unaccounted_delta: number;
+    orphan_in_mongo: number;
+    orphan_in_postgres: number;
+    batch_mismatch_count: number;
+  };
+  batch_reconciliation: Array<{
+    batch_id: string;
+    mongo_raw_count: number;
+    mongo_metadata_fetched: number;
+    pg_audit_rows_in: number;
+    delta: number;
+    consistent: boolean;
+  }>;
+  source_breakdown_mongo: Record<string, number>;
+}

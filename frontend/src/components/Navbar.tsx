@@ -3,6 +3,7 @@
 import {
   Activity,
   Database,
+  Download,
   GitBranch,
   Layers,
   LayoutDashboard,
@@ -10,6 +11,7 @@ import {
   RefreshCw,
   Table2,
 } from "lucide-react";
+import { apiClient } from "@/lib/api";
 
 export type DashboardTab = "overview" | "directory" | "orchestrator" | "architecture";
 
@@ -96,6 +98,16 @@ export function Navbar({
               <Activity className="w-3.5 h-3.5" />
               <span>{wsConnected ? "LIVE STREAM" : "POLLING 3 DETIK"}</span>
             </div>
+
+            <a
+              href={apiClient.getBackupZipUrl()}
+              download
+              title="Unduh Arsip Backup ZIP (SQL + MongoDB JSON)"
+              className="btn-secondary px-3 py-2 text-xs sm:text-sm gap-1.5"
+            >
+              <Download className="w-4 h-4" />
+              <span className="hidden lg:inline">Backup ZIP</span>
+            </a>
 
             <button
               type="button"

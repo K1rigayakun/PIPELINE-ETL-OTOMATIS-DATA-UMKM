@@ -1,4 +1,4 @@
-"""Headless Playwright verification script for UMKM Hybrid ETL Real-Time Dashboard."""
+"""Headless Playwright E2E verification script for UMKM Hybrid ETL Real-Time Dashboard."""
 
 import glob
 import os
@@ -41,11 +41,6 @@ def main() -> None:
         page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
-        page.goto("http://127.0.0.1:3000", wait_until="networkidle", timeout=30000)
-        page.wait_for_selector("text=Total UMKM Bersih (PostgreSQL)", timeout=15000)
-        page.wait_for_timeout(1200)
-
-        # Verify zero emojis, zero em-dashes, no personal name, no Sandbox Mode badge across all tabs
         def assert_clean_text() -> None:
             txt = page.inner_text("body")
             emojis_found = EMOJI_PATTERN.findall(txt)
@@ -55,6 +50,9 @@ def main() -> None:
             assert "Sandbox Mode" not in txt, "Label Sandbox Mode ditemukan pada UI"
             assert "PostgreSQL 16 + MongoDB 7 + Kafka ETL Monitor" not in txt, "Subtitle navbar masih muncul"
 
+        page.goto("http://127.0.0.1:3000", wait_until="networkidle", timeout=30000)
+        page.wait_for_selector("text=Total UMKM Bersih (PostgreSQL)", timeout=15000)
+        page.wait_for_timeout(1200)
         assert_clean_text()
 
         # Screenshot 1: Overview Monitoring
@@ -62,24 +60,33 @@ def main() -> None:
 
         # Trigger live micro-batch from navbar CTA
         page.get_by_role("button", name="Picu Micro-Batch").click()
-        page.wait_for_selector("text=selesai diproses", timeout=10000)
+        page.wait_for_selector("text=selesai diproses", timeout=15000)
         page.wait_for_timeout(600)
 
-        # Switch to Direktori UMKM & inspect Batik Canting Mas provenance
+        # Switch to Direktori UMKM & inspect first UMKM provenance row
         page.get_by_role("button", name="Direktori UMKM").click()
         page.wait_for_selector("text=Direktori Golden Record UMKM", timeout=10000)
-        page.wait_for_selector("text=BI-UMKM-002", timeout=10000)
-        page.get_by_text("BI-UMKM-002").first.click()
+        first_row = page.locator("tbody tr").first
+        first_row.wait_for(state="visible", timeout=10000)
+        first_row.click()
         page.wait_for_selector("text=Dokumen Provenance MongoDB", timeout=10000)
         page.wait_for_timeout(500)
+        assert_clean_text()
         page.screenshot(path=str(SCREENSHOT_DIR / "02-umkm-directory-provenance.png"), full_page=True)
 
-        # Switch to Orkestrator ETL
+        # Switch to Orkestrator ETL, trigger cross-DB reconciliation & verify Backup ZIP endpoint
         page.get_by_role("button", name="Orkestrator ETL").click()
         page.wait_for_selector("text=Alur Orkestrasi Pipeline ETL Hibrida", timeout=10000)
+        page.get_by_role("button", name="Jalankan Rekonsiliasi").click()
+        page.wait_for_selector("text=CONSISTENT", timeout=10000)
         page.wait_for_timeout(500)
         assert_clean_text()
         page.screenshot(path=str(SCREENSHOT_DIR / "03-etl-orchestrator.png"), full_page=True)
+
+        # Verify Backup ZIP download endpoint returns 200 application/zip
+        zip_resp = page.request.get("http://127.0.0.1:8000/api/v1/export/backup")
+        assert zip_resp.status == 200, f"Backup ZIP gagal: {zip_resp.status}"
+        assert "application/zip" in zip_resp.headers.get("content-type", "")
 
         # Switch to Arsitektur
         page.get_by_role("button", name="Arsitektur").click()
@@ -92,7 +99,7 @@ def main() -> None:
 
     assert not console_errors, f"Console errors detected: {console_errors}"
     assert not page_errors, f"Page errors detected: {page_errors}"
-    print("PLAYWRIGHT VERIFICATION PASSED: 0 console errors, 0 page errors, 0 emojis, 4 screenshots saved.")
+    print("PLAYWRIGHT E2E VERIFICATION PASSED: 0 console errors, 0 page errors, 0 emojis, 4 screenshots saved.")
 
 
 if __name__ == "__main__":

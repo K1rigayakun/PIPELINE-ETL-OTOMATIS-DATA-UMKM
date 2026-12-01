@@ -21,6 +21,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     await container.store.probe_connections()
     container.bus.probe_broker()
+    if container.store.active_mode == "hybrid":
+        overview = await container.store.get_overview()
+        if overview.total_clean_umkm == 0:
+            await container.orchestrator.execute_micro_batch(
+                batch_size=settings.etl_batch_size, source_mode="mixed"
+            )
     container.scheduler.start()
 
     try:

@@ -1,36 +1,42 @@
-"""MongoDB 7 Raw Data Lake Adapter for the core FastAPI Gateway & ETL Orchestrator.
+"""MongoDB 7 Raw Data Lake Adapter for FastAPI Gateway, ETL Orchestrator & Backup Export.
 
 Connects to collections `raw_umkm_documents` and `source_metadata_logs` managed by
-Tegar (modules/mongodb) for provenance inspection and source aggregation.
+`modules/mongodb` (`01_init_mongo.js`) for provenance storage, `$group` source aggregation,
+and JSON export for backup ZIP archiving.
 """
 
 from __future__ import annotations
 
 import time
+from datetime import datetime, timezone
 from typing import Any
 
-from pymongo import MongoClient, UpdateOne
+from pymongo import DESCENDING, MongoClient, UpdateOne
 
 from app.schemas.dashboard import RawSourceItem
 from app.schemas.umkm import RawUmkmDocument, SourceMetadataLog
 
 
 class MongoAdapter:
-    """PyMongo adapter for raw provenance storage and source aggregation."""
+    """PyMongo adapter for raw provenance storage, source aggregation, and backup export."""
 
     def __init__(self, uri: str, db_name: str) -> None:
         self.uri = uri
         self.db_name = db_name
 
     def _get_client(self, timeout_ms: int = 2000) -> MongoClient[dict[str, Any]]:
-        return MongoClient(self.uri, serverSelectionTimeoutMS=timeout_ms)
+        return MongoClient(self.uri, serverSelectionTimeoutMS=timeout_ms, tz_aware=True)
 
     def ping(self) -> tuple[bool, str, float]:
         start = time.perf_counter()
         try:
             with self._get_client(timeout_ms=1000) as client:
                 client.admin.command("ping")
+                db = client[self.db_name]
+                existing = set(db.list_collection_names())
             elapsed = round((time.perf_counter() - start) * 1000, 2)
+            if {"raw_umkm_documents", "source_metadata_logs"} - existing:
+                return True, f"MongoDB 7 terhubung ke `{self.db_name}` (siap inisialisasi koleksi)", elapsed
             return True, f"MongoDB 7 terhubung ke database `{self.db_name}`", elapsed
         except Exception as exc:
             elapsed = round((time.perf_counter() - start) * 1000, 2)
@@ -42,19 +48,34 @@ class MongoAdapter:
         with self._get_client() as client:
             db = client[self.db_name]
             if docs:
-                ops = [
-                    UpdateOne(
-                        {"_id": doc.id},
-                        {"$set": doc.model_dump(by_alias=True)},
-                        upsert=True,
+                ops = []
+                for doc in docs:
+                    payload = doc.model_dump(by_alias=True)
+                    if isinstance(payload.get("extracted_at"), datetime) and payload["extracted_at"].tzinfo is None:
+                        payload["extracted_at"] = payload["extracted_at"].replace(tzinfo=timezone.utc)
+                    ops.append(
+                        UpdateOne(
+                            {"_id": doc.id},
+                            {"$set": payload},
+                            upsert=True,
+                        )
                     )
-                    for doc in docs
-                ]
                 db["raw_umkm_documents"].bulk_write(ops, ordered=False)
+
             if metadata_logs:
-                db["source_metadata_logs"].insert_many(
-                    [log.model_dump() for log in metadata_logs]
-                )
+                log_ops = []
+                for log in metadata_logs:
+                    l_payload = log.model_dump()
+                    if isinstance(l_payload.get("logged_at"), datetime) and l_payload["logged_at"].tzinfo is None:
+                        l_payload["logged_at"] = l_payload["logged_at"].replace(tzinfo=timezone.utc)
+                    log_ops.append(
+                        UpdateOne(
+                            {"batch_id": log.batch_id, "source_name": log.source_name},
+                            {"$set": l_payload},
+                            upsert=True,
+                        )
+                    )
+                db["source_metadata_logs"].bulk_write(log_ops, ordered=False)
             return len(docs)
 
     def aggregate_sources(self) -> tuple[list[RawSourceItem], int]:
@@ -79,7 +100,27 @@ class MongoAdapter:
     def get_raw_by_source_id(self, source_id: str) -> RawUmkmDocument | None:
         with self._get_client() as client:
             db = client[self.db_name]
-            doc = db["raw_umkm_documents"].find_one({"source_id": source_id})
+            doc = db["raw_umkm_documents"].find_one(
+                {"$or": [{"source_id": source_id}, {"_id": source_id}]},
+                sort=[("extracted_at", DESCENDING)],
+            )
             if not doc:
                 return None
-            return RawUmkmDocument(**doc)
+            return RawUmkmDocument(
+                _id=str(doc["_id"]),
+                source_id=str(doc["source_id"]),
+                source_name=str(doc["source_name"]),
+                source_url=str(doc["source_url"]),
+                batch_id=str(doc["batch_id"]),
+                extracted_at=doc["extracted_at"],
+                raw_payload=dict(doc["raw_payload"]),
+            )
+
+    def export_collection_docs(self, collection_name: str) -> list[dict[str, Any]]:
+        with self._get_client() as client:
+            db = client[self.db_name]
+            docs = list(db[collection_name].find({}))
+            for d in docs:
+                if "_id" in d:
+                    d["_id"] = str(d["_id"])
+            return docs

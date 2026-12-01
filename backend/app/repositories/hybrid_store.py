@@ -40,6 +40,8 @@ class HybridStoreFacade:
         self.sandbox = SandboxHybridStore()
         self._resolved_mode: str = "sandbox"
         self._last_probe_details: dict[str, HealthComponent] = {}
+        self._last_latency_ms: float = 1240.0
+        self._last_throughput_rps: float = 56.0
 
     @property
     def active_mode(self) -> str:
@@ -113,8 +115,8 @@ class HybridStoreFacade:
             merged_count=merged_count,
             rejected_and_merged_count=rejected_count + merged_count,
             phone_validity_pct=round(phone_valid, 1),
-            avg_latency_ms=1150.0,
-            throughput_rps=56.0,
+            avg_latency_ms=round(self._last_latency_ms, 1),
+            throughput_rps=round(self._last_throughput_rps, 1),
             last_batch_id=audit["batch_id"] if audit else None,
             last_updated_at=datetime.now(WIB),
             storage_mode="hybrid",
@@ -189,6 +191,8 @@ class HybridStoreFacade:
         audit: EtlAuditLog,
         snapshot: DqMetricsSnapshot,
     ) -> None:
+        self._last_latency_ms = audit.latency_ms
+        self._last_throughput_rps = audit.throughput_rps
         if self._resolved_mode == "sandbox":
             await self.sandbox.persist_pipeline_batch(
                 raw_docs, metadata_logs, transform_result, audit, snapshot

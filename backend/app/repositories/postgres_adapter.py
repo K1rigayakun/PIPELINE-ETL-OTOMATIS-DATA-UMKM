@@ -1,19 +1,23 @@
-"""PostgreSQL 16 Warehouse Adapter implementing the core API/Orchestrator data access.
+"""PostgreSQL 16 Warehouse Adapter integrated with Reza's `modules/postgres/` schema & UPSERT functions.
 
-Queries and idempotently upserts into the 5 relational tables designed with Reza (modules/postgres):
-umkm_clean, umkm_enrichment_log, etl_audit_log, rejected_records, dq_metrics_snapshot.
+Connects to the 5 relational 3NF tables (`umkm_clean`, `umkm_enrichment_log`, `etl_audit_log`,
+`rejected_records`, `dq_metrics_snapshot`) and invokes `fn_upsert_umkm_batch_jsonb` / SQL views
+from `modules/postgres/` when available.
 """
 
 from __future__ import annotations
 
+import json
+import sys
 import time
+from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 import psycopg
 from psycopg.rows import dict_row
 
 from app.schemas.dashboard import (
-    DashboardSectorsResponse,
     LiveLogItem,
     ProvinceBreakdownItem,
     SectorBreakdownItem,
@@ -28,9 +32,13 @@ from app.schemas.umkm import (
     UmkmEnrichmentLog,
 )
 
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 
 class PostgresAdapter:
-    """Synchronous/pooled psycopg3 adapter wrapped for FastAPI async usage."""
+    """Psycopg3 adapter bridging FastAPI/Orchestrator with `modules/postgres/` 3NF warehouse."""
 
     REQUIRED_TABLES = (
         "umkm_clean",
@@ -67,6 +75,17 @@ class PostgresAdapter:
             elapsed = round((time.perf_counter() - start) * 1000, 2)
             return False, f"PostgreSQL tidak terjangkau ({type(exc).__name__})", elapsed
 
+    def _has_upsert_proc(self, cur: psycopg.Cursor[Any]) -> bool:
+        cur.execute(
+            """
+            SELECT 1
+            FROM pg_proc
+            WHERE proname = 'fn_upsert_umkm_batch_jsonb'
+            LIMIT 1
+            """
+        )
+        return cur.fetchone() is not None
+
     def upsert_batch(
         self,
         transform_result: TransformResult,
@@ -75,6 +94,20 @@ class PostgresAdapter:
     ) -> None:
         with psycopg.connect(self.dsn, connect_timeout=5) as conn:
             with conn.cursor() as cur:
+                if self._has_upsert_proc(cur):
+                    cur.execute(
+                        "SELECT fn_upsert_umkm_batch_jsonb(%s::jsonb, %s::jsonb, %s::jsonb, %s::jsonb, %s::jsonb)",
+                        (
+                            json.dumps(audit.model_dump(mode="json")),
+                            json.dumps(snapshot.model_dump(mode="json")),
+                            json.dumps([r.model_dump(mode="json") for r in transform_result.clean_records]),
+                            json.dumps([l.model_dump(mode="json") for l in transform_result.enrichment_logs]),
+                            json.dumps([r.model_dump(mode="json") for r in transform_result.rejected_records]),
+                        ),
+                    )
+                    conn.commit()
+                    return
+
                 for rec in transform_result.clean_records:
                     cur.execute(
                         """
@@ -92,10 +125,10 @@ class PostgresAdapter:
                             alamat_lengkap = EXCLUDED.alamat_lengkap,
                             kabupaten_kota = EXCLUDED.kabupaten_kota,
                             provinsi = EXCLUDED.provinsi,
-                            nomor_kontak = EXCLUDED.nomor_kontak,
-                            email = EXCLUDED.email,
-                            latitude = EXCLUDED.latitude,
-                            longitude = EXCLUDED.longitude,
+                            nomor_kontak = COALESCE(EXCLUDED.nomor_kontak, umkm_clean.nomor_kontak),
+                            email = COALESCE(EXCLUDED.email, umkm_clean.email),
+                            latitude = COALESCE(EXCLUDED.latitude, umkm_clean.latitude),
+                            longitude = COALESCE(EXCLUDED.longitude, umkm_clean.longitude),
                             status_kurasi_bi = EXCLUDED.status_kurasi_bi,
                             data_quality_score = EXCLUDED.data_quality_score,
                             updated_at = EXCLUDED.updated_at
@@ -402,7 +435,14 @@ class PostgresAdapter:
                     (id_umkm,),
                 )
                 hist_rows = cur.fetchall()
-        return UmkmCleanRecord(**rec_row), [UmkmEnrichmentLog(**h) for h in hist_rows]
+        return UmkmCleanRecord(**rec_row), [
+            UmkmEnrichmentLog(
+                **h,
+                nama_usaha=rec_row["nama_usaha"],
+                action_status="MERGED" if "dedup" in str(h["field_diperkaya"]).lower() else "ENRICHED",
+            )
+            for h in hist_rows
+        ]
 
     def fetch_audit_runs(self, limit: int = 20) -> tuple[list[EtlAuditLog], list[RejectedRecord]]:
         with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
@@ -418,3 +458,13 @@ class PostgresAdapter:
             with conn.cursor() as cur:
                 cur.execute("SELECT * FROM umkm_clean")
                 return [UmkmCleanRecord(**r) for r in cur.fetchall()]
+
+    def export_table_rows(self) -> dict[str, list[dict[str, Any]]]:
+        """Fetch all rows from all 5 warehouse tables for portable SQL backup dump."""
+        result: dict[str, list[dict[str, Any]]] = {}
+        with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=5) as conn:
+            with conn.cursor() as cur:
+                for tbl in self.REQUIRED_TABLES:
+                    cur.execute(f"SELECT * FROM {tbl}")
+                    result[tbl] = [dict(r) for r in cur.fetchall()]
+        return result

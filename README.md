@@ -1,108 +1,101 @@
 # Monitoring dan Audit Kualitas Data UMKM Real-Time Berbasis Arsitektur Basis Data Hibrida
 
-Sistem pemantauan dan audit kualitas data UMKM *real-time* yang menggabungkan **MongoDB 7** (*Raw Data Lake & Provenance*), **PostgreSQL 16** (*Clean Relational Warehouse 3NF*), **Apache Kafka KRaft + APScheduler** (*Micro-Batch Streaming & Orchestration*), **FastAPI** (*REST + WebSocket Gateway*), dan **Next.js / React** (*Real-Time Analytics Dashboard*).
+Sistem pemantauan dan audit kualitas data UMKM *real-time* yang menggabungkan **MongoDB 7** (*Raw Data Lake & Provenance*), **PostgreSQL 16** (*Clean Relational Warehouse 3NF*), **Apache Kafka KRaft + APScheduler** (*Micro-Batch Streaming & Orchestration*), **FastAPI** (*REST + WebSocket Gateway*), **Modul QA & Rekonsiliasi**, serta **Next.js / React** (*Real-Time Analytics Dashboard*).
 
 Studi kasus integrasi data publik: **Katalog UMKM Karya Kreatif Indonesia (KKI) Bank Indonesia**, **Portal Satu Data Indonesia**, dan **OpenStreetMap Nominatim**.
 
 ---
 
-## Status Pengembangan Saat Ini (Modul Backend, ETL & Dashboard)
-
-Tahap ini menyelesaikan seluruh bagian **Backend, ETL Architecture, dan Real-Time Dashboard Lead** secara lengkap dan teruji, sambil menyediakan kontrak antarmuka (*Ports & Adapters*) serta direktori modul bagi anggota tim lainnya:
+## Status Integrasi Modul Tim (Seluruh Modul Terintegrasi Penuh)
 
 | Peran & Anggota | NIM | Direktori | Status |
 |---|---|---|---|
-| **Backend, ETL Architecture & Dashboard Lead** - Backend, ETL Architecture & Dashboard Lead | `CORE-LEAD` | `backend/`, `frontend/`, `docker-compose.yml`, `docs/` | **Selesai & Teruji** |
-| **Data Modeling & PostgreSQL Lead** - Reza Pahlepi | `241712010` | `modules/postgres/` | Interface Ready (`PostgresWarehousePort`) |
-| **NoSQL & MongoDB Lead** - Tegar Madya Shafwan | `241712002` | `modules/mongodb/` | Interface Ready (`MongoRawPort`) |
-| **Streaming & Data Enrichment Engineer** - M. Fikri Ramadhan Sembiring | `241712027` | `modules/streaming/` | Interface Ready (`ExtractorPort`, `TransformPort`) |
-| **QA, Rekonsiliasi & Dokumentasi** - Habil Rizky Tazir | `241712030` | `modules/qa/` | Interface Ready (`ReconciliationPort`) |
+| **Backend, ETL Architecture & Dashboard Lead** - Michael Deryl Aaron Matthew | `241712042` | `backend/`, `frontend/`, `docker-compose.yml`, `docs/` | **Terintegrasi & Teruji** |
+| **Data Modeling & PostgreSQL Lead** - Reza Pahlepi | `241712010` | `modules/postgres/` | **Terintegrasi & Teruji** |
+| **NoSQL & MongoDB Lead** - Tegar Madya Shafwan | `241712002` | `modules/mongodb/` | **Terintegrasi & Teruji** |
+| **Streaming & Data Enrichment Engineer** - M. Fikri Ramadhan Sembiring | `241712027` | `modules/streaming/` | **Terintegrasi & Teruji** |
+| **QA, Rekonsiliasi & Dokumentasi** - Habil Rizky Tazir | `241712030` | `modules/qa/`, `docs/` | **Terintegrasi & Teruji** |
 
 ---
 
-## Fitur Utama yang Sudah Berfungsi (Backend + ETL + Dashboard)
+## Fitur Utama Sistem Terintegrasi
 
-1. **Arsitektur Basis Data Hibrida & Kontrak Ports (`backend/app/core/contracts.py`)**:
-   - Pemisahan tegas antara *Raw Data Lake* (MongoDB `raw_umkm_documents`, `source_metadata_logs`) dan *Clean Relational Warehouse* (PostgreSQL `umkm_clean`, `umkm_enrichment_log`, `etl_audit_log`, `rejected_records`, `dq_metrics_snapshot`).
-   - `HybridStoreFacade` dengan mode `auto` yang otomatis terhubung ke PostgreSQL 16 & MongoDB 7 saat kontainer menyala, serta fallback ke `SandboxHybridStore` untuk demo dan pengujian lokal tanpa Docker.
-2. **Orkestrator Pipeline ETL & Penjadwalan (`backend/app/orchestrator/`)**:
-   - Eksekusi 4 tahap terkoordinasi: *Extract & Provenance Wrap* -> *Kafka/Async Event Bus* -> *Transform & DQ Audit* -> *Idempotent Load & WebSocket Broadcast*.
-   - Terintegrasi dengan **APScheduler** (toggle aktif/jeda dan pengaturan interval dinamis) serta pemicu manual/replay micro-batch melalui API.
-3. **Backend FastAPI + WebSocket (`/ws/live`) (`backend/app/api/v1/`)**:
-   - Endpoint KPI ringkasan, tren *Data Quality Score* per batch, distribusi sektor & sumber MongoDB, live stream log pengayaan/penolakan, direktori UMKM + detail provenance cross-DB, riwayat audit run, dan metadata arsitektur.
-4. **Dasbor Real-Time Next.js + Tailwind CSS + Recharts (`frontend/`)**:
-   - Mengadopsi referensi desain analitik modern dengan palet warna `#1B365D` (Deep Navy), `#005A9C` (Ocean Blue), `#60C1E5` (Sky Cyan), dan `#A0E0EF` (Ice Cyan).
-   - Empat tampilan utama: **Overview Monitoring**, **Direktori UMKM & Provenance**, **Orkestrator ETL & Audit**, dan **Arsitektur Hibrida**.
-   - Terhubung *real-time* via WebSocket `/ws/live` dengan fallback REST polling 3 detik.
-
----
-
-## Struktur Repositori
-
-```text
-PIPELINE-ETL-OTOMATIS-DATA-UMKM/
-├── backend/                  # FastAPI, ETL Orchestrator, APScheduler, Ports & Adapters, Pytest
-├── frontend/                 # Next.js 15, React 19, TypeScript, Tailwind CSS v4, Recharts, Lucide
-├── modules/
-│   ├── postgres/             # Ruang kerja modul PostgreSQL (Reza)
-│   ├── mongodb/              # Ruang kerja modul MongoDB (Tegar)
-│   ├── streaming/            # Ruang kerja modul Kafka, Scraper & Fuzzy/E.164 (Fikri)
-│   └── qa/                   # Ruang kerja modul QA & Rekonsiliasi (Habil)
-├── docs/
-│   ├── architecture.md       # Desain arsitektur poliglot & batas kontrak modul
-│   ├── api-contracts.md      # Spesifikasi endpoint REST & WebSocket
-│   └── Proposal_Project_MSBD_UMKM.docx
-├── testing/                  # Skrip verifikasi UI otomatis (Playwright)
-├── docker-compose.yml        # Orkestrasi PostgreSQL 16, MongoDB 7, Kafka KRaft, Backend & Frontend
-└── .env.example              # Template variabel lingkungan
-```
+1. **Ekstraksi Multi-Sumber & Streaming Kafka (`modules/streaming/` + `backend/app/orchestrator/`)**:
+   - HTML scraper KKI Bank Indonesia (`requests` + `BeautifulSoup4`), konektor Portal Satu Data Indonesia (`CKAN REST API`), dan geocoding **OpenStreetMap Nominatim** (`1 req/detik` + validasi koordinat Indonesia).
+   - Penyaluran event *micro-batch* melalui **Apache Kafka (KRaft)** pada topic `umkm.raw.events` dengan *manual offset commit* (serta fallback *in-memory async bus* bila dijalankan lokal tanpa Docker) dan penjadwalan berkala **APScheduler**.
+2. **Pembersihan, Fuzzy Enrichment & Deduplikasi (`modules/streaming/transform/`)**:
+   - Pengayaan lintas sumber dengan **RapidFuzz** (`token_sort_ratio >= 0.65`) dan filter kota/kabupaten.
+   - Standarisasi nomor telepon **ITU-T E.164 (`+62`)**, normalisasi singkatan alamat, harmonisasi 5 sektor baku, deduplikasi prefiks (`CV`/`PT`/`UD`/`PD`), dan perhitungan *Data Quality Score* (`0-100`).
+3. **Penyimpanan Basis Data Hibrida Poliglot (`modules/postgres/` + `modules/mongodb/`)**:
+   - **MongoDB 7 (`umkm_datalake`)**: Koleksi `raw_umkm_documents`, `source_metadata_logs`, `raw_umkm_quarantine`, validator JSON Schema, 7 pipeline agregasi, serta ekspor/backup `mongoexport` & `mongodump`.
+   - **PostgreSQL 16 (`umkm_warehouse`)**: 5 tabel 3NF (`umkm_clean`, `umkm_enrichment_log`, `etl_audit_log`, `rejected_records`, `dq_metrics_snapshot`), 6 SQL views dasbor, fungsi UPSERT atomik `fn_upsert_umkm_batch_jsonb`, dan backup `pg_dump`.
+4. **QA, Rekonsiliasi Lintas DB & Ekspor Backup ZIP (`modules/qa/` + `backend/app/api/v1/qa.py`)**:
+   - Endpoint `GET /api/v1/qa/reconcile` untuk audit konsistensi dua arah (`0 orphan record`, `0 batch mismatch`).
+   - Endpoint `GET /api/v1/export/backup` untuk mengunduh arsip backup ZIP (`sql` + `json` + `manifest.json` SHA-256) yang lolos verifikasi restore 100% (`modules/qa/verify_restore_zip.py`).
+5. **Dasbor Real-Time Next.js + FastAPI WebSocket (`frontend/`)**:
+   - Empat tampilan interaktif: **Overview**, **Direktori UMKM & Provenance**, **Orkestrator ETL & Rekonsiliasi**, dan **Arsitektur Hibrida**.
 
 ---
 
-## Cara Menjalankan Secara Lokal (Pengembangan & Demo)
+## Cara Menjalankan Sistem Lengkap
 
-### 1. Menjalankan Backend FastAPI
-```bash
-cd backend
-python -m venv .venv
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-Dokumentasi Swagger API tersedia di `http://localhost:8000/docs`.
-
-### 2. Menjalankan Frontend Next.js
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Dasbor tersedia di `http://localhost:3000`.
-
-### 3. Menjalankan Seluruh Stack via Docker Compose
+### Opsi A - Full Stack via Docker Compose (Direkomendasikan)
 ```bash
 cp .env.example .env
 docker compose up -d --build
 ```
+- Frontend Dashboard: `http://localhost:3000`
+- FastAPI Swagger Docs: `http://localhost:8000/docs`
+- PostgreSQL 16 (host port): `localhost:5433` (internal container `postgres:5432`)
+- MongoDB 7: `localhost:27017`
+- Apache Kafka KRaft: `localhost:29092` (internal container `kafka:9092`)
+
+### Opsi B - Menjalankan Backend & Frontend Secara Lokal (Terhubung ke DB Docker atau Mode Auto)
+```bash
+# 1. Jalankan database container
+docker compose up -d postgres mongodb kafka
+
+# 2. Jalankan Backend FastAPI
+cd backend
+.\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+
+# 3. Jalankan Frontend Next.js
+cd frontend
+npm run dev
+```
 
 ---
 
-## Pengujian Otomatis
+## Pengujian Terintegrasi
 
 ```bash
-# Backend pytest (REST API, ETL Orchestrator, Scheduler, WebSocket)
+# 1. Backend FastAPI + WebSocket + Reconciliation + ZIP Restore Roundtrip
 cd backend
 .\.venv\Scripts\pytest.exe -v
 
-# Frontend production build check
+# 2. Modul Streaming & Enrichment
+python -m unittest discover -s modules/streaming/tests -v
+
+# 3. Modul MongoDB
+python -m unittest discover -s modules/mongodb/tests -v
+
+# 4. Modul PostgreSQL (termasuk live integration bila container menyala)
+$env:TEST_POSTGRES_DSN="postgresql://umkm_admin:umkm_secret_password@localhost:5433/umkm_warehouse"
+python -m unittest discover -s modules/postgres/tests -v
+
+# 5. Modul QA, Rekonsiliasi & Verifikasi Restore ZIP
+python -m unittest discover -s modules/qa/tests -v
+
+# 6. Build Frontend Next.js
 cd frontend
 npm run build
 ```
 
 ---
 
-## Referensi Dokumentasi Internal
+## Dokumentasi Capstone
 - [Desain Arsitektur Hibrida](docs/architecture.md)
 - [Kontrak REST API & WebSocket](docs/api-contracts.md)
+- [Laporan Teknis Akhir](docs/LAPORAN_TEKNIS_AKHIR.md)
+- [Slide Presentasi Capstone](docs/PRESENTASI_CAPSTONE_UMKM.pdf)
 - [Proposal Capstone Project](docs/Proposal_Project_MSBD_UMKM.docx)

@@ -38,7 +38,7 @@
       "records_failed": { "bsonType": ["int", "long"], "minimum": 0 },
       "errors": { "bsonType": "array" },
       "script_version": { "bsonType": "string" },
-      "data_origin": { "bsonType": "string", "enum": ["synthetic"] }
+      "data_origin": { "bsonType": "string", "enum": ["synthetic", "live", "public_portal", "kki_bi", "satu_data", "nominatim"] }
     }
   }
 }

@@ -26,7 +26,7 @@ ensureCollection("raw_umkm_documents", {
   $jsonSchema: {
     bsonType: "object",
     required: ["_id", "source_id", "source_name", "source_url", "batch_id", "extracted_at", "raw_payload"],
-    additionalProperties: false,
+    additionalProperties: true,
     properties: {
       _id: { bsonType: "string", minLength: 1, maxLength: 128 },
       entity_key: { bsonType: "string", minLength: 3, maxLength: 128 },
@@ -39,7 +39,7 @@ ensureCollection("raw_umkm_documents", {
       batch_id: { bsonType: "string", minLength: 1 },
       payload_hash: { bsonType: "string", pattern: "^[a-f0-9]{64}$" },
       schema_version: { bsonType: "string", pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-      data_origin: { bsonType: "string", enum: ["synthetic"] },
+      data_origin: { bsonType: "string", enum: ["synthetic", "live", "public_portal", "kki_bi", "satu_data", "nominatim"] },
       source_reliability: {
         bsonType: "string",
         enum: ["pl_kumkm_verified", "sidt_data_masuk", "kki_curated_catalog", "unverified_manual"]

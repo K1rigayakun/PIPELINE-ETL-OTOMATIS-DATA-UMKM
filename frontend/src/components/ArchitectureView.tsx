@@ -153,7 +153,7 @@ export function ArchitectureView({ architecture }: ArchitectureViewProps) {
                 {m.status === "completed" ? (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#16A34A]/15 text-[#15803D] font-bold text-[10px]">
                     <CheckCircle2 className="w-3 h-3" />
-                    SELESAI
+                    TERINTEGRASI
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#60C1E5]/25 text-[#1B365D] font-semibold text-[10px]">

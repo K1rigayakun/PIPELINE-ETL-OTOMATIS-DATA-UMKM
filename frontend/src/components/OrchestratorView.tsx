@@ -5,34 +5,55 @@ import {
   ArrowRight,
   CheckCircle2,
   Database,
-  GitBranch,
+  Download,
   Pause,
   Play,
   Radio,
+  RefreshCw,
+  Scale,
   ServerCog,
   ShieldAlert,
   SlidersHorizontal,
 } from "lucide-react";
-import type { AuditRunsResponse, EtlStatusResponse } from "@/lib/types";
+import { apiClient } from "@/lib/api";
+import type {
+  AuditRunsResponse,
+  EtlStatusResponse,
+  ReconciliationReport,
+} from "@/lib/types";
 
 interface OrchestratorViewProps {
   etlStatus: EtlStatusResponse | null;
   auditData: AuditRunsResponse | null;
+  reconciliation: ReconciliationReport | null;
   isTriggering: boolean;
   onTriggerCustom: (batchSize: number, sourceMode: "mixed" | "kki_bi" | "satu_data") => void;
   onToggleScheduler: (enabled: boolean, intervalSeconds?: number) => void;
+  onRefreshReconciliation: () => void;
 }
 
 export function OrchestratorView({
   etlStatus,
   auditData,
+  reconciliation,
   isTriggering,
   onTriggerCustom,
   onToggleScheduler,
+  onRefreshReconciliation,
 }: OrchestratorViewProps) {
   const [batchSize, setBatchSize] = useState(6);
   const [sourceMode, setSourceMode] = useState<"mixed" | "kki_bi" | "satu_data">("mixed");
   const [intervalSec, setIntervalSec] = useState(etlStatus?.interval_seconds ?? 15);
+  const [reconciling, setReconciling] = useState(false);
+
+  const handleReconcile = async () => {
+    setReconciling(true);
+    try {
+      await onRefreshReconciliation();
+    } finally {
+      setReconciling(false);
+    }
+  };
 
   const pipelineNodes = [
     {
@@ -239,6 +260,91 @@ export function OrchestratorView({
             </button>
           </div>
         </div>
+      </div>
+
+      <div className="glass-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-lg bg-[#1B365D] text-[#A0E0EF] flex items-center justify-center">
+              <Scale className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-[#1B365D]">
+                Rekonsiliasi Lintas Database &amp; Arsip Backup ZIP
+              </h3>
+              <p className="text-xs text-[#475569]">
+                Verifikasi keselarasan MongoDB (raw_umkm_documents) terhadap PostgreSQL (umkm_clean +
+                merged + rejected).
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleReconcile}
+              disabled={reconciling}
+              className="btn-secondary px-3.5 py-2 text-xs sm:text-sm gap-2"
+            >
+              <RefreshCw className={`w-4 h-4 ${reconciling ? "animate-spin" : ""}`} />
+              <span>Jalankan Rekonsiliasi</span>
+            </button>
+
+            <a
+              href={apiClient.getBackupZipUrl()}
+              download
+              className="btn-primary px-3.5 py-2 text-xs sm:text-sm gap-2"
+            >
+              <Download className="w-4 h-4" />
+              <span>Unduh Backup ZIP</span>
+            </a>
+          </div>
+        </div>
+
+        {reconciliation && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div className="bg-[#F6FAFD] rounded-xl p-3 border border-[#D8ECF4]">
+              <span className="text-[#475569]">Status Konsistensi</span>
+              <p
+                className={`text-sm font-bold mt-0.5 ${
+                  reconciliation.passed ? "text-[#15803D]" : "text-[#B91C1C]"
+                }`}
+              >
+                {reconciliation.consistency_status}
+              </p>
+            </div>
+            <div className="bg-[#F6FAFD] rounded-xl p-3 border border-[#D8ECF4]">
+              <span className="text-[#475569]">Mongo Unik IDs</span>
+              <p className="text-base font-bold text-[#1B365D] font-mono">
+                {reconciliation.counts.mongo_unique_source_ids}
+              </p>
+            </div>
+            <div className="bg-[#F6FAFD] rounded-xl p-3 border border-[#D8ECF4]">
+              <span className="text-[#475569]">PG Clean</span>
+              <p className="text-base font-bold text-[#005A9C] font-mono">
+                {reconciliation.counts.pg_clean_total}
+              </p>
+            </div>
+            <div className="bg-[#F6FAFD] rounded-xl p-3 border border-[#D8ECF4]">
+              <span className="text-[#475569]">PG Merged + Rejected</span>
+              <p className="text-base font-bold text-[#1B365D] font-mono">
+                {reconciliation.counts.pg_merged_total} + {reconciliation.counts.pg_rejected_total}
+              </p>
+            </div>
+            <div className="bg-[#F6FAFD] rounded-xl p-3 border border-[#D8ECF4]">
+              <span className="text-[#475569]">Orphan Mongo / PG</span>
+              <p className="text-base font-bold text-[#15803D] font-mono">
+                {reconciliation.counts.orphan_in_mongo} / {reconciliation.counts.orphan_in_postgres}
+              </p>
+            </div>
+            <div className="bg-[#F6FAFD] rounded-xl p-3 border border-[#D8ECF4]">
+              <span className="text-[#475569]">Batch Mismatch</span>
+              <p className="text-base font-bold text-[#15803D] font-mono">
+                {reconciliation.counts.batch_mismatch_count}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">

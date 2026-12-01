@@ -12,7 +12,7 @@
       "extracted_at",
       "raw_payload"
     ],
-    "additionalProperties": false,
+    "additionalProperties": true,
     "properties": {
       "_id": {
         "bsonType": "string",
@@ -70,8 +70,8 @@
       },
       "data_origin": {
         "bsonType": "string",
-        "enum": ["synthetic"],
-        "description": "Mandatory marker confirming synthetic/simulated data (UU PDP No. 27/2022 compliance)."
+        "enum": ["synthetic", "live", "public_portal", "kki_bi", "satu_data", "nominatim"],
+        "description": "Origin marker for synthetic or live public-portal ingested records."
       },
       "source_reliability": {
         "bsonType": "string",

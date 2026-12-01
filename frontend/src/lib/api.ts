@@ -7,6 +7,7 @@ import type {
   EtlStatusResponse,
   HealthResponse,
   LiveLogItem,
+  ReconciliationReport,
   UmkmDetailResponse,
   UmkmListResponse,
 } from "./types";
@@ -80,4 +81,6 @@ export const apiClient = {
   getAuditRuns: (limit = 20) =>
     fetchJson<AuditRunsResponse>(`/api/v1/audit/runs?limit=${limit}`),
   getArchitecture: () => fetchJson<ArchitectureSummary>("/api/v1/architecture/summary"),
+  getReconciliation: () => fetchJson<ReconciliationReport>("/api/v1/qa/reconcile"),
+  getBackupZipUrl: () => `${API_BASE}/api/v1/export/backup`,
 };

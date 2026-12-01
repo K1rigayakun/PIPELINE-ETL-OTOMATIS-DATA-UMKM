@@ -19,6 +19,7 @@ import type {
   DqMetricsSnapshot,
   EtlStatusResponse,
   LiveLogItem,
+  ReconciliationReport,
 } from "@/lib/types";
 
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
   const [etlStatus, setEtlStatus] = useState<EtlStatusResponse | null>(null);
   const [auditData, setAuditData] = useState<AuditRunsResponse | null>(null);
   const [architecture, setArchitecture] = useState<ArchitectureSummary | null>(null);
+  const [reconciliation, setReconciliation] = useState<ReconciliationReport | null>(null);
 
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
@@ -42,7 +44,7 @@ export default function HomePage() {
 
   const loadAll = useCallback(async () => {
     try {
-      const [ov, tr, sec, lg, etl, aud, arch] = await Promise.all([
+      const [ov, tr, sec, lg, etl, aud, arch, recon] = await Promise.all([
         apiClient.getOverview(),
         apiClient.getTrends(12),
         apiClient.getSectors(),
@@ -50,6 +52,7 @@ export default function HomePage() {
         apiClient.getEtlStatus(),
         apiClient.getAuditRuns(15),
         apiClient.getArchitecture(),
+        apiClient.getReconciliation(),
       ]);
       setOverview(ov);
       setTrends(tr);
@@ -58,6 +61,7 @@ export default function HomePage() {
       setEtlStatus(etl);
       setAuditData(aud);
       setArchitecture(arch);
+      setReconciliation(recon);
     } catch (err) {
       console.error("Gagal memuat data dasbor:", err);
     }
@@ -211,9 +215,11 @@ export default function HomePage() {
           <OrchestratorView
             etlStatus={etlStatus}
             auditData={auditData}
+            reconciliation={reconciliation}
             isTriggering={isTriggering}
             onTriggerCustom={handleTriggerBatch}
             onToggleScheduler={handleToggleScheduler}
+            onRefreshReconciliation={loadAll}
           />
         )}
 
