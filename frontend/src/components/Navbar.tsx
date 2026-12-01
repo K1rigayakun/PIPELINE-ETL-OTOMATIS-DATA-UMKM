@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Table2,
 } from "lucide-react";
-import type { StorageMode } from "@/lib/types";
 
 export type DashboardTab = "overview" | "directory" | "orchestrator" | "architecture";
 
@@ -18,7 +17,6 @@ interface NavbarProps {
   activeTab: DashboardTab;
   onTabChange: (tab: DashboardTab) => void;
   wsConnected: boolean;
-  storageMode: StorageMode;
   isTriggering: boolean;
   onTriggerBatch: () => void;
 }
@@ -38,7 +36,6 @@ export function Navbar({
   activeTab,
   onTabChange,
   wsConnected,
-  storageMode,
   isTriggering,
   onTriggerBatch,
 }: NavbarProps) {
@@ -50,19 +47,9 @@ export function Navbar({
             <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center shadow-sm">
               <Database className="w-5 h-5 text-white" strokeWidth={2.1} />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg font-bold tracking-tight text-[#1B365D] font-[var(--font-poppins)]">
-                  UMKM DataPulse
-                </span>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#A0E0EF]/45 text-[#1B365D] border border-[#60C1E5]/40">
-                  {storageMode === "hybrid" ? "Hybrid DB" : "Sandbox Mode"}
-                </span>
-              </div>
-              <p className="text-xs text-[#475569]">
-                PostgreSQL 16 + MongoDB 7 + Kafka ETL Monitor
-              </p>
-            </div>
+            <span className="text-lg font-bold tracking-tight text-[#1B365D] font-[var(--font-poppins)]">
+              UMKM DataPulse
+            </span>
           </div>
 
           <div className="flex items-center gap-1 bg-[#F6FAFD] p-1 rounded-xl border border-[#D8ECF4] overflow-x-auto">

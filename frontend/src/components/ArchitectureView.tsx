@@ -130,11 +130,10 @@ export function ArchitectureView({ architecture }: ArchitectureViewProps) {
           <Users className="w-5 h-5 text-[#005A9C]" />
           <div>
             <h3 className="text-base font-bold text-[#1B365D]">
-              Matriks Pembagian Modul &amp; Kesiapan Integrasi Tim
+              Matriks Pembagian Modul &amp; Kesiapan Integrasi
             </h3>
             <p className="text-xs text-[#475569]">
-              Status modul Michael selesai penuh; direktori modul anggota tim lain telah disiapkan
-              beserta kontrak antarmukanya.
+              Status kesiapan komponen inti serta kontrak antarmuka untuk integrasi modul paralel.
             </p>
           </div>
         </div>
@@ -142,7 +141,7 @@ export function ArchitectureView({ architecture }: ArchitectureViewProps) {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {architecture.team_modules.map((m) => (
             <div
-              key={m.nim}
+              key={m.module_path}
               className={`p-4 rounded-xl border text-xs ${
                 m.status === "completed"
                   ? "bg-[#A0E0EF]/20 border-[#005A9C]/35"
@@ -150,10 +149,7 @@ export function ArchitectureView({ architecture }: ArchitectureViewProps) {
               }`}
             >
               <div className="flex items-start justify-between gap-2 mb-2">
-                <div>
-                  <p className="font-bold text-sm text-[#1B365D]">{m.member_name}</p>
-                  <p className="font-mono text-[11px] text-[#005A9C]">{m.nim}</p>
-                </div>
+                <p className="font-bold text-sm text-[#1B365D]">{m.role}</p>
                 {m.status === "completed" ? (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#16A34A]/15 text-[#15803D] font-bold text-[10px]">
                     <CheckCircle2 className="w-3 h-3" />
@@ -166,7 +162,6 @@ export function ArchitectureView({ architecture }: ArchitectureViewProps) {
                   </span>
                 )}
               </div>
-              <p className="font-semibold text-[#1B365D] mb-1">{m.role}</p>
               <p className="text-[#475569] leading-relaxed mb-2">{m.summary}</p>
               <code className="block px-2 py-1 rounded bg-white border border-[#D8ECF4] font-mono text-[11px] text-[#005A9C]">
                 {m.module_path}

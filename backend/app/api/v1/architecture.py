@@ -133,8 +133,8 @@ async def get_architecture_summary(request: Request) -> ArchitectureSummaryRespo
         ],
         team_modules=[
             ModuleOwnershipItem(
-                member_name="Michael Deryl Aaron Matthew",
-                nim="241712042",
+                member_name="Backend, ETL Architecture & Dashboard Lead",
+                nim="CORE-LEAD",
                 role="Backend, ETL Architecture & Dashboard Lead",
                 module_path="backend/app/ + frontend/ + docker-compose.yml",
                 status="completed",

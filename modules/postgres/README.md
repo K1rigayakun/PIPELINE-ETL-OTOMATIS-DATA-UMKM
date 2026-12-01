@@ -1,6 +1,6 @@
 # Modul PostgreSQL (Data Modeling & Warehouse)
 
-**Penanggung Jawab:** Reza Pahlepi (241712010) — Data Modeling dan PostgreSQL Lead
+**Penanggung Jawab:** Reza Pahlepi (241712010) - Data Modeling dan PostgreSQL Lead
 
 ## Ruang Lingkup Tugas
 1. Merancang DDL skema relasional 3NF (`01_init_schema.sql`) pada database `umkm_warehouse` untuk lima tabel utama:
@@ -14,6 +14,6 @@
 4. Menyediakan query agregasi optimal untuk kebutuhan analitik dasbor.
 5. Menyediakan skrip backup `pg_dump` dan verifikasi restore.
 
-## Integrasi dengan Arsitektur Michael
+## Integrasi dengan Arsitektur Inti
 - File `.sql` yang ditempatkan di folder ini otomatis di-mount ke `/docker-entrypoint-initdb.d` pada service `postgres` di `docker-compose.yml`.
 - Implementasi Python dapat mengimplementasikan antarmuka `PostgresWarehousePort` pada `backend/app/core/contracts.py`.

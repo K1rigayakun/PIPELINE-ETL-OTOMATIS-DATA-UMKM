@@ -76,8 +76,8 @@ export function OrchestratorView({
               Alur Orkestrasi Pipeline ETL Hibrida
             </h2>
             <p className="text-xs text-[#475569] mt-0.5">
-              Orkestrasi oleh Michael (241712042): eksekusi 4 tahapan dari sumber publik hingga
-              pembaruan WebSocket real-time.
+              Eksekusi terkoordinasi 4 tahapan dari sumber publik hingga pembaruan WebSocket
+              real-time.
             </p>
           </div>
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#A0E0EF]/45 text-[#1B365D]">
@@ -296,7 +296,7 @@ export function OrchestratorView({
               >
                 <div className="flex items-center justify-between font-semibold text-[#991B1B]">
                   <span>
-                    {rej.source_id} — {rej.nama_usaha}
+                    {rej.source_id} - {rej.nama_usaha}
                   </span>
                   <span className="font-mono text-[11px]">{rej.failed_rule}</span>
                 </div>

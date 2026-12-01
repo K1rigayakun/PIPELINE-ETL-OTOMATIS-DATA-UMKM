@@ -1,6 +1,6 @@
 # Modul MongoDB (NoSQL Raw Data Lake & Provenance)
 
-**Penanggung Jawab:** Tegar Madya Shafwan (241712002) — NoSQL dan MongoDB Lead
+**Penanggung Jawab:** Tegar Madya Shafwan (241712002) - NoSQL dan MongoDB Lead
 
 ## Ruang Lingkup Tugas
 1. Merancang struktur koleksi NoSQL pada database `umkm_datalake`:
@@ -10,6 +10,6 @@
 3. Menyusun MongoDB Aggregation Pipeline (misalnya rekap jumlah dokumen per `source_name` dan pengecekan kelengkapan atribut mentah).
 4. Menyediakan skrip ekspor `mongoexport` dalam format JSON.
 
-## Integrasi dengan Arsitektur Michael
+## Integrasi dengan Arsitektur Inti
 - File inisialisasi `.js` yang ditempatkan di folder ini otomatis di-mount ke `/docker-entrypoint-initdb.d` pada service `mongodb` di `docker-compose.yml`.
 - Implementasi Python dapat mengimplementasikan antarmuka `MongoRawPort` pada `backend/app/core/contracts.py`.

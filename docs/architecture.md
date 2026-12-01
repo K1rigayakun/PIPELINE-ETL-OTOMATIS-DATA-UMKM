@@ -1,24 +1,24 @@
 # Arsitektur Basis Data Hibrida & Orkestrasi Pipeline ETL UMKM
 
-Dokumen ini disusun oleh **Michael Deryl Aaron Matthew (241712042)** sebagai **Backend, ETL Architecture dan Dashboard Lead** untuk menjadi acuan arsitektur terpusat bagi seluruh tim.
+Dokumen ini disusun oleh **Backend, ETL Architecture & Dashboard Lead** sebagai **Backend, ETL Architecture dan Dashboard Lead** untuk menjadi acuan arsitektur terpusat bagi seluruh tim.
 
 ## 1. Gambaran Umum Arsitektur Poliglot
 
 Sistem memisahkan beban kerja penyimpanan data berdasarkan karakteristik strukturnya (Polyglot Persistence):
 
-1. **Raw Data Lake — MongoDB 7 (`umkm_datalake`)**:
+1. **Raw Data Lake - MongoDB 7 (`umkm_datalake`)**:
    - Menampung dokumen semi-terstruktur dari berbagai sumber publik (Katalog KKI Bank Indonesia, Portal Satu Data Indonesia, Nominatim OSM) dengan pendekatan *schema-on-read*.
    - Menyimpan metadata *provenance* (`source_id`, `source_name`, `source_url`, `batch_id`, `extracted_at`, `raw_payload`) pada koleksi `raw_umkm_documents` dan `source_metadata_logs`.
-2. **Clean Relational Warehouse — PostgreSQL 16 (`umkm_warehouse`)**:
+2. **Clean Relational Warehouse - PostgreSQL 16 (`umkm_warehouse`)**:
    - Menampung data profil UMKM bersih ternormalisasi (3NF), integritas tipe data ketat (standar telepon E.164 `+62`, koordinat GPS, Data Quality Score `0-100`), relasi *Foreign Key*, serta log audit ACID.
    - Lima tabel inti: `umkm_clean`, `umkm_enrichment_log`, `etl_audit_log`, `rejected_records`, `dq_metrics_snapshot`.
-3. **Streaming & Orkestrasi Micro-Batch — Apache Kafka (KRaft) + APScheduler**:
+3. **Streaming & Orkestrasi Micro-Batch - Apache Kafka (KRaft) + APScheduler**:
    - APScheduler mengeksekusi orkestrator micro-batch secara berkala atau melalui pemicu manual/replay API.
    - Event record mentah diterbitkan ke topic Kafka `umkm.raw.events`, diproses oleh worker consumer melalui tahapan Transform & Audit, lalu dimuat secara idempoten ke MongoDB (Raw Path) dan PostgreSQL (Clean Path).
-4. **Backend API & Real-Time Gateway — FastAPI**:
+4. **Backend API & Real-Time Gateway - FastAPI**:
    - Membaca metrik dan log dari PostgreSQL maupun MongoDB melalui `HybridStoreFacade` (Ports & Adapters).
    - Menyiarkan pembaruan batch dan live log secara instan melalui WebSocket `/ws/live` serta menyediakan endpoint REST untuk polling 3 detik.
-5. **Dasbor Real-Time — Next.js / React + Tailwind CSS + Recharts**:
+5. **Dasbor Real-Time - Next.js / React + Tailwind CSS + Recharts**:
    - Mengimplementasikan sistem visual modern analitik dengan palet warna `#1B365D`, `#005A9C`, `#60C1E5`, `#A0E0EF`.
 
 ## 2. Alur Pipeline ETL (4 Tahap Terorkestrasi)
@@ -41,7 +41,7 @@ Agar seluruh anggota kelompok dapat bekerja paralel tanpa konflik kode, arsitekt
 
 | Modul / Port | Penanggung Jawab | Lokasi Direktori Modul | Kontrak Utama |
 |---|---|---|---|
-| Arsitektur, Orkestrator ETL, FastAPI, Next.js Dashboard | **Michael Deryl Aaron Matthew (241712042)** | `backend/app/`, `frontend/`, `docker-compose.yml` | `HybridStorePort`, `PipelineOrchestrator`, REST & WS API |
+| Arsitektur, Orkestrator ETL, FastAPI, Next.js Dashboard | **Backend, ETL Architecture & Dashboard Lead** | `backend/app/`, `frontend/`, `docker-compose.yml` | `HybridStorePort`, `PipelineOrchestrator`, REST & WS API |
 | Skema 3NF PostgreSQL, Indeks, UPSERT, Agregasi, `pg_dump` | **Reza Pahlepi (241712010)** | `modules/postgres/` | `PostgresWarehousePort` |
 | Koleksi MongoDB, Provenance, Text Index, Aggregation, `mongoexport` | **Tegar Madya Shafwan (241712002)** | `modules/mongodb/` | `MongoRawPort` |
 | Scraper KKI BI, CKAN Satu Data, Nominatim, Kafka Producer/Consumer, Fuzzy & E.164 | **M. Fikri Ramadhan Sembiring (241712027)** | `modules/streaming/` | `ExtractorPort`, `TransformPort` |

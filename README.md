@@ -6,17 +6,17 @@ Studi kasus integrasi data publik: **Katalog UMKM Karya Kreatif Indonesia (KKI) 
 
 ---
 
-## Status Pengembangan Saat Ini (Modul Michael — 241712042)
+## Status Pengembangan Saat Ini (Modul Backend, ETL & Dashboard)
 
 Tahap ini menyelesaikan seluruh bagian **Backend, ETL Architecture, dan Real-Time Dashboard Lead** secara lengkap dan teruji, sambil menyediakan kontrak antarmuka (*Ports & Adapters*) serta direktori modul bagi anggota tim lainnya:
 
 | Peran & Anggota | NIM | Direktori | Status |
 |---|---|---|---|
-| **Backend, ETL Architecture & Dashboard Lead** — Michael Deryl Aaron Matthew | `241712042` | `backend/`, `frontend/`, `docker-compose.yml`, `docs/` | **Selesai & Teruji** |
-| **Data Modeling & PostgreSQL Lead** — Reza Pahlepi | `241712010` | `modules/postgres/` | Interface Ready (`PostgresWarehousePort`) |
-| **NoSQL & MongoDB Lead** — Tegar Madya Shafwan | `241712002` | `modules/mongodb/` | Interface Ready (`MongoRawPort`) |
-| **Streaming & Data Enrichment Engineer** — M. Fikri Ramadhan Sembiring | `241712027` | `modules/streaming/` | Interface Ready (`ExtractorPort`, `TransformPort`) |
-| **QA, Rekonsiliasi & Dokumentasi** — Habil Rizky Tazir | `241712030` | `modules/qa/` | Interface Ready (`ReconciliationPort`) |
+| **Backend, ETL Architecture & Dashboard Lead** - Backend, ETL Architecture & Dashboard Lead | `CORE-LEAD` | `backend/`, `frontend/`, `docker-compose.yml`, `docs/` | **Selesai & Teruji** |
+| **Data Modeling & PostgreSQL Lead** - Reza Pahlepi | `241712010` | `modules/postgres/` | Interface Ready (`PostgresWarehousePort`) |
+| **NoSQL & MongoDB Lead** - Tegar Madya Shafwan | `241712002` | `modules/mongodb/` | Interface Ready (`MongoRawPort`) |
+| **Streaming & Data Enrichment Engineer** - M. Fikri Ramadhan Sembiring | `241712027` | `modules/streaming/` | Interface Ready (`ExtractorPort`, `TransformPort`) |
+| **QA, Rekonsiliasi & Dokumentasi** - Habil Rizky Tazir | `241712030` | `modules/qa/` | Interface Ready (`ReconciliationPort`) |
 
 ---
 

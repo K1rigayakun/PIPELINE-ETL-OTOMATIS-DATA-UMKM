@@ -1,6 +1,6 @@
-"""Default Sandbox Extractor & Transform Provider for Michael's ETL Orchestrator.
+"""Default Sandbox Extractor & Transform Provider for the core ETL Orchestrator.
 
-Allows Michael's ETL Pipeline Orchestrator, FastAPI API, and Real-Time Dashboard to execute
+Allows the core ETL Pipeline Orchestrator, FastAPI API, and Real-Time Dashboard to execute
 end-to-end micro-batch demonstrations while Fikri's production scrapers & rapidfuzz module
 are developed in `modules/streaming/`.
 """
@@ -197,7 +197,7 @@ def _harmonize_sector(raw_sector: str) -> str:
 
 
 class SandboxPipelineProvider:
-    """Implements both ExtractorPort and TransformPort for Michael's orchestrator sandbox."""
+    """Implements both ExtractorPort and TransformPort for the core orchestrator sandbox."""
 
     def __init__(self) -> None:
         self._cycle = itertools.cycle(_SANDBOX_STREAM_POOL)

@@ -17,7 +17,7 @@ WIB = timezone(timedelta(hours=7))
 
 
 class PipelineOrchestrator:
-    """Core ETL orchestration engine owned by Michael (Backend & ETL Architecture Lead)."""
+    """Core ETL orchestration engine owned by Backend & ETL Lead (Backend & ETL Architecture Lead)."""
 
     def __init__(
         self,

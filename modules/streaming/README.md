@@ -1,6 +1,6 @@
 # Modul Streaming & Data Enrichment
 
-**Penanggung Jawab:** M. Fikri Ramadhan Sembiring (241712027) — Streaming dan Data Enrichment Engineer
+**Penanggung Jawab:** M. Fikri Ramadhan Sembiring (241712027) - Streaming dan Data Enrichment Engineer
 
 ## Ruang Lingkup Tugas
 1. Membangun konektor sumber publik:
@@ -11,5 +11,5 @@
 3. Membangun modul **Fuzzy Entity Matching** (`rapidfuzz >= 0.65`) dengan filter geografis kota/provinsi.
 4. Membangun modul standarisasi nomor telepon **ITU-T E.164 (`+62`)**, normalisasi singkatan alamat, harmonisasi sektor usaha, deduplikasi entitas (CV/PT/UD), dan perhitungan **Data Quality Score (`0-100`)**.
 
-## Integrasi dengan Arsitektur Michael
+## Integrasi dengan Arsitektur Inti
 - Implementasikan `ExtractorPort` dan `TransformPort` pada `backend/app/core/contracts.py`, lalu daftarkan pada `PipelineOrchestrator` di `backend/app/orchestrator/pipeline_runner.py`.

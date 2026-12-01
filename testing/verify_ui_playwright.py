@@ -45,10 +45,17 @@ def main() -> None:
         page.wait_for_selector("text=Total UMKM Bersih (PostgreSQL)", timeout=15000)
         page.wait_for_timeout(1200)
 
-        # Verify zero emojis in rendered UI text
-        body_text = page.inner_text("body")
-        emojis_found = EMOJI_PATTERN.findall(body_text)
-        assert not emojis_found, f"Emoji ditemukan pada UI: {emojis_found}"
+        # Verify zero emojis, zero em-dashes, no personal name, no Sandbox Mode badge across all tabs
+        def assert_clean_text() -> None:
+            txt = page.inner_text("body")
+            emojis_found = EMOJI_PATTERN.findall(txt)
+            assert not emojis_found, f"Emoji ditemukan pada UI: {emojis_found}"
+            assert "\u2014" not in txt, "Em-dash ditemukan pada UI"
+            assert "Michael" not in txt, "Nama Michael ditemukan pada UI"
+            assert "Sandbox Mode" not in txt, "Label Sandbox Mode ditemukan pada UI"
+            assert "PostgreSQL 16 + MongoDB 7 + Kafka ETL Monitor" not in txt, "Subtitle navbar masih muncul"
+
+        assert_clean_text()
 
         # Screenshot 1: Overview Monitoring
         page.screenshot(path=str(SCREENSHOT_DIR / "01-overview-dashboard.png"), full_page=True)
@@ -71,12 +78,14 @@ def main() -> None:
         page.get_by_role("button", name="Orkestrator ETL").click()
         page.wait_for_selector("text=Alur Orkestrasi Pipeline ETL Hibrida", timeout=10000)
         page.wait_for_timeout(500)
+        assert_clean_text()
         page.screenshot(path=str(SCREENSHOT_DIR / "03-etl-orchestrator.png"), full_page=True)
 
         # Switch to Arsitektur
         page.get_by_role("button", name="Arsitektur").click()
         page.wait_for_selector("text=Matriks Pembagian Modul", timeout=10000)
         page.wait_for_timeout(500)
+        assert_clean_text()
         page.screenshot(path=str(SCREENSHOT_DIR / "04-architecture-modules.png"), full_page=True)
 
         browser.close()

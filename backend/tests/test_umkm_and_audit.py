@@ -41,5 +41,5 @@ def test_architecture_summary_contains_all_five_team_modules() -> None:
         assert len(arch["postgres_tables"]) == 5
         assert len(arch["mongo_collections"]) == 2
         assert len(arch["team_modules"]) == 5
-        michael = [m for m in arch["team_modules"] if m["nim"] == "241712042"][0]
-        assert michael["status"] == "completed"
+        core = [m for m in arch["team_modules"] if m["module_path"].startswith("backend/app/")][0]
+        assert core["status"] == "completed"

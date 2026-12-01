@@ -1,4 +1,4 @@
-"""Hexagonal Architecture Ports (Interface Contracts) designed by Michael (Lead Architect).
+"""Hexagonal Architecture Ports (Interface Contracts) designed by Backend & ETL Lead (Lead Architect).
 
 Teammates plug their concrete implementations from `modules/postgres`, `modules/mongodb`,
 `modules/streaming`, and `modules/qa` into these exact protocols without changing

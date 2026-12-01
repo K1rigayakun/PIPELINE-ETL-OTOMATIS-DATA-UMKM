@@ -1,4 +1,4 @@
-"""FastAPI Application Entrypoint — UMKM Hybrid ETL & Real-Time Monitoring Gateway."""
+"""FastAPI Application Entrypoint - UMKM Hybrid ETL & Real-Time Monitoring Gateway."""
 
 from __future__ import annotations
 

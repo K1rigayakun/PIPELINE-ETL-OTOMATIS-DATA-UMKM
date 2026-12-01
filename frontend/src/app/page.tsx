@@ -157,7 +157,6 @@ export default function HomePage() {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         wsConnected={wsConnected}
-        storageMode={overview?.storage_mode || "sandbox"}
         isTriggering={isTriggering}
         onTriggerBatch={() => handleTriggerBatch(6, "mixed")}
       />
@@ -224,11 +223,11 @@ export default function HomePage() {
       <footer className="bg-[#1B365D] text-white mt-10 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A0E0EF]">
           <div>
-            <span className="font-semibold text-white">UMKM DataPulse</span> — Capstone Manajemen
+            <span className="font-semibold text-white">UMKM DataPulse</span> - Capstone Manajemen
             Sistem Basis Data D3 Teknik Informatika USU
           </div>
           <div>
-            Backend, ETL Architecture &amp; Dashboard Lead: Michael Deryl Aaron Matthew (241712042)
+            Arsitektur Basis Data Hibrida &amp; Pipeline ETL Otomatis Data UMKM
           </div>
         </div>
       </footer>

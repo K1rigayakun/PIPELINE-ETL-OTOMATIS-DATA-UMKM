@@ -1,6 +1,6 @@
 # Modul QA, Rekonsiliasi Lintas DB & Dokumentasi
 
-**Penanggung Jawab:** Habil Rizky Tazir (241712030) — QA, Rekonsiliasi dan Dokumentasi
+**Penanggung Jawab:** Habil Rizky Tazir (241712030) - QA, Rekonsiliasi dan Dokumentasi
 
 ## Ruang Lingkup Tugas
 1. Pengujian kualitas data pada skala target penuh (500 - 1.500 entitas UMKM lintas provinsi).
@@ -8,5 +8,5 @@
 3. Verifikasi pembuatan dan uji *restore* arsip backup ZIP (`pg_dump` + `mongoexport`) pada container bersih.
 4. Penyusunan Laporan Teknis Akhir dan Slide Presentasi Capstone.
 
-## Integrasi dengan Arsitektur Michael
+## Integrasi dengan Arsitektur Inti
 - Implementasikan kontrak `ReconciliationPort` pada `backend/app/core/contracts.py` untuk mengintegrasikan hasil audit rekonsiliasi ke endpoint `/api/v1/audit/runs`.

@@ -1,7 +1,7 @@
 """Deterministic Hybrid Runtime Store for local development and demo execution.
 
 Mirrors the exact PostgreSQL 3NF schema (5 tables) and MongoDB provenance collections
-(raw_umkm_documents & source_metadata_logs) so Michael's FastAPI gateway, ETL orchestrator,
+(raw_umkm_documents & source_metadata_logs) so the core FastAPI gateway, ETL orchestrator,
 and Next.js dashboard operate identically before and after Docker DB integration.
 """
 

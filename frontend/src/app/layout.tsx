@@ -17,7 +17,7 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "UMKM DataPulse — Monitoring & Audit Kualitas Data Real-Time",
+  title: "UMKM DataPulse - Monitoring & Audit Kualitas Data Real-Time",
   description:
     "Sistem Basis Data Hibrida PostgreSQL 16 & MongoDB 7 dengan Pipeline ETL Otomatis untuk Katalog UMKM KKI Bank Indonesia dan Portal Satu Data Indonesia.",
 };

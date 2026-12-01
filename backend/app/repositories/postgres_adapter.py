@@ -1,4 +1,4 @@
-"""PostgreSQL 16 Warehouse Adapter implementing Michael's API/Orchestrator data access.
+"""PostgreSQL 16 Warehouse Adapter implementing the core API/Orchestrator data access.
 
 Queries and idempotently upserts into the 5 relational tables designed with Reza (modules/postgres):
 umkm_clean, umkm_enrichment_log, etl_audit_log, rejected_records, dq_metrics_snapshot.

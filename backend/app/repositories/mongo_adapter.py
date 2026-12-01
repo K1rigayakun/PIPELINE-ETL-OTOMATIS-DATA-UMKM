@@ -1,4 +1,4 @@
-"""MongoDB 7 Raw Data Lake Adapter for Michael's FastAPI Gateway & ETL Orchestrator.
+"""MongoDB 7 Raw Data Lake Adapter for the core FastAPI Gateway & ETL Orchestrator.
 
 Connects to collections `raw_umkm_documents` and `source_metadata_logs` managed by
 Tegar (modules/mongodb) for provenance inspection and source aggregation.
