@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="UMKM DataPulse Real-Time Hybrid ETL Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B192C" />
+      <stop offset="52%" stop-color="#1B365D" />
+      <stop offset="100%" stop-color="#005A9C" />
+    </linearGradient>
+    <linearGradient id="cyanBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60C1E5" stop-opacity="0" />
+      <stop offset="50%" stop-color="#A0E0EF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#60C1E5" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#60C1E5" stop-opacity="0.04" />
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60C1E5" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#60C1E5" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#60C1E5" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+    <path id="streamPathTop" d="M 852 142 C 905 142, 912 74, 965 74 L 1140 74" />
+    <path id="streamPathMid" d="M 852 160 L 1140 160" />
+    <path id="streamPathBot" d="M 852 178 C 905 178, 912 246, 965 246 L 1140 246" />
+  </defs>
+
+  <!-- Base Canvas & Subtle Engineering Grid -->
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="18" fill="url(#grid)" />
+
+  <!-- Ambient Glows -->
+  <circle cx="930" cy="160" r="240" fill="url(#orbGlow)">
+    <animate attributeName="r" values="220;255;220" dur="6s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="140" cy="70" r="140" fill="url(#orbGlow)" opacity="0.55" />
+
+  <!-- Animated Top Telemetry Border -->
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="#0F2744" />
+  <rect x="0" y="0" width="320" height="4" rx="2" fill="url(#cyanBeam)">
+    <animate attributeName="x" values="-320;1200" dur="4.2s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Brand Icon Mark (Animated Concentric Pulse + Polyglot DB Emblem) -->
+  <g transform="translate(64, 58)">
+    <rect x="0" y="0" width="68" height="68" rx="16" fill="url(#cardGlass)" stroke="#60C1E5" stroke-opacity="0.45" stroke-width="1.5" />
+    <circle cx="34" cy="34" r="26" fill="none" stroke="#60C1E5" stroke-opacity="0.35" stroke-width="1">
+      <animate attributeName="r" values="22;30;22" dur="3.5s" repeatCount="indefinite" />
+      <animate attributeName="stroke-opacity" values="0.5;0.08;0.5" dur="3.5s" repeatCount="indefinite" />
+    </circle>
+    <!-- Crisp Vector Stacked Database Cylinder Icon -->
+    <ellipse cx="34" cy="22" rx="15" ry="5.5" fill="none" stroke="#A0E0EF" stroke-width="2.2" />
+    <path d="M19 22 v12 c0 3 6.7 5.5 15 5.5 s15-2.5 15-5.5 V22" fill="none" stroke="#A0E0EF" stroke-width="2.2" />
+    <path d="M19 34 v12 c0 3 6.7 5.5 15 5.5 s15-2.5 15-5.5 V34" fill="none" stroke="#60C1E5" stroke-width="2.2" />
+    <circle cx="52" cy="16" r="4" fill="#34D399">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Status Chip -->
+  <g transform="translate(150, 62)">
+    <rect x="0" y="0" width="278" height="26" rx="13" fill="#0F2744" fill-opacity="0.78" stroke="#60C1E5" stroke-opacity="0.4" stroke-width="1" />
+    <circle cx="15" cy="13" r="4" fill="#34D399">
+      <animate attributeName="r" values="3.2;4.8;3.2" dur="1.6s" repeatCount="indefinite" />
+    </circle>
+    <text x="27" y="17" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#A0E0EF">HYBRID CLOUD STREAMING ACTIVE</text>
+  </g>
+
+  <!-- Main Heading & Subtitle (Kept cleanly within x=64..695) -->
+  <text x="150" y="122" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8" fill="#FFFFFF">UMKM DataPulse</text>
+  <text x="64" y="158" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="600" fill="#E2F1FA">Platform Monitoring &amp; Audit Kualitas Data UMKM Real-Time</text>
+  <text x="64" y="180" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="400" fill="#B8D4EA">Arsitektur Basis Data Hibrida Poliglot &amp; Streaming Micro-Batch</text>
+  <text x="64" y="203" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500" fill="#60C1E5">KKI Bank Indonesia (1.159) + Satu Data Indonesia (18.085) + OSM Nominatim</text>
+
+  <!-- Bottom Verified KPI Pills -->
+  <g transform="translate(64, 224)">
+    <rect x="0" y="0" width="174" height="52" rx="11" fill="url(#cardGlass)" stroke="#60C1E5" stroke-opacity="0.32" stroke-width="1" />
+    <text x="16" y="22" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#A0E0EF">ENTITAS RIIL SUMBER</text>
+    <text x="16" y="42" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#FFFFFF">19,244</text>
+
+    <rect x="188" y="0" width="184" height="52" rx="11" fill="url(#cardGlass)" stroke="#60C1E5" stroke-opacity="0.32" stroke-width="1" />
+    <text x="204" y="22" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#A0E0EF">GOLDEN RECORD 3NF</text>
+    <text x="204" y="42" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#FFFFFF">1,150 E.164</text>
+
+    <rect x="386" y="0" width="192" height="52" rx="11" fill="url(#cardGlass)" stroke="#34D399" stroke-opacity="0.45" stroke-width="1" />
+    <text x="402" y="22" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="600" fill="#A7F3D0">REKONSILIASI HIBRIDA</text>
+    <text x="402" y="42" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#34D399">0 ORPHAN</text>
+  </g>
+
+  <!-- Right Side Live Animated Data Topology Visualization -->
+  <g>
+    <!-- Stream Conduits -->
+    <use href="#streamPathTop" fill="none" stroke="#60C1E5" stroke-opacity="0.25" stroke-width="2" />
+    <use href="#streamPathMid" fill="none" stroke="#60C1E5" stroke-opacity="0.25" stroke-width="2" />
+    <use href="#streamPathBot" fill="none" stroke="#60C1E5" stroke-opacity="0.25" stroke-width="2" />
+
+    <!-- Animated Dashed Flow -->
+    <use href="#streamPathTop" fill="none" stroke="#A0E0EF" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="8 12">
+      <animate attributeName="stroke-dashoffset" values="40;0" dur="1.6s" repeatCount="indefinite" />
+    </use>
+    <use href="#streamPathMid" fill="none" stroke="#34D399" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="8 12">
+      <animate attributeName="stroke-dashoffset" values="40;0" dur="1.3s" repeatCount="indefinite" />
+    </use>
+    <use href="#streamPathBot" fill="none" stroke="#60C1E5" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="8 12">
+      <animate attributeName="stroke-dashoffset" values="40;0" dur="1.8s" repeatCount="indefinite" />
+    </use>
+
+    <!-- Moving Data Packets -->
+    <circle r="4.5" fill="#A0E0EF">
+      <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#streamPathTop" />
+      </animateMotion>
+    </circle>
+    <circle r="5" fill="#34D399">
+      <animateMotion dur="2.1s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#streamPathMid" />
+      </animateMotion>
+    </circle>
+    <circle r="4.5" fill="#60C1E5">
+      <animateMotion dur="2.9s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#streamPathBot" />
+      </animateMotion>
+    </circle>
+
+    <!-- Hub Node: Kafka KRaft -->
+    <g transform="translate(722, 118)">
+      <rect x="0" y="0" width="130" height="84" rx="14" fill="#0F2744" fill-opacity="0.92" stroke="#60C1E5" stroke-width="1.5" />
+      <circle cx="112" cy="16" r="4" fill="#34D399">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite" />
+      </circle>
+      <text x="16" y="34" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700" fill="#60C1E5">EVENT BUS</text>
+      <text x="16" y="55" font-family="Segoe UI, Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Kafka KRaft</text>
+      <text x="16" y="72" font-family="Consolas, monospace" font-size="10.5" fill="#94B8D8">acks=all | 15s</text>
+    </g>
+
+    <!-- Target Node 1: MongoDB Atlas -->
+    <g transform="translate(965, 42)">
+      <rect x="0" y="0" width="194" height="64" rx="12" fill="#0F2744" fill-opacity="0.92" stroke="#34D399" stroke-width="1.5" />
+      <text x="16" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="700" fill="#34D399">RAW DATA LAKE (NoSQL)</text>
+      <text x="16" y="48" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">MongoDB Atlas / 7</text>
+    </g>
+
+    <!-- Target Node 2: Supabase / PostgreSQL -->
+    <g transform="translate(965, 128)">
+      <rect x="0" y="0" width="194" height="64" rx="12" fill="#0F2744" fill-opacity="0.92" stroke="#60C1E5" stroke-width="1.5" />
+      <text x="16" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="700" fill="#60C1E5">WAREHOUSE 3NF (SQL)</text>
+      <text x="16" y="48" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Supabase PostgreSQL</text>
+    </g>
+
+    <!-- Target Node 3: FastAPI + Next.js -->
+    <g transform="translate(965, 214)">
+      <rect x="0" y="0" width="194" height="64" rx="12" fill="#0F2744" fill-opacity="0.92" stroke="#A0E0EF" stroke-width="1.5" />
+      <text x="16" y="27" font-family="Segoe UI, Inter, sans-serif" font-size="10.5" font-weight="700" fill="#A0E0EF">GATEWAY &amp; DASHBOARD</text>
+      <text x="16" y="48" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">FastAPI WS + Next.js</text>
+    </g>
+  </g>
+</svg>

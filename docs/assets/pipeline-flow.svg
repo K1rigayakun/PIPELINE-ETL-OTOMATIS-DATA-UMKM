@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 250" width="1160" height="250" role="img" aria-label="Arsitektur Aliran Pipeline ETL Hibrida 5 Tahap">
+  <defs>
+    <linearGradient id="stageBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F6FAFD" />
+    </linearGradient>
+    <linearGradient id="accentNavy" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1B365D" />
+      <stop offset="100%" stop-color="#005A9C" />
+    </linearGradient>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B365D" flood-opacity="0.09" />
+    </filter>
+    <path id="p12" d="M 212 125 L 254 125" />
+    <path id="p23" d="M 442 125 L 484 125" />
+    <path id="p34" d="M 672 125 L 714 125" />
+    <path id="p45" d="M 902 125 L 944 125" />
+  </defs>
+
+  <rect width="1160" height="250" rx="16" fill="#EEF6FA" stroke="#D8ECF4" stroke-width="1.5" />
+
+  <!-- Title Bar -->
+  <text x="28" y="34" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="800" letter-spacing="0.4" fill="#1B365D">ALUR ORKESTRASI PIPELINE ETL HIBRIDA REAL-TIME</text>
+  <text x="1132" y="34" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#005A9C">Micro-Batch 15s | Zero-Orphan Reconciliation</text>
+
+  <!-- Animated Flow Connectors -->
+  <g>
+    <use href="#p12" stroke="#005A9C" stroke-opacity="0.3" stroke-width="3" />
+    <use href="#p12" stroke="#005A9C" stroke-width="3" stroke-dasharray="6 6">
+      <animate attributeName="stroke-dashoffset" values="24;0" dur="1.1s" repeatCount="indefinite" />
+    </use>
+    <circle r="4.5" fill="#005A9C">
+      <animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#p12" /></animateMotion>
+    </circle>
+
+    <use href="#p23" stroke="#10B981" stroke-opacity="0.3" stroke-width="3" />
+    <use href="#p23" stroke="#10B981" stroke-width="3" stroke-dasharray="6 6">
+      <animate attributeName="stroke-dashoffset" values="24;0" dur="1.1s" begin="0.2s" repeatCount="indefinite" />
+    </use>
+    <circle r="4.5" fill="#10B981">
+      <animateMotion dur="1.1s" begin="0.2s" repeatCount="indefinite"><mpath href="#p23" /></animateMotion>
+    </circle>
+
+    <use href="#p34" stroke="#005A9C" stroke-opacity="0.3" stroke-width="3" />
+    <use href="#p34" stroke="#005A9C" stroke-width="3" stroke-dasharray="6 6">
+      <animate attributeName="stroke-dashoffset" values="24;0" dur="1.1s" begin="0.4s" repeatCount="indefinite" />
+    </use>
+    <circle r="4.5" fill="#005A9C">
+      <animateMotion dur="1.1s" begin="0.4s" repeatCount="indefinite"><mpath href="#p34" /></animateMotion>
+    </circle>
+
+    <use href="#p45" stroke="#0284C7" stroke-opacity="0.3" stroke-width="3" />
+    <use href="#p45" stroke="#0284C7" stroke-width="3" stroke-dasharray="6 6">
+      <animate attributeName="stroke-dashoffset" values="24;0" dur="1.1s" begin="0.6s" repeatCount="indefinite" />
+    </use>
+    <circle r="4.5" fill="#0284C7">
+      <animateMotion dur="1.1s" begin="0.6s" repeatCount="indefinite"><mpath href="#p45" /></animateMotion>
+    </circle>
+  </g>
+
+  <!-- Stage 1 -->
+  <g transform="translate(24, 56)" filter="url(#softShadow)">
+    <rect width="188" height="162" rx="14" fill="url(#stageBg)" stroke="#D8ECF4" stroke-width="1.5" />
+    <rect width="188" height="6" rx="3" fill="url(#accentNavy)" />
+    <rect x="14" y="18" width="58" height="20" rx="10" fill="#E0F2FE" />
+    <text x="43" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#005A9C">STAGE 1</text>
+    <text x="14" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="800" fill="#1B365D">Extract Multi-Sumber</text>
+    <text x="14" y="84" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">KKI BI: 1.159 entitas</text>
+    <text x="14" y="102" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Satu Data: 18.085 baris</text>
+    <text x="14" y="120" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">OSM Geocache: 277 kota</text>
+    <text x="14" y="146" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#005A9C">SHA-256 + Envelope</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(254, 56)" filter="url(#softShadow)">
+    <rect width="188" height="162" rx="14" fill="url(#stageBg)" stroke="#D8ECF4" stroke-width="1.5" />
+    <rect width="188" height="6" rx="3" fill="#0284C7" />
+    <rect x="14" y="18" width="58" height="20" rx="10" fill="#E0F2FE" />
+    <text x="43" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">STAGE 2</text>
+    <text x="14" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="800" fill="#1B365D">Kafka KRaft Bus</text>
+    <text x="14" y="84" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Topic: umkm.raw.events</text>
+    <text x="14" y="102" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Producer acks=all</text>
+    <text x="14" y="120" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Poison-Pill Isolation</text>
+    <text x="14" y="146" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0284C7">Manual Offset Commit</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(484, 56)" filter="url(#softShadow)">
+    <rect width="188" height="162" rx="14" fill="url(#stageBg)" stroke="#A7F3D0" stroke-width="1.5" />
+    <rect width="188" height="6" rx="3" fill="#10B981" />
+    <rect x="14" y="18" width="58" height="20" rx="10" fill="#D1FAE5" />
+    <text x="43" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#047857">STAGE 3</text>
+    <text x="14" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="800" fill="#1B365D">MongoDB Raw Lake</text>
+    <text x="14" y="84" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">MongoDB Atlas / 7</text>
+    <text x="14" y="102" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">3 Koleksi + $jsonSchema</text>
+    <text x="14" y="120" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Provenance Lineage Asli</text>
+    <text x="14" y="146" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">Idempotent Upsert</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(714, 56)" filter="url(#softShadow)">
+    <rect width="188" height="162" rx="14" fill="url(#stageBg)" stroke="#D8ECF4" stroke-width="1.5" />
+    <rect width="188" height="6" rx="3" fill="#005A9C" />
+    <rect x="14" y="18" width="58" height="20" rx="10" fill="#E0F2FE" />
+    <text x="43" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#005A9C">STAGE 4</text>
+    <text x="14" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="800" fill="#1B365D">Enrichment &amp; DQ</text>
+    <text x="14" y="84" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">RapidFuzz (&gt;= 0.65)</text>
+    <text x="14" y="102" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">ITU-T E.164 (+62) Gate</text>
+    <text x="14" y="120" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">5 Sektor + Deduplikasi</text>
+    <text x="14" y="146" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#005A9C">DQ Score 0-100</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(944, 56)" filter="url(#softShadow)">
+    <rect width="192" height="162" rx="14" fill="url(#stageBg)" stroke="#BAE6FD" stroke-width="1.5" />
+    <rect width="192" height="6" rx="3" fill="#1B365D" />
+    <rect x="14" y="18" width="58" height="20" rx="10" fill="#DBEAFE" />
+    <text x="43" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#1B365D">STAGE 5</text>
+    <text x="14" y="60" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="800" fill="#1B365D">Warehouse &amp; UI</text>
+    <text x="14" y="84" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Supabase 3NF (5 Tabel)</text>
+    <text x="14" y="102" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">RLS + 6 Views + JSONB</text>
+    <text x="14" y="120" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">FastAPI WS + Next.js</text>
+    <text x="14" y="146" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#1B365D">0-Orphan Reconcile</text>
+  </g>
+</svg>

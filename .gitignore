@@ -35,4 +35,5 @@ Thumbs.db
 testing/screenshoot/*.png
 *.db
 *.sqlite3
-backups/*.zip
+backups/
+*.zip
