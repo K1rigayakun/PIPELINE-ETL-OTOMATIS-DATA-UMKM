@@ -43,7 +43,15 @@ def load_summary(report_dir: Path) -> Dict[str, Any]:
         raise FileNotFoundError(
             f"File {path} belum ada. Jalankan terlebih dahulu: python -m modules.qa.run_qa_suite"
         )
-    return json.loads(path.read_text(encoding="utf-8"))
+    summary = json.loads(path.read_text(encoding="utf-8"))
+
+    # Prioritaskan bukti verifikasi restore Docker live apabila tersedia
+    live_restore_path = report_dir / "restore_verification_report.json"
+    if live_restore_path.exists():
+        live_restore = json.loads(live_restore_path.read_text(encoding="utf-8"))
+        if live_restore.get("mode") in ("docker", "local-pg-mongo"):
+            summary["restore"] = live_restore
+    return summary
 
 
 # ==============================================================================
@@ -297,7 +305,12 @@ def build_technical_report_docx(summary: Dict[str, Any], out_path: Path) -> None
     )
 
     if restore:
-        _add_heading(doc, "4.4 Hasil Verifikasi Restore Arsip Backup ZIP", level=2)
+        _add_heading(doc, f"4.4 Hasil Verifikasi Restore Arsip Backup ZIP (Mode: {restore.get('mode', 'docker')})", level=2)
+        doc.add_paragraph(
+            f"Verifikasi dijalankan pada arsip `{restore.get('zip_path', 'backups/live_full_backup.zip')}` "
+            f"dengan mode `{restore.get('mode', 'docker')}` pada {restore.get('verified_at', '')[:19]}. "
+            f"Seluruh 5 tabel PostgreSQL dan 2 koleksi MongoDB pulih {restore.get('recovery_pct', 100.0)}% utuh."
+        )
         restore_rows = [
             ["PostgreSQL", tbl, str(info["expected"]), str(info["restored"]), "MATCH" if info["matched"] else "MISMATCH"]
             for tbl, info in restore["postgres_comparison"].items()

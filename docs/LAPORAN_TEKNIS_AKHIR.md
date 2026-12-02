@@ -133,10 +133,12 @@ Pengujian otomatis dijalankan melalui:
 | **Total Terakuntansi di PostgreSQL** | **1.000** | **Selisih = 0 (100% terakuntansi)** |
 | **Orphan di MongoDB / PostgreSQL** | **0 / 0** | **Status: CONSISTENT (10/10 batch konsisten)** |
 
-### 4.4 Verifikasi Restore Arsip Backup ZIP
-- **Integritas ZIP & Checksum SHA-256**: `OK`
-- **PostgreSQL (`pg_dump`)**: 5/5 tabel pulih 100% (`umkm_clean`: 915, `umkm_enrichment_log`: 729, `etl_audit_log`: 20, `rejected_records`: 52, `dq_metrics_snapshot`: 10) -> **MATCH**.
-- **MongoDB (`mongoexport`)**: 2/2 koleksi pulih 100% (`raw_umkm_documents`: 1.000, `source_metadata_logs`: 20) -> **MATCH**.
+### 4.4 Verifikasi Restore Arsip Backup ZIP (Uji Live Docker Container)
+Pengujian restore aktual telah dijalankan pada arsip live `backups\live_full_backup.zip` menggunakan mode **`docker`** (`umkm-postgres` & `umkm-mongodb`, diverifikasi pada `2026-12-01 23:20 WIB`, bukti lengkap di `modules/qa/reports/restore_verification_report.md`):
+- **Integritas ZIP & Pemulihan Data**: `OK` — **100,0% pulih utuh** (`0` error).
+- **PostgreSQL (`pg_dump`)**: 5/5 tabel pulih 100% (`umkm_clean`: 1.150, `umkm_enrichment_log`: 2.320, `rejected_records`: 142, `etl_audit_log`: 4, `dq_metrics_snapshot`: 4) -> **MATCH**.
+- **MongoDB (`mongoexport`)**: 2/2 koleksi pulih 100% (`raw_umkm_documents`: 1.298, `source_metadata_logs`: 5) -> **MATCH**.
+- **Integrasi API Live**: `HybridReconciliationService` (`ReconciliationPort`) telah terpasang aktif pada endpoint FastAPI **`GET /api/v1/qa/reconcile`** (`backend/app/api/v1/qa.py`) mendampingi endpoint ekspor **`GET /api/v1/export/backup`**.
 
 ### 4.5 Performa Query Panel Dasbor
 

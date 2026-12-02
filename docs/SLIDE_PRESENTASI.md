@@ -33,7 +33,7 @@
 - Implementasi `ReconciliationPort` (`modules/qa/reconciliation.py`): `1.000` raw MongoDB = `915` clean + `33` merged + `52` rejected -> **0 orphan MongoDB, 0 orphan PostgreSQL**, 10/10 micro-batch konsisten.
 
 ### Slide 9 — Verifikasi Restore Arsip Backup ZIP (Modul QA — Habil)
-- `modules/qa/verify_restore_zip.py`: Uji integritas ZIP, validasi SHA-256, dan restore aktual di DB bersih (`umkm-postgres` & `umkm-mongodb`) -> **100,0% pulih utuh** (5/5 tabel PG & 2/2 koleksi MongoDB MATCH).
+- `modules/qa/verify_restore_zip.py`: Uji integritas ZIP dan restore aktual pada container Docker bersih (`umkm-postgres` & `umkm-mongodb`) terhadap `backups\live_full_backup.zip` -> **100,0% pulih utuh** (`1.150` `umkm_clean`, `2.320` `umkm_enrichment_log`, `142` `rejected_records`, `1.298` `raw_umkm_documents` — 5/5 tabel PG & 2/2 koleksi MongoDB `MATCH`), serta `HybridReconciliationService` aktif di endpoint `GET /api/v1/qa/reconcile`.
 
 ### Slide 10 — Matriks Evaluasi Keseluruhan (Proposal Bagian G)
 - Seluruh 6 aspek evaluasi mencapai **PASS**: Latensi Avg `1,227 dtk` (P95 `1,784 dtk`), Throughput `125.021 rec/dtk`, Completeness `99,42%` & DQ `95,95/100`, `0 orphan`, Query maks `18,575 ms`, Restore ZIP `100,0%`.

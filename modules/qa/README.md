@@ -98,8 +98,10 @@ python -m modules.qa.build_docs
 
 ---
 
-## 5. Luaran Dokumentasi Capstone
-- [Laporan Evaluasi QA Terbaru](reports/qa_evaluation_report.md)
+## 5. Luaran Dokumentasi & Bukti Verifikasi Live Capstone
+- **Endpoint FastAPI Terintegrasi**: `GET /api/v1/qa/reconcile` (`backend/app/api/v1/qa.py`)
+- [Bukti Verifikasi Restore Docker Live 100%](reports/restore_verification_report.md)
+- [Laporan Evaluasi QA Skala 1.000 UMKM](reports/qa_evaluation_report.md)
 - [Laporan Teknis Akhir (Markdown)](../../docs/LAPORAN_TEKNIS_AKHIR.md)
 - [Laporan Teknis Akhir (Microsoft Word)](../../docs/LAPORAN_TEKNIS_AKHIR.docx)
 - [Naskah Slide Presentasi (Markdown)](../../docs/SLIDE_PRESENTASI.md)
